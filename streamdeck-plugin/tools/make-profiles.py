@@ -42,8 +42,9 @@ DEVICES = {
     # Modèle « VSD/WiFi » relevé dans d'anciens exports : À CONFIRMER avec un export de l'app Stream Deck 7.
     3: ("VSD/WiFi", 5, 3, "mobile"),
     # Virtual Stream Deck (Stream Deck 7.0 et plus) : grille réglable jusqu'à 8 × 8 = « écran du MJ » de 64 touches.
-    # Modèle inconnu : À REMPLACER par la valeur « Device.Model » d'un profil exporté depuis un Virtual Stream Deck.
-    11: (os.environ.get("VSD_MODEL", "VSD/Virtual"), 8, 8, "vsd"),
+    # Modèle « UI Stream Deck » relevé le 5 décembre 2026 dans les profils d'un Virtual Stream Deck (Stream Deck 7,
+    # appareil nommé « Virtual Stream Deck » dans les préférences de l'application).
+    11: (os.environ.get("VSD_MODEL", "UI Stream Deck"), 8, 8, "vsd"),
 }
 # modèles encore à confirmer par un export réel (le script le rappelle à chaque génération)
 UNCONFIRMED = {3: "Stream Deck Mobile", 11: "Virtual Stream Deck"}

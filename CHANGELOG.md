@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.7.0 — apparence générale, trois nouvelles touches Personnage, lumière du jeton, résumé de séance
+Module Foundry et plugin Stream Deck 1.7.0. Le plugin passe par une nouvelle revue Elgato.
+- **Apparence générale** (gratuite, toutes les actions) : un bloc en bas de l'inspecteur règle d'un coup toutes les touches VTT Deck de tous vos Stream Deck — position du texte (en bas ou en haut), taille du texte (petit, normal, grand) et lettres (ombre légère, contour épais pour lire de loin, ou aucun). Réglage enregistré dans le plugin, appliqué tout de suite.
+- *Apparence → Position* d'une touche : nouvelle valeur « Réglage général » (par défaut). Une touche réglée sur « Texte en bas » ou « Texte en haut » garde sa position.
+- Nouvelle action **Personnage (Daggerheart)** : jets de trait, attaques avec l'arme équipée, objets et cartes de domaine, Espoir, Stress, Points de vie et Armure (cases), états, projecteurs (demander / donner), repos ; pour le MJ : Peur, comptes à rebours et demandes de jet de Dualité au groupe. Elle demande VTT Deck Premium 1.5 et le système Daggerheart (Foundryborne 2.x).
+- Nouvelle action **Investigateur (L'Appel de Cthulhu 7e)** : tests de compétence et de caractéristique (difficulté, dés bonus et malus), armes, Chance, Santé mentale, PV, PM, états ; pour le Gardien : demandes de test et de Santé mentale au groupe. Elle demande VTT Deck Premium 1.5 et le système CoC7 (9.x).
+- Nouvelle action **Personnage (Warhammer Fantasy 4e)** : tests de compétence, de caractéristique et d'arme, Avantage, Blessures, Fortune, Détermination, Corruption, états à valeur ; pour le MJ : Peur, Terreur et exposition à la Corruption. Elle demande VTT Deck Premium 1.5 et le système wfrp4e.
+- Inspecteur : réglages de VTT Deck Premium 1.5 — *Jeton → Lumière du jeton* (torche, lanterne, bougie, sort de lumière, éteindre ; rayons en cases et couleur réglables), *Système → Résumé de séance* (journal, message dans le chat, ouverture de la page), molette *Tours de combat* : option « Afficher le minuteur du tour ».
+- Jauges : une jauge peut être « inversée » (pleine = mauvais), pour le Stress et les cases cochées.
+- Inspecteur : les champs numériques affichent leur exemple traduit.
+- Molette « Jeton sélectionné : PV ou autre jauge » (★ Premium 1.5) : nouveau réglage *Appui* — « Appliquer tout de suite » (par défaut, comme avant) ou « Remettre au maximum » (ex. PV 5/20 → 20/20, pour une jauge qui a un maximum). Toucher l'écran applique toujours tout de suite. Idée d'un utilisateur.
+- **Virtual Stream Deck** : les profils « VTT Deck – Exploration » et « VTT Deck – Combat » en 8 × 8 portent maintenant le bon modèle d'appareil (« UI Stream Deck », relevé sur un Virtual Stream Deck de l'application Stream Deck 7) ; avec l'ancien modèle provisoire, ils pouvaient ne pas apparaître.
+- Textes : l'« écran du MJ » n'est pas un profil à part, ce sont les profils Exploration et Combat du Virtual Stream Deck ; README, guide de migration et README du plugin reformulés.
+- Reprend la 1.6.1 : fenêtre « VTT Deck Premium » au premier appui sur une touche verrouillée, cover et captures du module (`media`).
+
 ## 1.6.1 — lien vers VTT Deck Premium sur les touches verrouillées
 Module Foundry seulement. Le plugin Stream Deck ne change pas (seul son numéro passe en 1.6.1) : le plugin 1.6.0 convient.
 - **Touche ★ Premium sans VTT Deck Premium** : au premier appui de la séance, le MJ voit une petite fenêtre qui présente VTT Deck Premium, avec un bouton « Voir sur la boutique Foundry ». « Plus tard » la referme jusqu'à la prochaine séance, « Ne plus proposer » la coupe pour ce navigateur. Les appuis suivants affichent le message habituel.

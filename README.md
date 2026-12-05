@@ -13,7 +13,7 @@ VTT Deck is free and open source (MIT). Some advanced features come from a paid 
 | Stream Deck plugin **VTT Deck** (`com.vttdeck.foundry`) | Elgato Marketplace, or `com.vttdeck.foundry.streamDeckPlugin` on the [Releases](https://github.com/zedoc84/vtt-deck/releases) page | on the computer the Stream Deck is plugged into |
 | Foundry module **VTT Deck** (`vtt-deck`) | manifest URL below, or `module.zip` on the Releases page | in Foundry |
 
-Current version: **1.6.1** (module and plugin share the same version number; the plugin did not change in 1.6.1, so plugin 1.6.0 works too).
+Current version: **1.7.0** (module and plugin share the same version number).
 
 ## How it works
 
@@ -36,11 +36,14 @@ Nothing is sent over the internet. By default the plugin only accepts connection
 | Sequence | — | ★ several actions in one key, without code (plus a GM-only script step) |
 | Character (D&D 5e) | — | ★ use items, spells and features; skill checks, ability checks, saves, initiative, death saves (advantage / disadvantage); spell slots, hit dice, rests, inspiration, concentration; party roll requests and rests (GM) |
 | Character (PF2e) | — | ★ strikes (1st/2nd/3rd attack, damage, critical), items and spells, skill checks, saves, initiative; turn actions and reaction; valued conditions; hero and focus points; recovery, rest for the night; party check requests (GM) |
+| Character (Daggerheart) | — | ★ trait rolls, weapon attacks, items and domain cards; Hope, Stress, Hit Points, Armor; conditions; spotlight; rests; GM Fear, countdowns and party roll requests |
+| Investigator (Call of Cthulhu 7e) | — | ★ skill and characteristic rolls (difficulty, bonus/penalty dice), weapons; Luck, Sanity, HP, MP; conditions; Keeper roll and Sanity requests |
+| Character (Warhammer Fantasy 4e) | — | ★ skill, characteristic and weapon tests; Advantage, Wounds, Fortune, Resolve, Corruption; conditions with value; GM Fear, Terror and Corruption exposure |
 | Dial (Stream Deck +, + XL) | — | ★ volumes, lighting, combat turns, token HP or another gauge (bar 2, any sheet attribute), zoom; browse the party, scenes, targets (Shift-target), tracks, dice, macros; switch the scene's background image |
 | Any action on a dial (Stream Deck +, + XL) | — | ★ pressing the dial does what the key does |
-| System extras | — | ★ weather, game time, show to players, doors, lights, alerts, quick targeting, session log, combat turn timer, fog areas |
-| Appearance (every action) | text, image, background colour, **icon library** (4,000+ game-icons.net icons, tint) | ★ colour thresholds |
-| Token extras | — | ★ party view, conditions on keys, movement, rotation, elevation, scene levels (v14) |
+| System extras | — | ★ weather, game time, show to players, doors, lights, alerts, quick targeting, session log, combat turn timer, fog areas, session summary |
+| Appearance (every action) | text, image, background colour, **icon library** (4,000+ game-icons.net icons, tint), **general appearance** for every key (text position, text size, letter outline) | ★ colour thresholds |
+| Token extras | — | ★ party view, conditions on keys, movement, rotation, elevation, scene levels (v14), token light (torch, lantern…) |
 | Ready-made profiles | open them from the inspector | ★ automatic switch to the Combat profile when a combat starts |
 
 In the Stream Deck inspector, Premium options are marked ★ Premium. Without VTT Deck Premium, a key set to one of them shows a padlock and "Premium"; the first press in a session opens a short window for the GM with a link to VTT Deck Premium on the Foundry store ("Don't ask again" turns it off), later presses show a message. Everything else keeps working.
@@ -48,8 +51,8 @@ In the Stream Deck inspector, Premium options are marked ★ Premium. Without VT
 ## 1. Install the Stream Deck plugin
 
 1. Install **VTT Deck** from the Elgato Marketplace, or double-click `com.vttdeck.foundry.streamDeckPlugin`.
-2. A **VTT Deck** category appears in the action list with 13 actions: Macro, Scene, Token, Combat, Music & Sounds, System, Damage & Healing Pad, Ambience, Dynamic Page, Sequence, Character (D&D 5e), Character (PF2e) and Dial (Stream Deck +, + XL).
-3. Test: open <http://127.0.0.1:3006> in a browser. The plugin replies `VTT Deck bridge 1.5.1 — OK`.
+2. A **VTT Deck** category appears in the action list with 16 actions: Macro, Scene, Token, Combat, Music & Sounds, System, Damage & Healing Pad, Ambience, Dynamic Page, Sequence, Character (D&D 5e), Character (PF2e), Character (Daggerheart), Investigator (Call of Cthulhu 7e), Character (Warhammer Fantasy 4e) and Dial (Stream Deck +, + XL).
+3. Test: open <http://127.0.0.1:3006> in a browser. The plugin replies `VTT Deck bridge 1.7.0 — OK`.
 
 Requirements: Stream Deck app 6.9 or later, macOS 12+ or Windows 10+. The inspector follows the language of the Stream Deck app (English or French).
 
@@ -93,10 +96,12 @@ Drag an action onto a key, then set it in the inspector at the bottom of the Str
 
 - **Text**: replaces the automatic text. `|` = line break. Variables: `{name}`, `{value}`, `{max}`, `{round}`. Example: `HP {value}/{max}`.
 - **Hide**: no text at all.
-- **Position**: text at the bottom (default) or at the top of the key. At the top, it avoids the reflections on the lower part of the buttons when the Stream Deck is tilted.
+- **Position**: *General setting* (default), text at the bottom or at the top of the key. At the top, it avoids the reflections on the lower part of the buttons when the Stream Deck is tilted.
 - **Image**: path to a Foundry image (e.g. `icons/svg/sun.svg`) that replaces the automatic image.
 - **Icon**: the built-in library of over 4,000 [game-icons.net](https://game-icons.net) icons. **Choose…** opens a search (English or French: *sword*, *épée*, *dragon*, *door*…) and categories (combat, magic, creatures, conditions, items, places, weather, music, dice, characters). The icon replaces the key's picture or emoji; on a key that shows a number (HP, timer) it goes behind it as a watermark. **Tint** sets its colour.
 - **Background**: background colour (↺ = default colour).
+
+**General appearance (all keys)**, at the bottom of the inspector: three settings that apply to every VTT Deck key on all your Stream Decks — text position (bottom or top), text size (small, normal, large) and letters (light shadow, thick outline for reading from afar, or none). A key whose *Position* is not *General setting* keeps its own.
 
 ## 4. The actions
 
@@ -124,7 +129,7 @@ The plugin comes with two Stream Deck profiles for the Stream Deck (15 keys), XL
 - **VTT Deck – Combat**: automatic initiative row, turn controls and the damage & healing pad (in a folder on the smaller models).
 
 - **Stream Deck Mobile**: 5 × 3 profiles whose top-left 3 × 2 corner works with the 6 keys of the free app;
-- **Virtual Stream Deck**: a 64-key "GM screen" (8 × 8) for a second monitor — set the Virtual Stream Deck to 8 columns × 8 rows.
+- **Virtual Stream Deck**: the same two profiles, "VTT Deck – Exploration" and "VTT Deck – Combat", in a 64-key version (8 × 8), handy as a GM screen on a second monitor — set the Virtual Stream Deck to 8 columns × 8 rows. On a physical Stream Deck, look for these two profile names: there is no separate "GM screen" profile.
 
 Open them from any VTT Deck key: inspector → **Ready-made profiles** → *Exploration* or *Combat*. They are ordinary profiles: rearrange them as you like. Many of their keys use Premium features and show a padlock without VTT Deck Premium.
 
@@ -217,7 +222,7 @@ VTT Deck est gratuit et libre (licence MIT). Certaines fonctions avancées vienn
 | Plugin Stream Deck **VTT Deck** (`com.vttdeck.foundry`) | Elgato Marketplace, ou `com.vttdeck.foundry.streamDeckPlugin` sur la page [Releases](https://github.com/zedoc84/vtt-deck/releases) | sur l'ordinateur où le Stream Deck est branché |
 | Module Foundry **VTT Deck** (`vtt-deck`) | URL de manifeste ci-dessous, ou `module.zip` sur la page Releases | dans Foundry |
 
-Version actuelle : **1.6.1** (le module et le plugin ont le même numéro ; le plugin n'a pas changé en 1.6.1, le plugin 1.6.0 convient donc aussi).
+Version actuelle : **1.7.0** (le module et le plugin ont le même numéro).
 
 ## Fonctionnement
 
@@ -240,10 +245,13 @@ Rien n'est envoyé sur Internet. Par défaut, le plugin n'accepte que les connex
 | Séquence | — | ★ plusieurs actions sur une touche, sans code (plus une étape « script » réservée au MJ) |
 | Personnage (D&D 5e) | — | ★ utiliser objets, sorts et aptitudes ; jets de compétence, tests de caractéristique, sauvegardes, initiative, jets contre la mort (avantage / désavantage) ; emplacements de sorts, dés de vie, repos, inspiration, concentration ; demandes de jet et de repos au groupe (MJ) |
 | Personnage (PF2e) | — | ★ frappes (1re/2e/3e attaque, dégâts, critique), objets et sorts, compétences, sauvegardes, initiative ; actions du tour et réaction ; états à valeur ; points d'héroïsme et de focalisation ; récupération, repos pour la nuit ; demandes de test au groupe (MJ) |
+| Personnage (Daggerheart) | — | ★ jets de trait, attaques, objets et cartes de domaine ; Espoir, Stress, PV, Armure ; états ; projecteurs ; repos ; Peur, comptes à rebours et demandes de jet du MJ |
+| Investigateur (L'Appel de Cthulhu 7e) | — | ★ tests de compétence et de caractéristique (difficulté, dés bonus/malus), armes ; Chance, Santé mentale, PV, PM ; états ; demandes de test et de Santé mentale du Gardien |
+| Personnage (Warhammer Fantasy 4e) | — | ★ tests de compétence, de caractéristique et d'arme ; Avantage, Blessures, Fortune, Détermination, Corruption ; états à valeur ; Peur, Terreur et exposition à la Corruption du MJ |
 | Molette (Stream Deck +, + XL) | — | ★ volumes, lumière, tours de combat, PV d'un jeton, zoom ; parcourir le groupe, les scènes, les cibles (ciblage Maj), les pistes, les dés, les macros ; changer l'image de fond de la scène |
 | Toutes les actions sur une molette (Stream Deck +, + XL) | — | ★ appuyer sur la molette fait comme la touche |
 | Système, en plus | — | ★ météo, temps de jeu, montrer aux joueurs, portes, lumières, alertes, ciblage rapide, journal de séance, minuteur du tour de combat, zones de brouillard |
-| Apparence (toutes les actions) | texte, image, couleur de fond, **bibliothèque d'icônes** (plus de 4 000 icônes game-icons.net, teinte) | ★ couleurs selon la valeur |
+| Apparence (toutes les actions) | texte, image, couleur de fond, **bibliothèque d'icônes** (plus de 4 000 icônes game-icons.net, teinte), **apparence générale** de toutes les touches (position et taille du texte, contour des lettres) | ★ couleurs selon la valeur |
 | Jeton, en plus | — | ★ vue du groupe, états sur les touches, déplacement, rotation, altitude, niveaux de scène (v14) |
 | Profils prêts à l'emploi | ouverture depuis l'inspecteur | ★ passage automatique au profil Combat quand un combat commence |
 
@@ -252,8 +260,8 @@ Dans l'inspecteur Stream Deck, les options Premium sont marquées ★ Premium. S
 ## 1. Installer le plugin Stream Deck
 
 1. Installez **VTT Deck** depuis l'Elgato Marketplace, ou double-cliquez sur `com.vttdeck.foundry.streamDeckPlugin`.
-2. Une catégorie **VTT Deck** apparaît dans la liste des actions, avec 13 actions : Macro, Scène, Jeton, Combat, Musique & sons, Système, Pavé dégâts & soins, Ambiance, Page dynamique, Séquence, Personnage (D&D 5e), Personnage (PF2e) et Molette (Stream Deck +, + XL).
-3. Test : ouvrez <http://127.0.0.1:3006> dans un navigateur. Le plugin répond `VTT Deck bridge 1.5.1 — OK`.
+2. Une catégorie **VTT Deck** apparaît dans la liste des actions, avec 16 actions : Macro, Scène, Jeton, Combat, Musique & sons, Système, Pavé dégâts & soins, Ambiance, Page dynamique, Séquence, Personnage (D&D 5e), Personnage (PF2e), Personnage (Daggerheart), Investigateur (L'Appel de Cthulhu 7e), Personnage (Warhammer Fantasy 4e) et Molette (Stream Deck +, + XL).
+3. Test : ouvrez <http://127.0.0.1:3006> dans un navigateur. Le plugin répond `VTT Deck bridge 1.7.0 — OK`.
 
 Prérequis : application Stream Deck 6.9 ou plus récente, macOS 12+ ou Windows 10+. L'inspecteur suit la langue de l'application Stream Deck (français ou anglais).
 
@@ -297,10 +305,12 @@ Section **Apparence**, commune à toutes les actions :
 
 - **Texte** : remplace le texte automatique. `|` = retour à la ligne. Variables : `{name}`, `{value}`, `{max}`, `{round}`. Exemple : `PV {value}/{max}`.
 - **Masquer** : aucune inscription.
-- **Position** : texte en bas (par défaut) ou en haut de la touche. En haut, il échappe aux reflets du bas des boutons quand le Stream Deck est incliné.
+- **Position** : *Réglage général* (par défaut), texte en bas ou en haut de la touche. En haut, il échappe aux reflets du bas des boutons quand le Stream Deck est incliné.
 - **Image** : chemin d'une image de Foundry (ex. `icons/svg/sun.svg`), qui remplace l'image automatique.
 - **Icône** : la bibliothèque intégrée de plus de 4 000 icônes [game-icons.net](https://game-icons.net). **Choisir…** ouvre une recherche (en français ou en anglais : *épée*, *dragon*, *porte*, *sword*…) et des catégories (combat, magie, créatures, états, objets, lieux, météo, musique, dés, personnages). L'icône remplace l'image ou l'emoji de la touche ; sur une touche qui affiche un nombre (PV, minuteur), elle passe derrière, en filigrane. **Teinte** règle sa couleur.
 - **Fond** : couleur de fond (↺ = couleur par défaut).
+
+**Apparence générale (toutes les touches)**, en bas de l'inspecteur : trois réglages valables pour toutes les touches VTT Deck de tous vos Stream Deck — position du texte (en bas ou en haut), taille du texte (petit, normal, grand) et lettres (ombre légère, contour épais pour lire de loin, ou aucun). Une touche dont la *Position* n'est pas *Réglage général* garde la sienne.
 
 ## 4. Les actions
 
@@ -328,7 +338,7 @@ Le plugin est livré avec deux profils Stream Deck, pour le Stream Deck (15 touc
 - **VTT Deck – Combat** : rangée d'initiative automatique, commandes de tour et pavé dégâts & soins (rangé dans un dossier sur les petits modèles).
 
 - **Stream Deck Mobile** : profils 5 × 3 dont le coin 3 × 2 en haut à gauche fonctionne avec les 6 touches de l'app gratuite ;
-- **Virtual Stream Deck** : un « écran du MJ » de 64 touches (8 × 8) pour un second écran — réglez le Virtual Stream Deck sur 8 colonnes × 8 lignes.
+- **Virtual Stream Deck** : les deux mêmes profils, « VTT Deck – Exploration » et « VTT Deck – Combat », en version 64 touches (8 × 8), pratiques comme écran du MJ sur un second écran — réglez le Virtual Stream Deck sur 8 colonnes × 8 lignes. Sur un Stream Deck physique, cherchez ces deux noms de profil : il n'y a pas de profil « écran du MJ » à part.
 
 Ouvrez-les depuis n'importe quelle touche VTT Deck : inspecteur → **Profils prêts à l'emploi** → *Exploration* ou *Combat*. Ce sont des profils ordinaires : réorganisez-les comme vous voulez. Beaucoup de leurs touches utilisent des fonctions Premium et affichent un cadenas sans VTT Deck Premium.
 

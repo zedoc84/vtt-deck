@@ -615,7 +615,10 @@ export const BUILTIN_ACTIONS = {
 	sequence: { ...proOnlyAction },
 	dial: { ...proOnlyAction },
 	character: { ...proOnlyAction },
-	pf2e: { ...proOnlyAction }
+	pf2e: { ...proOnlyAction },
+	daggerheart: { ...proOnlyAction },
+	coc7: { ...proOnlyAction },
+	wfrp4e: { ...proOnlyAction }
 };
 
 /** Dossiers Foundry d'un type de document, avec leur chemin complet (« Donjon / Niveau 1 ») */

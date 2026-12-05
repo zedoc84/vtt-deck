@@ -1,7 +1,7 @@
 {
 	"$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
 	"Name": "VTT Deck",
-	"Version": "1.6.1.0",
+	"Version": "1.7.0.0",
 	"Author": "Paul",
 	"Description": "Control Foundry VTT (v13/v14) from your Stream Deck: macros, scenes, tokens, combat, music and more. Requires the free \"VTT Deck\" Foundry VTT module.",
 	"UUID": "com.vttdeck.foundry",
@@ -320,6 +320,57 @@
 			"States": [
 				{
 					"Image": "imgs/keys/pf2e",
+					"TitleAlignment": "bottom",
+					"ShowTitle": true
+				}
+			]
+		},
+		{
+			"UUID": "com.vttdeck.foundry.daggerheart",
+			"Name": "Character (Daggerheart)",
+			"Tooltip": "Daggerheart: trait rolls, weapons, domain cards, Hope, Stress, Hit Points, Armor, conditions, spotlight, rests, GM Fear and countdowns",
+			"Icon": "imgs/actions/daggerheart",
+			"Controllers": [
+				"Keypad"
+			],
+			"SupportedInMultiActions": true,
+			"States": [
+				{
+					"Image": "imgs/keys/daggerheart",
+					"TitleAlignment": "bottom",
+					"ShowTitle": true
+				}
+			]
+		},
+		{
+			"UUID": "com.vttdeck.foundry.coc7",
+			"Name": "Investigator (Call of Cthulhu 7e)",
+			"Tooltip": "Call of Cthulhu 7th Edition: skill and characteristic rolls, weapons, Luck, Sanity, HP, MP, conditions, Keeper roll requests",
+			"Icon": "imgs/actions/coc7",
+			"Controllers": [
+				"Keypad"
+			],
+			"SupportedInMultiActions": true,
+			"States": [
+				{
+					"Image": "imgs/keys/coc7",
+					"TitleAlignment": "bottom",
+					"ShowTitle": true
+				}
+			]
+		},
+		{
+			"UUID": "com.vttdeck.foundry.wfrp4e",
+			"Name": "Character (Warhammer Fantasy 4e)",
+			"Tooltip": "Warhammer Fantasy Roleplay 4th Edition: skill, characteristic and weapon tests, Advantage, Wounds, Fortune, Resolve, Corruption, conditions, GM Fear, Terror and Corruption exposure",
+			"Icon": "imgs/actions/wfrp4e",
+			"Controllers": [
+				"Keypad"
+			],
+			"SupportedInMultiActions": true,
+			"States": [
+				{
+					"Image": "imgs/keys/wfrp4e",
 					"TitleAlignment": "bottom",
 					"ShowTitle": true
 				}

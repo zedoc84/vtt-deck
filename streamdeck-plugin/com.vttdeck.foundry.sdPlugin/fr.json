@@ -49,6 +49,18 @@
     "Name": "Personnage (PF2e)",
     "Tooltip": "Pathfinder 2e : frappes avec pénalité d'attaques multiples, actions du tour, états à valeur, points d'héroïsme et de focalisation, jets, demandes au groupe"
   },
+  "com.vttdeck.foundry.daggerheart": {
+    "Name": "Personnage (Daggerheart)",
+    "Tooltip": "Daggerheart : jets de trait, armes, cartes de domaine, Espoir, Stress, PV, Armure, états, projecteurs, repos, Peur et comptes à rebours du MJ"
+  },
+  "com.vttdeck.foundry.coc7": {
+    "Name": "Investigateur (L'Appel de Cthulhu 7e)",
+    "Tooltip": "L'Appel de Cthulhu 7e : tests de compétence et de caractéristique, armes, Chance, Santé mentale, PV, PM, états, demandes de test du Gardien"
+  },
+  "com.vttdeck.foundry.wfrp4e": {
+    "Name": "Personnage (Warhammer Fantasy 4e)",
+    "Tooltip": "Warhammer Fantasy 4e : tests de compétence, de caractéristique et d'arme, Avantage, Blessures, Fortune, Détermination, Corruption, états, Peur, Terreur et Corruption du MJ"
+  },
   "com.vttdeck.foundry.dial": {
     "Name": "Molette",
     "Tooltip": "Molettes pour Foundry VTT : volumes, obscurité, tours, PV, zoom, groupe, scènes, cibles, musiques, dés et macros (Stream Deck + et + XL)"

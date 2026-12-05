@@ -19,7 +19,7 @@ import http from "node:http";
 import crypto from "node:crypto";
 
 const PROTOCOL = 2;
-const PLUGIN_VERSION = "1.6.0";
+const PLUGIN_VERSION = "1.7.0";
 /** Délai pour s'authentifier après l'ouverture de la connexion */
 const AUTH_TIMEOUT = 5000;
 /** Après 10 refus en une minute depuis une même origine, cette origine est bloquée une minute
@@ -66,8 +66,17 @@ const state = {
 	locked: new Map(), // origine (ou adresse) → fin du blocage
 	pending: 0, // connexions ouvertes pas encore appairées
 	pairedOrigin: null, // origine du dernier Foundry appairé (jamais bloquée)
-	lastRejected: null // { origin, reason, at } : dernière connexion refusée, montrée dans l'inspecteur
+	lastRejected: null, // { origin, reason, at } : dernière connexion refusée, montrée dans l'inspecteur
+	appearance: { textPos: "bottom", textSize: "normal", outline: "normal" } // apparence générale de toutes les touches
 };
+
+/** Apparence générale : seules ces valeurs passent (réglages globaux et messages de l'inspecteur) */
+const APPEARANCE_VALUES = { textPos: ["bottom", "top"], textSize: ["small", "normal", "large"], outline: ["normal", "thick", "none"] };
+function cleanAppearance(a) {
+	const out = {};
+	for (const [k, ok] of Object.entries(APPEARANCE_VALUES)) out[k] = ok.includes(a?.[k]) ? a[k] : k === "textPos" ? "bottom" : "normal";
+	return out;
+}
 
 /* ------------------------------------------------------------------ */
 /*  Code d'appairage                                                   */
@@ -95,7 +104,8 @@ async function saveGlobalSettings() {
 		port: state.port,
 		allowRemote: state.allowRemote,
 		pairCode: state.pairCode,
-		pairedOrigin: state.pairedOrigin
+		pairedOrigin: state.pairedOrigin,
+		appearance: state.appearance
 	});
 }
 
@@ -146,7 +156,7 @@ async function sendHello(proof, ws = state.client) {
 	// entre-temps, une autre session a pu prendre la main : on n'envoie rien à une connexion remplacée
 	if (!ws || state.client !== ws || ws.readyState !== WebSocket.OPEN) return;
 	try {
-		ws.send(JSON.stringify({ type: "hello", protocol: PROTOCOL, version: PLUGIN_VERSION, devices, keys, ...(proof ? { proof } : {}) }));
+		ws.send(JSON.stringify({ type: "hello", protocol: PROTOCOL, version: PLUGIN_VERSION, devices, keys, appearance: state.appearance, ...(proof ? { proof } : {}) }));
 	} catch (err) {
 		log.warn("Envoi impossible", err);
 	}
@@ -515,7 +525,8 @@ function statusPayload() {
 		version: PLUGIN_VERSION,
 		pairCode: state.pairCode,
 		lastRejected: state.lastRejected,
-		pairedOrigin: state.pairedOrigin
+		pairedOrigin: state.pairedOrigin,
+		appearance: state.appearance
 	};
 }
 
@@ -558,6 +569,13 @@ streamDeck.ui.onSendToPlugin(async (ev) => {
 					/* ignore */
 				}
 			}
+			pushStatusToPI();
+			break;
+		}
+		case "setAppearance": {
+			state.appearance = cleanAppearance(p.appearance);
+			await saveGlobalSettings();
+			send({ type: "appearance", appearance: state.appearance });
 			pushStatusToPI();
 			break;
 		}
@@ -610,6 +628,7 @@ try {
 	state.allowRemote = !!g?.allowRemote;
 	if (normalizeCode(g?.pairCode).length === 10) state.pairCode = g.pairCode;
 	if (typeof g?.pairedOrigin === "string") state.pairedOrigin = g.pairedOrigin;
+	state.appearance = cleanAppearance(g?.appearance);
 } catch (err) {
 	log.warn("Réglages globaux illisibles", err);
 }

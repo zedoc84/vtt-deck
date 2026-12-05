@@ -6,7 +6,7 @@
 
 **VTT Deck** is a free Stream Deck plugin that turns your Stream Deck into a control panel for Foundry Virtual Tabletop: macros, scenes, tokens, combat tracker, music and sound effects, pause, tools, dice and roll tables. Each key shows live information from your game — token portrait and HP, active scene, track playing, whose turn it is.
 
-- Plugin ID: `com.vttdeck.foundry` · version **1.6.0**
+- Plugin ID: `com.vttdeck.foundry` · version **1.7.0**
 - Available on the **Elgato Marketplace**
 - Free and open source (MIT)
 
@@ -25,7 +25,7 @@ The plugin talks to Foundry through the free Foundry module **VTT Deck** ([insta
 2. A **VTT Deck** category appears in the action list.
 3. Open your Foundry game in a browser (or the Foundry app) on the computer the Stream Deck is plugged into, with the VTT Deck module enabled.
 4. **Pair Foundry with the plugin (once per browser)**: put any VTT Deck action on a key, open its settings, then **Foundry connection** → copy the **Code** (e.g. `K7QDM-2ZP4X`). In Foundry: *Configure Settings* → *VTT Deck* → **Pairing code** → paste → *Save*. The keys come alive.
-5. Test: open <http://127.0.0.1:3006> in a browser. The plugin replies `VTT Deck bridge 1.6.0 — OK. Foundry connected.`
+5. Test: open <http://127.0.0.1:3006> in a browser. The plugin replies `VTT Deck bridge 1.7.0 — OK. Foundry connected.`
 
 ## The actions
 
@@ -41,6 +41,7 @@ The plugin talks to Foundry through the free Foundry module **VTT Deck** ([insta
 | **Ambience** | scene + music + darkness + weather in one press | ★ Premium |
 | **Dynamic Page** | keys that fill themselves with the contents of a Foundry folder, a sound folder or a character's items | ★ Premium |
 | **Sequence** | several actions in one key, without code | ★ Premium |
+| **Character** (D&D 5e, PF2e, Daggerheart, Call of Cthulhu 7e, Warhammer Fantasy 4e) | one action per game system: items, spells and weapons with their picture, rolls with the bonus on the key, resources and conditions, party roll requests for the GM | ★ Premium |
 | **Dial** (Stream Deck +, + XL) | volumes, scene lighting, combat turns, token HP or another gauge, zoom; browse the party, scenes, targets (Shift-target), tracks, dice or macros — picture and value on the touch strip | ★ Premium |
 
 On a Stream Deck + or + XL, every action above can also go on a dial: pressing it does what the key does (★ Premium).
@@ -57,9 +58,12 @@ Without VTT Deck Premium, a ★ Premium key shows a padlock and "Premium"; every
 
 - **Text**: replaces the automatic text. `|` = line break. Variables: `{name}`, `{value}`, `{max}`, `{round}`. Example: `HP {value}/{max}`.
 - **Hide**: no text at all.
+- **Position**: *General setting*, text at the bottom or at the top (at the top, it avoids the reflections of a tilted Stream Deck).
 - **Image**: a Foundry image path (e.g. `icons/svg/sun.svg`) instead of the automatic image.
 - **Icon**: pick one of over 4,000 [game-icons.net](https://game-icons.net) icons (search in English or French, categories). It replaces the picture or emoji; on a key that shows a number, it goes behind it as a watermark. **Tint**: its colour.
 - **Background**: background colour (↺ = default).
+
+**General appearance (all keys)**, at the bottom of the inspector: text position, text size (small, normal, large) and letters (light shadow, thick outline, none) for every VTT Deck key on all your Stream Decks.
 
 The inspector follows the language of the Stream Deck app (English or French). The actions also work inside Multi Actions, without live images.
 
@@ -79,7 +83,7 @@ The inspector follows the language of the Stream Deck app (English or French). T
 
 ## Ready-made profiles
 
-The plugin comes with two profiles for the Stream Deck (15 keys), XL, Stream Deck +, Stream Deck + XL, Neo, Mini, Stream Deck Mobile and Virtual Stream Deck (a 64-key 8 × 8 "GM screen"):
+The plugin comes with two profiles for the Stream Deck (15 keys), XL, Stream Deck +, Stream Deck + XL, Neo, Mini, Stream Deck Mobile and Virtual Stream Deck (64 keys in 8 × 8, handy as a GM screen on a second monitor). They have the same two names on every device:
 
 - **VTT Deck – Exploration**: rows of scenes and macros (and playlists on the XL and + XL) filled from your world, with next-page keys;
 - **VTT Deck – Combat**: automatic initiative row, turn controls, damage & healing pad.
@@ -159,7 +163,7 @@ Stream Deck and Elgato are trademarks of Corsair Memory, Inc. Foundry Virtual Ta
 
 **VTT Deck** est un plugin Stream Deck gratuit qui transforme votre Stream Deck en tableau de commande pour Foundry Virtual Tabletop : macros, scènes, jetons, suivi de combat, musique et effets sonores, pause, outils, dés et tables aléatoires. Chaque touche affiche en direct des informations de la partie : portrait et PV d'un jeton, scène active, piste en lecture, combattant dont c'est le tour.
 
-- Identifiant du plugin : `com.vttdeck.foundry` · version **1.6.0**
+- Identifiant du plugin : `com.vttdeck.foundry` · version **1.7.0**
 - Disponible sur l'**Elgato Marketplace**
 - Gratuit et libre (licence MIT)
 
@@ -178,7 +182,7 @@ Le plugin dialogue avec Foundry grâce au module Foundry gratuit **VTT Deck** ([
 2. Une catégorie **VTT Deck** apparaît dans la liste des actions.
 3. Ouvrez votre partie Foundry dans un navigateur (ou l'application Foundry) sur l'ordinateur où le Stream Deck est branché, avec le module VTT Deck activé.
 4. **Appairez Foundry et le plugin (une fois par navigateur)** : posez une action VTT Deck sur une touche, ouvrez ses réglages, puis **Connexion Foundry** → copiez le **Code** (ex. `K7QDM-2ZP4X`). Dans Foundry : *Paramètres* → *VTT Deck* → **Code d'appairage** → collez → *Enregistrer*. Les touches s'animent.
-5. Test : ouvrez <http://127.0.0.1:3006> dans un navigateur. Le plugin répond `VTT Deck bridge 1.6.0 — OK. Foundry connected.`
+5. Test : ouvrez <http://127.0.0.1:3006> dans un navigateur. Le plugin répond `VTT Deck bridge 1.7.0 — OK. Foundry connected.`
 
 ## Les actions
 
@@ -194,6 +198,7 @@ Le plugin dialogue avec Foundry grâce au module Foundry gratuit **VTT Deck** ([
 | **Ambiance** | scène + musique + obscurité + météo en un appui | ★ Premium |
 | **Page dynamique** | des touches qui se remplissent avec le contenu d'un dossier Foundry, d'un dossier de sons ou les objets d'un personnage | ★ Premium |
 | **Séquence** | plusieurs actions sur une touche, sans code | ★ Premium |
+| **Personnage** (D&D 5e, PF2e, Daggerheart, L'Appel de Cthulhu 7e, Warhammer Fantasy 4e) | une action par système de jeu : objets, sorts et armes avec leur image, jets avec le bonus sur la touche, ressources et états, demandes de jet au groupe pour le MJ | ★ Premium |
 | **Molette** (Stream Deck +, + XL) | volumes, lumière de la scène, tours de combat, PV ou autre jauge d'un jeton, zoom ; parcourir le groupe, les scènes, les cibles (ciblage Maj), les pistes, les dés ou les macros — image et valeur sur l'écran tactile | ★ Premium |
 
 Sur un Stream Deck + ou + XL, toutes les actions ci-dessus peuvent aussi aller sur une molette : l'appui fait comme la touche (★ Premium).
@@ -210,9 +215,12 @@ Section **Apparence**, commune à toutes les actions :
 
 - **Texte** : remplace le texte automatique. `|` = retour à la ligne. Variables : `{name}`, `{value}`, `{max}`, `{round}`. Exemple : `PV {value}/{max}`.
 - **Masquer** : aucune inscription.
+- **Position** : *Réglage général*, texte en bas ou en haut (en haut, il échappe aux reflets d'un Stream Deck incliné).
 - **Image** : un chemin d'image Foundry (ex. `icons/svg/sun.svg`) à la place de l'image automatique.
 - **Icône** : une des plus de 4 000 icônes de [game-icons.net](https://game-icons.net) (recherche en français ou en anglais, catégories). Elle remplace l'image ou l'emoji ; sur une touche qui affiche un nombre, elle passe derrière, en filigrane. **Teinte** : sa couleur.
 - **Fond** : couleur de fond (↺ = par défaut).
+
+**Apparence générale (toutes les touches)**, en bas de l'inspecteur : position du texte, taille du texte (petit, normal, grand) et lettres (ombre légère, contour épais, aucun) pour toutes les touches VTT Deck de tous vos Stream Deck.
 
 L'inspecteur suit la langue de l'application Stream Deck (français ou anglais). Les actions fonctionnent aussi dans les multi-actions, sans image dynamique.
 
@@ -232,7 +240,7 @@ L'inspecteur suit la langue de l'application Stream Deck (français ou anglais).
 
 ## Profils prêts à l'emploi
 
-Le plugin est livré avec deux profils pour le Stream Deck (15 touches), le XL, le Stream Deck +, le Stream Deck + XL, le Neo, le Mini, Stream Deck Mobile et le Virtual Stream Deck (un « écran du MJ » de 64 touches en 8 × 8) :
+Le plugin est livré avec deux profils pour le Stream Deck (15 touches), le XL, le Stream Deck +, le Stream Deck + XL, le Neo, le Mini, Stream Deck Mobile et le Virtual Stream Deck (64 touches en 8 × 8, pratiques comme écran du MJ sur un second écran). Ils portent les deux mêmes noms sur tous les appareils :
 
 - **VTT Deck – Exploration** : des rangées de scènes et de macros (et de playlists sur le XL et le + XL) remplies depuis votre monde, avec des touches « page suivante » ;
 - **VTT Deck – Combat** : rangée d'initiative automatique, commandes de tour, pavé dégâts & soins.

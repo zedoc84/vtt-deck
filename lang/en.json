@@ -81,7 +81,10 @@
       "sequence": "Sequence",
       "dial": "Dial",
       "character": "Character (D&D 5e)",
-      "pf2e": "Character (PF2e)"
+      "pf2e": "Character (PF2e)",
+      "daggerheart": "Character (Daggerheart)",
+      "coc7": "Investigator (Call of Cthulhu 7e)",
+      "wfrp4e": "Character (Warhammer Fantasy 4e)"
     },
     "Notify": {
       "Connected": "VTT Deck: Stream Deck connected.",
@@ -175,7 +178,7 @@
       "Outdated": "VTT Deck: this feature needs a newer version of VTT Deck Premium. Update it from Foundry's setup screen (Add-on Modules → Update).",
       "OfferTitle": "VTT Deck Premium",
       "OfferText": "This key uses a feature of <strong>VTT Deck Premium</strong>, VTT Deck's paid add-on: a one-time purchase, no subscription, on the official Foundry store.",
-      "OfferFeatures": "It adds the automatic initiative row, HP and conditions on keys, the damage & healing pad, one-press ambiences, D&D 5e and PF2e character keys, Stream Deck + dials and the automatic switch to the Combat profile.",
+      "OfferFeatures": "It adds the automatic initiative row, HP and conditions on keys, the damage & healing pad, one-press ambiences, character keys for D&D 5e, Pathfinder 2e and other systems, Stream Deck + dials and the automatic switch to the Combat profile.",
       "OfferStore": "View on the Foundry store",
       "OfferLater": "Later",
       "OfferNever": "Don't ask again"

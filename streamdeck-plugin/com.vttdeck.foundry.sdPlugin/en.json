@@ -49,6 +49,18 @@
     "Name": "Character (PF2e)",
     "Tooltip": "Pathfinder 2e: strikes with multiple attack penalty, turn actions, valued conditions, hero and focus points, checks and saves, group checks"
   },
+  "com.vttdeck.foundry.daggerheart": {
+    "Name": "Character (Daggerheart)",
+    "Tooltip": "Daggerheart: trait rolls, weapons, domain cards, Hope, Stress, Hit Points, Armor, conditions, spotlight, rests, GM Fear and countdowns"
+  },
+  "com.vttdeck.foundry.coc7": {
+    "Name": "Investigator (Call of Cthulhu 7e)",
+    "Tooltip": "Call of Cthulhu 7th Edition: skill and characteristic rolls, weapons, Luck, Sanity, HP, MP, conditions, Keeper roll requests"
+  },
+  "com.vttdeck.foundry.wfrp4e": {
+    "Name": "Character (Warhammer Fantasy 4e)",
+    "Tooltip": "Warhammer Fantasy Roleplay 4th Edition: skill, characteristic and weapon tests, Advantage, Wounds, Fortune, Resolve, Corruption, conditions, GM Fear, Terror and Corruption exposure"
+  },
   "com.vttdeck.foundry.dial": {
     "Name": "Dial",
     "Tooltip": "Dials for Foundry VTT: volumes, darkness, turns, token HP, zoom, party, scenes, targets, tracks, dice and macros (Stream Deck + and + XL)"

@@ -11,7 +11,9 @@
  *   bigSize: 80,              taille maximale du gros texte (58 par défaut)
  *   text: ["ligne 1", "…"],   bandeau de texte en bas (2 lignes max)
  *   textTop: true,            bandeau de texte en haut (le contenu passe dessous, les badges sous le bandeau)
- *   bar: { value, max },      jauge (PV)
+ *   textScale: "small"|"large"   taille du texte du bandeau (normale par défaut)
+ *   textStroke: "thick"|"none"   lettres : contour épais, ou sans ombre (ombre légère par défaut)
+ *   bar: { value, max, reverse? },  jauge (PV) ; reverse : pleine = mauvais (Stress, cases cochées)
  *   border: "#ffcc33",        cadre coloré
  *   dim: true,                assombrit / grise la touche
  *   tint: "#b3261e",          voile coloré sur la touche (ex. PV bas)
@@ -123,7 +125,8 @@ export class KeyRenderer {
 		const lines = (spec.text ?? []).filter((l) => l !== undefined && l !== null && `${l}`.trim() !== "").map(String).slice(0, 2);
 		// Quand la touche a un cadre, tout le contenu (jauge, texte) est dessiné à l'intérieur.
 		const inset = spec.border ? 9 : 0;
-		const bandH = lines.length === 0 ? 0 : lines.length === 1 ? 30 : 50;
+		const scale = spec.textScale === "large" ? 1.2 : spec.textScale === "small" ? 0.85 : 1;
+		const bandH = lines.length === 0 ? 0 : Math.round((lines.length === 1 ? 30 : 50) * scale);
 		const top = !!spec.textTop && bandH > 0;
 		const bandY = top ? inset : S - inset - bandH;
 		// zone de contenu (image « contain », icône, gros texte, jauge) : entre contentTop et contentH
@@ -165,6 +168,7 @@ export class KeyRenderer {
 			c.textAlign = "center";
 			c.textBaseline = "middle";
 			c.font = `700 ${this.#fitSize(spec.big, spec.bigSize ?? 58, S - 16 - 2 * inset, 700)}px ${FONT}`;
+			if (spec.textStroke === "thick") this.#stroke(spec.big, S / 2, mid + 3, 6);
 			c.fillText(spec.big, S / 2, mid + 3);
 		}
 
@@ -189,7 +193,9 @@ export class KeyRenderer {
 			const y = contentH - 13;
 			c.fillStyle = "rgba(0,0,0,0.7)";
 			c.fillRect(x, y, w, 10);
-			c.fillStyle = pct > 0.5 ? "#4cc35a" : pct > 0.25 ? "#e3a21a" : "#d93b3b";
+			// jauge inversée (Stress, cases cochées) : pleine = mauvais
+			const good = spec.bar.reverse ? 1 - pct : pct;
+			c.fillStyle = good > 0.5 ? "#4cc35a" : good > 0.25 ? "#e3a21a" : "#d93b3b";
 			c.fillRect(x + 1, y + 1, (w - 2) * pct, 8);
 		}
 
@@ -217,13 +223,14 @@ export class KeyRenderer {
 			c.textAlign = "center";
 			c.textBaseline = "middle";
 			c.shadowColor = "rgba(0,0,0,0.9)";
-			c.shadowBlur = 3;
-			const start = lines.length === 1 ? 23 : 19;
+			c.shadowBlur = spec.textStroke === "none" || spec.textStroke === "thick" ? 0 : 3;
+			const start = Math.round((lines.length === 1 ? 23 : 19) * scale);
 			lines.forEach((line, i) => {
 				const size = this.#fitSize(line, start, textW, 600);
 				c.font = `600 ${size}px ${FONT}`;
 				const txt = this.#ellipsis(line, textW);
-				const y = lines.length === 1 ? bandY + bandH / 2 + 1 : bandY + 13 + i * 24;
+				const y = lines.length === 1 ? bandY + bandH / 2 + 1 : bandY + 13 * scale + i * 24 * scale;
+				if (spec.textStroke === "thick") this.#stroke(txt, S / 2, y, 4);
 				c.fillText(txt, S / 2, y);
 			});
 			c.shadowBlur = 0;
@@ -244,6 +251,18 @@ export class KeyRenderer {
 
 		c.restore();
 		return this.cv.toDataURL("image/png");
+	}
+
+	/** Contour noir sous un texte (lettres plus lisibles sur une image chargée) */
+	#stroke(text, x, y, width) {
+		const c = this.ctx;
+		c.save();
+		c.shadowBlur = 0;
+		c.lineJoin = "round";
+		c.lineWidth = width;
+		c.strokeStyle = "rgba(0,0,0,0.95)";
+		c.strokeText(text, x, y);
+		c.restore();
 	}
 
 	#badge(text, x, y, bg) {

@@ -6,7 +6,8 @@ import math, os, sys
 from PIL import Image, ImageDraw
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "com.vttdeck.foundry.sdPlugin", "imgs")
-COLORS = {"character": (122, 34, 44), "pf2e": (84, 58, 128), "numpad": (160, 72, 48), "ambiance": (36, 118, 128), "page": (134, 118, 44), "sequence": (98, 66, 140), "dial": (70, 74, 88)}
+COLORS = {"character": (122, 34, 44), "pf2e": (84, 58, 128), "numpad": (160, 72, 48), "ambiance": (36, 118, 128), "page": (134, 118, 44), "sequence": (98, 66, 140), "dial": (70, 74, 88),
+          "daggerheart": (107, 74, 18), "coc7": (29, 61, 58), "wfrp4e": (91, 44, 20)}
 U = 512  # dessin en haute résolution puis réduction (anticrénelage)
 W = (255, 255, 255, 255)
 
@@ -68,13 +69,40 @@ def pf2e(d):
         r = 84
         d.polygon([(cx, 256 - r * 1.35), (cx + r, 256), (cx, 256 + r * 1.35), (cx - r, 256)], fill=W)
 
+def daggerheart(d):
+    # dualité : cercle à moitié plein (deux dés, Espoir et Peur)
+    d.ellipse([66, 66, 446, 446], outline=W, width=36)
+    d.pieslice([66, 66, 446, 446], 90, 270, fill=W)
+    d.ellipse([196, 126, 316, 246], fill=(0, 0, 0, 0))
+    d.ellipse([226, 156, 286, 216], fill=W)
+    d.ellipse([196, 266, 316, 386], fill=W)
+    d.ellipse([226, 296, 286, 356], fill=(0, 0, 0, 0))
+
+def coc7(d):
+    # œil grand ouvert : la Santé mentale
+    d.chord([40, 130, 472, 520], 200, 340, fill=W)
+    d.chord([40, -8, 472, 382], 20, 160, fill=W)
+    d.ellipse([176, 176, 336, 336], fill=(0, 0, 0, 0))
+    d.ellipse([216, 216, 296, 296], fill=W)
+
+def wfrp4e(d):
+    # crâne : un monde sombre et dangereux
+    d.ellipse([96, 56, 416, 360], fill=W)
+    d.rounded_rectangle([176, 300, 336, 440], radius=26, fill=W)
+    d.ellipse([150, 170, 240, 270], fill=(0, 0, 0, 0))
+    d.ellipse([272, 170, 362, 270], fill=(0, 0, 0, 0))
+    d.polygon([(256, 280), (230, 330), (282, 330)], fill=(0, 0, 0, 0))
+    for x in (214, 256, 298):
+        d.rectangle([x - 8, 380, x + 8, 440], fill=(0, 0, 0, 0))
+
 def glyph(fn):
     im = Image.new("RGBA", (U, U), (0, 0, 0, 0))
     fn(ImageDraw.Draw(im))
     return im
 
 def main():
-    for name, fn in (("character", character), ("pf2e", pf2e), ("numpad", numpad), ("ambiance", ambiance), ("page", page), ("sequence", sequence), ("dial", dial)):
+    for name, fn in (("character", character), ("pf2e", pf2e), ("numpad", numpad), ("ambiance", ambiance), ("page", page), ("sequence", sequence), ("dial", dial),
+                     ("daggerheart", daggerheart), ("coc7", coc7), ("wfrp4e", wfrp4e)):
         g = glyph(fn)
         for size, suffix in ((20, ""), (40, "@2x")):
             g.resize((size, size), Image.LANCZOS).save(os.path.join(ROOT, "actions", f"{name}{suffix}.png"))

@@ -18,7 +18,10 @@ export const COLORS = {
 	sequence: "#3c2a52",
 	dial: "#2b2b33",
 	character: "#5c1f28",
-	pf2e: "#3d2a5c"
+	pf2e: "#3d2a5c",
+	daggerheart: "#6b4a12",
+	coc7: "#1d3d3a",
+	wfrp4e: "#5b2c14"
 };
 
 export const BORDER = {

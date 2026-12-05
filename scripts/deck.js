@@ -8,6 +8,14 @@ import { UserError, ProError, failPro, safeData } from "./helpers.js";
 const GLYPH_RE = /^[MmLlHhVvCcSsQqTtAaZz0-9eE.,\s+-]+$/;
 export const validGlyph = (d) => (typeof d === "string" && d.length <= 30000 && GLYPH_RE.test(d) ? d : null);
 
+/** Apparence générale envoyée par le plugin : seules ces valeurs passent */
+const APPEARANCE_VALUES = { textPos: ["bottom", "top"], textSize: ["small", "normal", "large"], outline: ["normal", "thick", "none"] };
+export function cleanAppearance(a) {
+	const out = {};
+	for (const [k, ok] of Object.entries(APPEARANCE_VALUES)) out[k] = ok.includes(a?.[k]) ? a[k] : k === "textPos" ? "bottom" : "normal";
+	return out;
+}
+
 /**
  * Cœur du module : registre des touches visibles, file de rendu,
  * écoute des hooks Foundry et exécution des appuis.
@@ -123,6 +131,7 @@ export class Deck {
 		switch (msg.type) {
 			case "hello":
 				this.plugin = { version: msg.version, protocol: msg.protocol };
+				this.appearance = cleanAppearance(msg.appearance);
 				this.keys.clear();
 				this.signatures.clear();
 				this.devices.clear();
@@ -183,6 +192,12 @@ export class Deck {
 				if (msg.event === "disconnect") this.devices.delete(msg.device.id);
 				else this.devices.set(msg.device.id, msg.device);
 				this.#refreshStatusApp();
+				break;
+			case "appearance":
+				// apparence générale changée dans l'inspecteur : toutes les touches sont redessinées
+				this.appearance = cleanAppearance(msg.appearance);
+				this.signatures.clear();
+				this.queueAll();
 				break;
 			case "replaced":
 				this.bridge.kick();
@@ -441,8 +456,13 @@ export class Deck {
 			return spec;
 		}
 		spec.bg = s.bgColor || spec.bg || defaultColor(key.action);
-		// texte en haut de la touche : plus lisible sur un Stream Deck incliné (reflets en bas des boutons)
-		if (s.textPos === "top") spec.textTop = true;
+		// texte en haut de la touche : plus lisible sur un Stream Deck incliné (reflets en bas des boutons).
+		// « Réglage général » (ou rien) : la position choisie pour toutes les touches dans l'inspecteur
+		const look = this.appearance ?? cleanAppearance();
+		const pos = s.textPos === "top" || s.textPos === "bottom" ? s.textPos : look.textPos;
+		if (pos === "top") spec.textTop = true;
+		if (look.textSize !== "normal") spec.textScale = look.textSize;
+		if (look.outline !== "normal") spec.textStroke = look.outline;
 		if (s.customImage) {
 			spec.image = s.customImage;
 			spec.fit = spec.fit ?? "cover";

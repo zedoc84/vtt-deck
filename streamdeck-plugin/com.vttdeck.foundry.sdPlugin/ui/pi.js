@@ -7,6 +7,13 @@ let actionUUID = null;
 let settings = {};
 /** « Keypad » (touche) ou « Encoder » (molette du Stream Deck + / + XL) */
 let controller = "Keypad";
+/** Apparence générale (toutes les touches), réglée dans les réglages globaux du plugin */
+let appearance = null;
+const APPEARANCE = {
+	textPos: [["bottom", "Texte en bas"], ["top", "Texte en haut"]],
+	textSize: [["small", "Petit"], ["normal", "Normal"], ["large", "Grand"]],
+	outline: [["normal", "Ombre légère"], ["thick", "Contour épais"], ["none", "Aucun"]]
+};
 const data = {}; // what -> items
 const offline = {}; // what -> bool
 
@@ -301,7 +308,10 @@ const EN = {
 	"Macros : faire défiler": "Macros: browse",
 	"Tourner : volume. Appuyer : couper / rétablir.": "Turn: volume. Press: mute / restore.",
 	"Tourner : plus clair / plus sombre. Appuyer : jour ↔ nuit.": "Turn: lighter / darker. Press: day ↔ night.",
-	"Tourner : PV ou autre jauge du jeton sélectionné (appliqués après un court arrêt). Appuyer : appliquer tout de suite.": "Turn: HP or another gauge of the selected token (applied after a short pause). Press: apply now.",
+	"Tourner : PV ou autre jauge du jeton sélectionné (appliqués après un court arrêt). Appuyer : appliquer tout de suite, ou remettre la jauge au maximum (réglage « Appui »).": "Turn: HP or another gauge of the selected token (applied after a short pause). Press: apply now, or refill the gauge to its maximum (\"On press\" setting).",
+	"Appliquer tout de suite": "Apply now",
+	"Remettre au maximum": "Refill to maximum",
+	"« Remettre au maximum » : la jauge repart à son maximum (ex. PV 5/20 → 20/20), seulement pour une jauge qui a un maximum. Toucher l'écran applique toujours tout de suite.": "\"Refill to maximum\": the gauge goes back to its maximum (e.g. HP 5/20 → 20/20), only for a gauge that has a maximum. Touching the screen always applies now.",
 	"Tourner : tour suivant / précédent. Appuyer : centrer sur le combattant actif.": "Turn: next / previous turn. Press: centre on the active combatant.",
 	"Tourner : zoom. Appuyer : zoom normal, centré sur le jeton sélectionné.": "Turn: zoom. Press: normal zoom, centred on the selected token.",
 	"Tourner : sélectionne le jeton du personnage suivant et centre la vue.": "Turn: selects the next character's token and centres the view.",
@@ -551,6 +561,174 @@ const EN = {
 	"ex. resources.legact, attributes.hd": "e.g. resources.legact, attributes.hd",
 	"Chemin dans les données du personnage, avec ou sans « system. ». Une valeur avec maximum (PV, ressources) se règle comme les PV ; un nombre simple aussi.": "Path in the character's data, with or without \"system.\". A value with a maximum (HP, resources) is adjusted like HP; a plain number too.",
 	"Objets de": "Items of",
+	"Lumière du jeton": "Token light",
+	"Torche": "Torch",
+	"Lanterne": "Lantern",
+	"Bougie": "Candle",
+	"Sort de lumière": "Light spell",
+	"Éteindre": "Light off",
+	"Un appui allume, un second éteint. Avec « Jeton sélectionné », tous les jetons sélectionnés.": "One press turns it on, a second turns it off. With \"Selected token\", every selected token.",
+	"Lumière vive": "Bright light",
+	"selon la lumière": "from the preset",
+	"Vide = rayon du préréglage, converti selon la scène (pieds ou mètres).": "Empty = preset radius, converted for the scene (feet or metres).",
+	"Pénombre": "Dim light",
+	"couleur personnalisée": "custom colour",
+	"Minuteur": "Timer",
+	"temps du tour dans la barre": "turn time in the bar",
+	"S'affiche quand une touche Système « Minuteur du tour de combat » est sur le Stream Deck. L'écran montre aussi le portrait du combattant actif.": "Shown when a System \"Combat turn timer\" key is on the Stream Deck. The screen also shows the active combatant's portrait.",
+	"Résumé de séance": "Session summary",
+	"Le relevé tourne chez le MJ tant que cette touche est sur son Stream Deck : combats, rounds, 20 et 1 naturels, personnages tombés à 0 PV, notes. Une pause de plus de 6 h ouvre une nouvelle séance. L'appui écrit le résumé dans la page du jour.": "Tracking runs on the GM's side while this key is on their Stream Deck: combats, rounds, natural 20s and 1s, characters dropped to 0 HP, notes. A break of more than 6 hours starts a new session. Pressing writes the summary into today's page.",
+	"Après": "Afterwards",
+	"ouvrir la page du journal": "open the journal page",
+	"publier aussi le résumé dans le chat": "also post the summary in the chat",
+	"Réglage général": "General setting",
+	"Apparence générale (toutes les touches)": "General appearance (all keys)",
+	"Plugin non joint : réglage indisponible pour l'instant.": "Plugin not reached: setting unavailable for now.",
+	"Taille du texte": "Text size",
+	"Lettres": "Letters",
+	"Petit": "Small",
+	"Normal": "Normal",
+	"Grand": "Large",
+	"Ombre légère": "Light shadow",
+	"Contour épais": "Thick outline",
+	"Aucun": "None",
+	"Pour toutes les touches VTT Deck de tous vos Stream Deck. Une touche dont la position n'est pas « Réglage général » garde la sienne.": "For every VTT Deck key on all your Stream Decks. A key whose position is not \"General setting\" keeps its own.",
+	"Système Daggerheart (Foundryborne 2.x, Foundry 14). Jets de trait et attaques avec la fenêtre du système (ou directs), Espoir, Stress, PV et Armure, états, projecteurs, repos. Pour le MJ : la Peur, les comptes à rebours et « Groupe : demander un jet », qui poste un bouton de jet de Dualité : chaque joueur lance pour son personnage.": "Daggerheart system (Foundryborne 2.x, Foundry 14). Trait rolls and attacks with the system's dialog (or direct), Hope, Stress, HP and Armor, conditions, spotlight, rests. For the GM: Fear, countdowns and \"Party: request a roll\", which posts a Duality roll button: each player rolls for their own character.",
+	"Arme": "Weapon",
+	"La touche suit l'arme équipée sur la fiche.": "The key follows the weapon equipped on the sheet.",
+	"ex. Potion de soins mineure": "e.g. Minor Health Potion",
+	"Nom tel qu'il est écrit sur la fiche (majuscules et accents indifférents). Une carte rangée au coffre est grisée.": "Name as written on the sheet (case and accents ignored). A card stored in the vault is greyed out.",
+	"Passe par le système : le Stress en trop devient des PV, comme sur la fiche.": "Goes through the system: excess Stress turns into HP, as on the sheet.",
+	"Appuyer ajoute ou retire l'état.": "Pressing adds or removes the condition.",
+	"Ouvre la fenêtre de temps mort du système pour choisir les actions.": "Opens the system's downtime window to choose the moves.",
+	"vide = le premier": "empty = the first one",
+	"Nom du compte à rebours (le début suffit). Les joueurs ne voient que ceux qui leur sont visibles.": "Countdown name (the beginning is enough). Players only see the ones visible to them.",
+	"Difficulté": "Difficulty",
+	"facultatif : affichée sur le bouton de jet": "optional: shown on the roll button",
+	"Jet de trait": "Trait roll",
+	"Attaque avec une arme": "Weapon attack",
+	"Objet, carte de domaine ou capacité": "Item, domain card or feature",
+	"Espoir": "Hope",
+	"Stress (cases)": "Stress (slots)",
+	"Points de vie (cases)": "Hit Points (slots)",
+	"Armure (cases)": "Armor (slots)",
+	"État (Caché, Entravé, Vulnérable)": "Condition (Hidden, Restrained, Vulnerable)",
+	"Projecteurs": "Spotlight",
+	"Repos court ou long": "Short or long rest",
+	"Peur (MJ)": "Fear (GM)",
+	"Groupe : demander un jet (MJ)": "Party: request a roll (GM)",
+	"Arme principale équipée": "Equipped primary weapon",
+	"Arme secondaire équipée": "Equipped secondary weapon",
+	"Dépenser 1 Espoir": "Spend 1 Hope",
+	"Gagner 1 Espoir": "Gain 1 Hope",
+	"Cocher 1 case": "Mark 1 slot",
+	"Effacer 1 case": "Clear 1 slot",
+	"Vulnérable": "Vulnerable",
+	"Gagner 1 Peur": "Gain 1 Fear",
+	"Dépenser 1 Peur": "Spend 1 Fear",
+	"Retirer 1 (avancer)": "Remove 1 (advance)",
+	"Ajouter 1": "Add 1",
+	"Agilité": "Agility",
+	"Présence": "Presence",
+	"Savoir": "Knowledge",
+	"Système L'Appel de Cthulhu 7e (CoC7 9 ou plus, Foundry 13 et 14). Tests de compétence et de caractéristique avec la fenêtre de dés bonus et malus du système, armes, Chance, Santé mentale, PV, PM et états. Pour le Gardien : « Groupe : demander… » poste un lien de test dans le chat, chaque joueur lance pour son investigateur.": "Call of Cthulhu 7th Edition system (CoC7 9 or later, Foundry 13 and 14). Skill and characteristic rolls with the system's bonus and penalty dice dialog, weapons, Luck, Sanity, HP, MP and conditions. For the Keeper: \"Party: request…\" posts a roll link in the chat, each player rolls for their own investigator.",
+	"Force (FOR)": "Strength (STR)",
+	"Constitution (CON)": "Constitution (CON)",
+	"Taille (TAI)": "Size (SIZ)",
+	"Dextérité (DEX)": "Dexterity (DEX)",
+	"Apparence (APP)": "Appearance (APP)",
+	"Intelligence (INT)": "Intelligence (INT)",
+	"Pouvoir (POU)": "Power (POW)",
+	"Éducation (ÉDU)": "Education (EDU)",
+	"Test de compétence": "Skill roll",
+	"Chance": "Luck",
+	"Santé mentale": "Sanity",
+	"Points de vie": "Hit Points",
+	"Points de magie": "Magic Points",
+	"État (Blessure grave, À terre, Folie…)": "Condition (Major wound, Prone, Insanity…)",
+	"Groupe : demander un test (Gardien)": "Party: request a roll (Keeper)",
+	"Groupe : demander un test de Santé mentale (Gardien)": "Party: request a Sanity roll (Keeper)",
+	"Test": "Roll",
+	"ex. Trouver Objet Caché": "e.g. Spot Hidden",
+	"Nom tel qu'il est écrit sur la fiche (le début suffit, majuscules et accents indifférents).": "Name as written on the sheet (the beginning is enough, case and accents ignored).",
+	"ex. Revolver .38": "e.g. .38 Revolver",
+	"Sans cible, le système demande s'il faut continuer (réglage du monde).": "Without a target, the system asks whether to go on (world setting).",
+	"Test de Chance": "Luck roll",
+	"Dépenser 1 point de Chance": "Spend 1 Luck point",
+	"Test de Santé mentale": "Sanity roll",
+	"Perdre 1 point": "Lose 1 point",
+	"Une perte passe par le système : folie temporaire ou persistante selon les règles.": "A loss goes through the system: temporary or indefinite insanity according to the rules.",
+	"Retirer 1 point": "Remove 1 point",
+	"Ajouter 1 point": "Add 1 point",
+	"Blessure grave": "Major wound",
+	"Mourant": "Dying",
+	"Folie temporaire": "Temporary insanity",
+	"Folie persistante": "Indefinite insanity",
+	"Ordinaire": "Regular",
+	"Majeure (½)": "Hard (½)",
+	"Extrême (⅕)": "Extreme (⅕)",
+	"Dés": "Dice",
+	"2 dés malus": "2 penalty dice",
+	"1 dé malus": "1 penalty die",
+	"Aucun dé bonus ni malus": "No bonus or penalty die",
+	"1 dé bonus": "1 bonus die",
+	"2 dés bonus": "2 bonus dice",
+	"Perte (réussite)": "Loss (success)",
+	"Perte (échec)": "Loss (failure)",
+	"ex. 0 ou 1": "e.g. 0 or 1",
+	"ex. 1D6": "e.g. 1D6",
+	"Un nombre ou des dés (1D6, 1D4+1). Le lien posté applique la perte selon le résultat.": "A number or dice (1D6, 1D4+1). The posted link applies the loss according to the result.",
+	"Système Warhammer Fantasy 4e (wfrp4e, Foundry 14). Tests de compétence, de caractéristique et d'arme avec la fenêtre du système, Avantage, Blessures, Fortune, Détermination, Corruption et états. Pour le MJ : Peur, Terreur et exposition à la Corruption postent le message du système, chaque joueur fait son test.": "Warhammer Fantasy Roleplay 4th Edition system (wfrp4e, Foundry 14). Skill, characteristic and weapon tests with the system's dialog, Advantage, Wounds, Fortune, Resolve, Corruption and conditions. For the GM: Fear, Terror and Corruption exposure post the system's message, each player makes their own test.",
+	"Capacité de Combat (CC)": "Weapon Skill (WS)",
+	"Capacité de Tir (CT)": "Ballistic Skill (BS)",
+	"Force (F)": "Strength (S)",
+	"Endurance (E)": "Toughness (T)",
+	"Initiative (I)": "Initiative (I)",
+	"Agilité (Ag)": "Agility (Ag)",
+	"Dextérité (Dex)": "Dexterity (Dex)",
+	"Intelligence (Int)": "Intelligence (Int)",
+	"Force Mentale (FM)": "Willpower (WP)",
+	"Sociabilité (Soc)": "Fellowship (Fel)",
+	"Test d'arme": "Weapon test",
+	"Avantage": "Advantage",
+	"Blessures": "Wounds",
+	"Points de Fortune": "Fortune points",
+	"Points de Détermination": "Resolve points",
+	"Points de Corruption": "Corruption points",
+	"Groupe : Peur (MJ)": "Party: Fear (GM)",
+	"Groupe : Terreur (MJ)": "Party: Terror (GM)",
+	"Groupe : exposition à la Corruption (MJ)": "Party: Corruption exposure (GM)",
+	"ex. Calme, Corps à corps (Base)": "e.g. Cool, Melee (Basic)",
+	"ex. Épée": "e.g. Sword",
+	"Très facile (+60)": "Very Easy (+60)",
+	"Facile (+40)": "Easy (+40)",
+	"Accessible (+20)": "Average (+20)",
+	"Intermédiaire (+0)": "Challenging (+0)",
+	"Difficile (−10)": "Difficult (−10)",
+	"Ardu (−20)": "Hard (−20)",
+	"Très difficile (−30)": "Very Hard (−30)",
+	"Difficulté proposée dans la fenêtre de test (modifiable avant de lancer).": "Difficulty offered in the test dialog (can be changed before rolling).",
+	"Retirer 1": "Remove 1",
+	"Perdre 1 Blessure": "Lose 1 Wound",
+	"Récupérer 1 Blessure": "Recover 1 Wound",
+	"En flammes": "Ablaze",
+	"Hémorragie": "Bleeding",
+	"Brisé": "Broken",
+	"Assourdi": "Deafened",
+	"Empêtré": "Entangled",
+	"Exténué": "Fatigued",
+	"Empoisonné": "Poisoned",
+	"Assommé": "Stunned",
+	"Surpris": "Surprised",
+	"Un état sans valeur (À terre…) est ajouté ou retiré. Les effets du système s'appliquent (Exténué après Hémorragie…).": "A condition without a value (Prone…) is added or removed. The system's effects apply (Fatigued after Bleeding…).",
+	"Rang": "Rating",
+	"ex. 2 pour Peur (2)": "e.g. 2 for Fear (2)",
+	"Source": "Source",
+	"ex. Goule (facultatif)": "e.g. Ghoul (optional)",
+	"Exposition": "Exposure",
+	"Mineure": "Minor",
+	"Modérée": "Moderate",
+	"Majeure": "Major",
 	"Le port doit être identique à celui réglé dans Foundry (Paramètres du module « VTT Deck »). Le réglage s'applique à tout le plugin.": "The port must match the one set in Foundry (\"VTT Deck\" module settings). This setting applies to the whole plugin."
 };
 const tr = (s) => (s == null || LANG === "fr" ? s : EN[s] ?? s);
@@ -618,7 +796,19 @@ const SCHEMAS = {
 				["select", "Sélectionner + centrer"], ["pan", "Centrer la vue"], ["sheet", "Ouvrir/fermer la fiche"], ["target", "Cibler", 1],
 				["hide", "Cacher/montrer (MJ)", 1], ["status", "Basculer un état", 1], ["hp", "Modifier la barre 1", 1], ["combat", "Ajouter/retirer du combat", 1],
 				["move", "Déplacer d'une case", 1], ["rotate", "Pivoter", 1], ["elevation", "Changer l'altitude", 1],
-				["levelUp", "Monter d'un niveau (Foundry v14)", 1], ["levelDown", "Descendre d'un niveau (Foundry v14)", 1], ["none", "Rien"]) },
+				["levelUp", "Monter d'un niveau (Foundry v14)", 1], ["levelDown", "Descendre d'un niveau (Foundry v14)", 1],
+				["light", "Lumière du jeton", 1], ["none", "Rien"]) },
+			{ key: "lightPreset", label: "Lumière", type: "select", default: "torch", pro: true, show: (s) => s.onPress === "light", options: opt(
+				["torch", "Torche"], ["lantern", "Lanterne"], ["candle", "Bougie"], ["spell", "Sort de lumière"], ["off", "Éteindre"]),
+				note: "Un appui allume, un second éteint. Avec « Jeton sélectionné », tous les jetons sélectionnés." },
+			{ key: "lightBright", label: "Lumière vive", type: "number", min: 0, max: 1000, step: 0.5, pro: true, placeholder: "selon la lumière",
+				show: (s) => s.onPress === "light" && s.lightPreset !== "off", note: "Vide = rayon du préréglage, converti selon la scène (pieds ou mètres)." },
+			{ key: "lightDim", label: "Pénombre", type: "number", min: 0, max: 1000, step: 0.5, pro: true, placeholder: "selon la lumière",
+				show: (s) => s.onPress === "light" && s.lightPreset !== "off" },
+			{ key: "lightOwnColor", label: "Couleur", type: "checkbox", default: false, pro: true, text: "couleur personnalisée",
+				show: (s) => s.onPress === "light" && s.lightPreset !== "off" },
+			{ key: "lightColor", label: "Teinte", type: "color", colorDefault: "#ffad58", pro: true,
+				show: (s) => s.onPress === "light" && s.lightPreset !== "off" && s.lightOwnColor },
 			{ key: "dir", label: "Direction", type: "select", default: "up", pro: true, show: (s) => s.onPress === "move", options: opt(
 				["up", "↑ Haut"], ["down", "↓ Bas"], ["left", "← Gauche"], ["right", "→ Droite"],
 				["upLeft", "↖ Haut-gauche"], ["upRight", "↗ Haut-droite"], ["downLeft", "↙ Bas-gauche"], ["downRight", "↘ Bas-droite"]),
@@ -678,7 +868,7 @@ const SCHEMAS = {
 				["weather", "Météo", 1], ["time", "Temps de jeu", 1], ["showImage", "Montrer une image aux joueurs", 1], ["showJournal", "Montrer un journal aux joueurs", 1],
 				["door", "Porte", 1], ["light", "Lumière", 1], ["alerts", "Alertes (20, 1, message privé)", 1],
 				["clearTargets", "Effacer les cibles", 1], ["targetNext", "Cibler l'ennemi suivant", 1], ["rollPool", "Lancer la réserve de dés (molette Dés)", 1],
-				["sessionNote", "Journal de séance (note datée)", 1], ["turnTimer", "Minuteur du tour de combat", 1], ["fogZone", "Zone de brouillard (révéler / cacher)", 1]) },
+				["sessionNote", "Journal de séance (note datée)", 1], ["turnTimer", "Minuteur du tour de combat", 1], ["fogZone", "Zone de brouillard (révéler / cacher)", 1], ["sessionSummary", "Résumé de séance", 1]) },
 			{ key: "control", label: "Contrôle", type: "select", source: "controls", show: (s) => s.fn === "control" },
 			{ key: "tool", label: "Outil", type: "select", source: "tools", show: (s) => s.fn === "control" },
 			{ key: "tab", label: "Onglet", type: "select", default: "chat", options: TABS, show: (s) => s.fn === "sidebar" },
@@ -735,6 +925,10 @@ const SCHEMAS = {
 			{ key: "lightId", label: "Lumière", type: "capture", source: "selectedLight", sceneKey: "sceneId", pro: true, show: (s) => s.fn === "fogZone",
 				note: "Placez une lumière qui couvre la zone, sélectionnez-la (outil Éclairage), puis cliquez sur « Utiliser la sélection ». La touche l'allume avec « Fournit la vision » (la zone devient visible pour les joueurs) ou l'éteint. Une zone déjà vue reste explorée : « Réinitialiser le brouillard » l'efface." },
 			{ key: "zoneName", label: "Nom", type: "text", placeholder: "ex. Crypte", pro: true, show: (s) => s.fn === "fogZone" },
+			{ key: "journalId", label: "Journal", type: "select", source: "journals", emptyLabel: "(Journal de séance, créé au besoin)", pro: true, show: (s) => s.fn === "sessionSummary",
+				note: "Le relevé tourne chez le MJ tant que cette touche est sur son Stream Deck : combats, rounds, 20 et 1 naturels, personnages tombés à 0 PV, notes. Une pause de plus de 6 h ouvre une nouvelle séance. L'appui écrit le résumé dans la page du jour." },
+			{ key: "summaryOpen", label: "Après", type: "checkbox", default: true, pro: true, text: "ouvrir la page du journal", show: (s) => s.fn === "sessionSummary" },
+			{ key: "summaryChat", label: "", type: "checkbox", default: false, pro: true, text: "publier aussi le résumé dans le chat", show: (s) => s.fn === "sessionSummary" },
 			{ key: "includeNeutral", label: "Cibles", type: "checkbox", default: false, pro: true, text: "inclure les jetons neutres", show: (s) => s.fn === "targetNext" },
 			{ key: "panToTarget", label: "Vue", type: "checkbox", default: true, pro: true, text: "centrer sur la cible", show: (s) => s.fn === "targetNext" }
 		]
@@ -849,7 +1043,7 @@ const DIAL_NOTES = {
 	ambientVolume: "Tourner : volume. Appuyer : couper / rétablir.",
 	interfaceVolume: "Tourner : volume. Appuyer : couper / rétablir.",
 	darkness: "Tourner : plus clair / plus sombre. Appuyer : jour ↔ nuit.",
-	tokenHp: "Tourner : PV ou autre jauge du jeton sélectionné (appliqués après un court arrêt). Appuyer : appliquer tout de suite.",
+	tokenHp: "Tourner : PV ou autre jauge du jeton sélectionné (appliqués après un court arrêt). Appuyer : appliquer tout de suite, ou remettre la jauge au maximum (réglage « Appui »).",
 	initiative: "Tourner : tour suivant / précédent. Appuyer : centrer sur le combattant actif.",
 	zoom: "Tourner : zoom. Appuyer : zoom normal, centré sur le jeton sélectionné.",
 	party: "Tourner : sélectionne le jeton du personnage suivant et centre la vue.",
@@ -872,12 +1066,17 @@ SCHEMAS.dial = {
 			["party", "Groupe : passer d'un personnage à l'autre"], ["scenes", "Scènes : faire défiler"], ["targets", "Cibles : parcourir et cibler"],
 			["tracks", "Musique : choisir une piste"], ["dice", "Dés : préparer un lancer"], ["macros", "Macros : faire défiler"],
 			["backgrounds", "Scène : changer l'image de fond"]) },
+		{ key: "showTurnTimer", label: "Minuteur", type: "checkbox", default: true, show: (s) => dialFn(s) === "initiative",
+			text: "temps du tour dans la barre", note: "S'affiche quand une touche Système « Minuteur du tour de combat » est sur le Stream Deck. L'écran montre aussi le portrait du combattant actif." },
 		{ key: "gauge", label: "Jauge", type: "select", default: "bar1", show: (s) => dialFn(s) === "tokenHp", options: opt(
 			["bar1", "PV (barre 1 du jeton)"], ["bar2", "Barre 2 du jeton"], ["attr", "Attribut de la fiche (chemin)"]) },
 		{ key: "attrPath", label: "Chemin", type: "text", placeholder: "ex. resources.legact, attributes.hd", show: (s) => dialFn(s) === "tokenHp" && s.gauge === "attr",
 			note: "Chemin dans les données du personnage, avec ou sans « system. ». Une valeur avec maximum (PV, ressources) se règle comme les PV ; un nombre simple aussi." },
 		{ key: "step", label: "Pas", type: "number", min: 1, show: (s) => ["musicVolume", "ambientVolume", "interfaceVolume", "darkness", "tokenHp"].includes(dialFn(s)),
 			note: "par cran de molette : en % (volumes, obscurité) ou en PV" },
+		{ key: "hpPress", label: "Appui", type: "select", default: "apply", show: (s) => dialFn(s) === "tokenHp", options: opt(
+			["apply", "Appliquer tout de suite"], ["max", "Remettre au maximum"]),
+			note: "« Remettre au maximum » : la jauge repart à son maximum (ex. PV 5/20 → 20/20), seulement pour une jauge qui a un maximum. Toucher l'écran applique toujours tout de suite." },
 		...partyFields((s) => dialFn(s) === "party"),
 		{ key: "partyPress", label: "Appui", type: "select", default: "sheet", show: (s) => dialFn(s) === "party", options: opt(
 			["sheet", "Ouvrir/fermer la fiche"], ["target", "Cibler / ne plus cibler"], ["select", "Sélectionner + centrer"]) },
@@ -1007,6 +1206,163 @@ SCHEMAS.pf2e = {
 	]
 };
 
+/* Personnage Daggerheart (VTT Deck Premium, système daggerheart de Foundryborne) */
+const DH_TRAITS = opt(["agility", "Agilité"], ["strength", "Force"], ["finesse", "Finesse"], ["instinct", "Instinct"], ["presence", "Présence"], ["knowledge", "Savoir"]);
+const DH_GROUP = ["fear", "countdown", "groupTrait"];
+const dhFn = (s) => s.fn ?? "trait";
+const dhPersonal = (s) => !DH_GROUP.includes(dhFn(s));
+SCHEMAS.daggerheart = {
+	pro: true,
+	help: "Système Daggerheart (Foundryborne 2.x, Foundry 14). Jets de trait et attaques avec la fenêtre du système (ou directs), Espoir, Stress, PV et Armure, états, projecteurs, repos. Pour le MJ : la Peur, les comptes à rebours et « Groupe : demander un jet », qui poste un bouton de jet de Dualité : chaque joueur lance pour son personnage.",
+	fields: [
+		{ key: "fn", label: "Fonction", type: "select", default: "trait", options: opt(
+			["trait", "Jet de trait"], ["weapon", "Attaque avec une arme"], ["item", "Objet, carte de domaine ou capacité"],
+			["hope", "Espoir"], ["stress", "Stress (cases)"], ["hitPoints", "Points de vie (cases)"], ["armor", "Armure (cases)"],
+			["condition", "État (Caché, Entravé, Vulnérable)"], ["spotlight", "Projecteurs"], ["rest", "Repos court ou long"],
+			["fear", "Peur (MJ)"], ["countdown", "Compte à rebours"], ["groupTrait", "Groupe : demander un jet (MJ)"]) },
+		{ key: "target", label: "Personnage", type: "select", default: "selected", show: dhPersonal, options: opt(
+			["selected", "Jeton sélectionné"], ["mine", "Mon personnage (joueur)"], ["actor", "Personnage précis"], ["turn", "Combattant actif"],
+			["party", "Groupe : un personnage par touche"]),
+			note: "Groupe : copiez la touche sur plusieurs emplacements, chaque touche prend un personnage du groupe." },
+		...partyFields((s) => dhPersonal(s) && s.target === "party"),
+		{ key: "actorId", label: "Personnage", type: "select", source: "actors", show: (s) => dhPersonal(s) && s.target === "actor" },
+		{ key: "trait", label: "Trait", type: "select", default: "agility", show: (s) => ["trait", "groupTrait"].includes(dhFn(s)), options: DH_TRAITS },
+		{ key: "weapon", label: "Arme", type: "select", default: "primary", show: (s) => dhFn(s) === "weapon", options: opt(
+			["primary", "Arme principale équipée"], ["secondary", "Arme secondaire équipée"]),
+			note: "La touche suit l'arme équipée sur la fiche." },
+		{ key: "itemName", label: "Nom", type: "text", placeholder: "ex. Potion de soins mineure", show: (s) => dhFn(s) === "item",
+			note: "Nom tel qu'il est écrit sur la fiche (majuscules et accents indifférents). Une carte rangée au coffre est grisée." },
+		{ key: "step", label: "Appui", type: "select", default: "spend", show: (s) => dhFn(s) === "hope", options: opt(
+			["spend", "Dépenser 1 Espoir"], ["gain", "Gagner 1 Espoir"]) },
+		{ key: "step", label: "Appui", type: "select", default: "mark", show: (s) => ["stress", "hitPoints", "armor"].includes(dhFn(s)), options: opt(
+			["mark", "Cocher 1 case"], ["down", "Effacer 1 case"]),
+			note: "Passe par le système : le Stress en trop devient des PV, comme sur la fiche." },
+		{ key: "condition", label: "État", type: "select", default: "hidden", show: (s) => dhFn(s) === "condition", options: opt(
+			["hidden", "Caché"], ["restrained", "Entravé"], ["vulnerable", "Vulnérable"]),
+			note: "Appuyer ajoute ou retire l'état." },
+		{ key: "restType", label: "Repos", type: "select", default: "short", show: (s) => dhFn(s) === "rest", options: opt(
+			["short", "Repos court"], ["long", "Repos long"]),
+			note: "Ouvre la fenêtre de temps mort du système pour choisir les actions." },
+		{ key: "step", label: "Appui", type: "select", default: "up", show: (s) => dhFn(s) === "fear", options: opt(
+			["up", "Gagner 1 Peur"], ["down", "Dépenser 1 Peur"]) },
+		{ key: "countdownName", label: "Nom", type: "text", placeholder: "vide = le premier", show: (s) => dhFn(s) === "countdown",
+			note: "Nom du compte à rebours (le début suffit). Les joueurs ne voient que ceux qui leur sont visibles." },
+		{ key: "step", label: "Appui", type: "select", default: "down", show: (s) => dhFn(s) === "countdown", options: opt(
+			["down", "Retirer 1 (avancer)"], ["up", "Ajouter 1"]) },
+		{ key: "dc", label: "Difficulté", type: "number", min: 0, show: (s) => dhFn(s) === "groupTrait", note: "facultatif : affichée sur le bouton de jet" },
+		{ key: "fast", label: "Rapide", type: "checkbox", default: false, show: (s) => ["trait", "weapon", "item"].includes(dhFn(s)),
+			text: "sans fenêtre de réglage (lance directement)" },
+		{ key: "showName", label: "Afficher", type: "checkbox", default: true, show: dhPersonal, text: "écrire le nom du personnage sur la touche" }
+	]
+};
+
+/* Investigateur L'Appel de Cthulhu 7e (VTT Deck Premium, système CoC7) */
+const COC_CHARACS = opt(["str", "Force (FOR)"], ["con", "Constitution (CON)"], ["siz", "Taille (TAI)"], ["dex", "Dextérité (DEX)"],
+	["app", "Apparence (APP)"], ["int", "Intelligence (INT)"], ["pow", "Pouvoir (POU)"], ["edu", "Éducation (ÉDU)"]);
+const COC_GROUP = ["groupCheck", "groupSanity"];
+const cocFn = (s) => s.fn ?? "skill";
+const cocPersonal = (s) => !COC_GROUP.includes(cocFn(s));
+const cocRolls = (s) => ["skill", "characteristic"].includes(cocFn(s)) || (cocFn(s) === "luck" && (s.step ?? "roll") === "roll") || (cocFn(s) === "sanity" && (s.step ?? "roll") === "roll");
+SCHEMAS.coc7 = {
+	pro: true,
+	help: "Système L'Appel de Cthulhu 7e (CoC7 9 ou plus, Foundry 13 et 14). Tests de compétence et de caractéristique avec la fenêtre de dés bonus et malus du système, armes, Chance, Santé mentale, PV, PM et états. Pour le Gardien : « Groupe : demander… » poste un lien de test dans le chat, chaque joueur lance pour son investigateur.",
+	fields: [
+		{ key: "fn", label: "Fonction", type: "select", default: "skill", options: opt(
+			["skill", "Test de compétence"], ["characteristic", "Test de caractéristique"], ["weapon", "Attaque avec une arme"],
+			["luck", "Chance"], ["sanity", "Santé mentale"], ["hp", "Points de vie"], ["mp", "Points de magie"],
+			["condition", "État (Blessure grave, À terre, Folie…)"],
+			["groupCheck", "Groupe : demander un test (Gardien)"], ["groupSanity", "Groupe : demander un test de Santé mentale (Gardien)"]) },
+		{ key: "target", label: "Personnage", type: "select", default: "selected", show: cocPersonal, options: opt(
+			["selected", "Jeton sélectionné"], ["mine", "Mon personnage (joueur)"], ["actor", "Personnage précis"], ["turn", "Combattant actif"],
+			["party", "Groupe : un personnage par touche"]),
+			note: "Groupe : copiez la touche sur plusieurs emplacements, chaque touche prend un personnage du groupe." },
+		...partyFields((s) => cocPersonal(s) && s.target === "party"),
+		{ key: "actorId", label: "Personnage", type: "select", source: "actors", show: (s) => cocPersonal(s) && s.target === "actor" },
+		{ key: "checkType", label: "Test", type: "select", default: "skill", show: (s) => cocFn(s) === "groupCheck", options: opt(
+			["skill", "Compétence"], ["characteristic", "Caractéristique"], ["luck", "Chance"]) },
+		{ key: "skillName", label: "Compétence", type: "text", placeholder: "ex. Trouver Objet Caché",
+			show: (s) => cocFn(s) === "skill" || (cocFn(s) === "groupCheck" && (s.checkType ?? "skill") === "skill"),
+			note: "Nom tel qu'il est écrit sur la fiche (le début suffit, majuscules et accents indifférents)." },
+		{ key: "charac", label: "Caractéristique", type: "select", default: "str", options: COC_CHARACS,
+			show: (s) => cocFn(s) === "characteristic" || (cocFn(s) === "groupCheck" && s.checkType === "characteristic") },
+		{ key: "itemName", label: "Arme", type: "text", placeholder: "ex. Revolver .38", show: (s) => cocFn(s) === "weapon",
+			note: "Sans cible, le système demande s'il faut continuer (réglage du monde)." },
+		{ key: "step", label: "Appui", type: "select", default: "roll", show: (s) => cocFn(s) === "luck", options: opt(
+			["roll", "Test de Chance"], ["spend", "Dépenser 1 point de Chance"]) },
+		{ key: "step", label: "Appui", type: "select", default: "roll", show: (s) => cocFn(s) === "sanity", options: opt(
+			["roll", "Test de Santé mentale"], ["lose", "Perdre 1 point"], ["gain", "Regagner 1 point"]),
+			note: "Une perte passe par le système : folie temporaire ou persistante selon les règles." },
+		{ key: "step", label: "Appui", type: "select", default: "down", show: (s) => ["hp", "mp"].includes(cocFn(s)), options: opt(
+			["down", "Retirer 1 point"], ["up", "Ajouter 1 point"]) },
+		{ key: "condition", label: "État", type: "select", default: "criticalWounds", show: (s) => cocFn(s) === "condition", options: opt(
+			["criticalWounds", "Blessure grave"], ["prone", "À terre"], ["dying", "Mourant"], ["unconscious", "Inconscient"],
+			["tempoInsane", "Folie temporaire"], ["indefInsane", "Folie persistante"]),
+			note: "Appuyer ajoute ou retire l'état." },
+		{ key: "difficulty", label: "Difficulté", type: "select", default: "0", show: (s) => cocRolls(s) || cocFn(s) === "groupCheck", options: opt(
+			["0", "Ordinaire"], ["+", "Majeure (½)"], ["++", "Extrême (⅕)"]) },
+		{ key: "pool", label: "Dés", type: "select", default: "0", show: cocRolls, options: opt(
+			["-2", "2 dés malus"], ["-1", "1 dé malus"], ["0", "Aucun dé bonus ni malus"], ["1", "1 dé bonus"], ["2", "2 dés bonus"]) },
+		{ key: "sanMin", label: "Perte (réussite)", type: "text", placeholder: "ex. 0 ou 1", show: (s) => cocFn(s) === "groupSanity" },
+		{ key: "sanMax", label: "Perte (échec)", type: "text", placeholder: "ex. 1D6", show: (s) => cocFn(s) === "groupSanity",
+			note: "Un nombre ou des dés (1D6, 1D4+1). Le lien posté applique la perte selon le résultat." },
+		{ key: "fast", label: "Rapide", type: "checkbox", default: false, show: (s) => cocRolls(s) || cocFn(s) === "weapon",
+			text: "sans fenêtre de réglage (lance directement)" },
+		{ key: "showName", label: "Afficher", type: "checkbox", default: true, show: cocPersonal, text: "écrire le nom du personnage sur la touche" }
+	]
+};
+
+/* Personnage Warhammer Fantasy 4e (VTT Deck Premium, système wfrp4e) */
+const WFRP_CHARACS = opt(["ws", "Capacité de Combat (CC)"], ["bs", "Capacité de Tir (CT)"], ["s", "Force (F)"], ["t", "Endurance (E)"],
+	["i", "Initiative (I)"], ["ag", "Agilité (Ag)"], ["dex", "Dextérité (Dex)"], ["int", "Intelligence (Int)"], ["wp", "Force Mentale (FM)"], ["fel", "Sociabilité (Soc)"]);
+const WFRP_GROUP = ["fear", "terror", "exposure"];
+const wfrpFn = (s) => s.fn ?? "skill";
+const wfrpPersonal = (s) => !WFRP_GROUP.includes(wfrpFn(s));
+const wfrpTests = (s) => ["skill", "characteristic", "weapon"].includes(wfrpFn(s));
+SCHEMAS.wfrp4e = {
+	pro: true,
+	help: "Système Warhammer Fantasy 4e (wfrp4e, Foundry 14). Tests de compétence, de caractéristique et d'arme avec la fenêtre du système, Avantage, Blessures, Fortune, Détermination, Corruption et états. Pour le MJ : Peur, Terreur et exposition à la Corruption postent le message du système, chaque joueur fait son test.",
+	fields: [
+		{ key: "fn", label: "Fonction", type: "select", default: "skill", options: opt(
+			["skill", "Test de compétence"], ["characteristic", "Test de caractéristique"], ["weapon", "Test d'arme"],
+			["advantage", "Avantage"], ["wounds", "Blessures"], ["fortune", "Points de Fortune"], ["resolve", "Points de Détermination"],
+			["corruption", "Points de Corruption"], ["condition", "État (valeur + 1 / − 1)"],
+			["fear", "Groupe : Peur (MJ)"], ["terror", "Groupe : Terreur (MJ)"], ["exposure", "Groupe : exposition à la Corruption (MJ)"]) },
+		{ key: "target", label: "Personnage", type: "select", default: "selected", show: wfrpPersonal, options: opt(
+			["selected", "Jeton sélectionné"], ["mine", "Mon personnage (joueur)"], ["actor", "Personnage précis"], ["turn", "Combattant actif"],
+			["party", "Groupe : un personnage par touche"]),
+			note: "Groupe : copiez la touche sur plusieurs emplacements, chaque touche prend un personnage du groupe." },
+		...partyFields((s) => wfrpPersonal(s) && s.target === "party"),
+		{ key: "actorId", label: "Personnage", type: "select", source: "actors", show: (s) => wfrpPersonal(s) && s.target === "actor" },
+		{ key: "skillName", label: "Compétence", type: "text", placeholder: "ex. Calme, Corps à corps (Base)", show: (s) => wfrpFn(s) === "skill",
+			note: "Nom tel qu'il est écrit sur la fiche (le début suffit, majuscules et accents indifférents)." },
+		{ key: "charac", label: "Caractéristique", type: "select", default: "ws", show: (s) => wfrpFn(s) === "characteristic", options: WFRP_CHARACS },
+		{ key: "itemName", label: "Arme", type: "text", placeholder: "ex. Épée", show: (s) => wfrpFn(s) === "weapon" },
+		{ key: "difficulty", label: "Difficulté", type: "select", default: "challenging", show: wfrpTests, options: opt(
+			["veasy", "Très facile (+60)"], ["easy", "Facile (+40)"], ["average", "Accessible (+20)"], ["challenging", "Intermédiaire (+0)"],
+			["difficult", "Difficile (−10)"], ["hard", "Ardu (−20)"], ["vhard", "Très difficile (−30)"]),
+			note: "Difficulté proposée dans la fenêtre de test (modifiable avant de lancer)." },
+		{ key: "step", label: "Appui", type: "select", default: "up", show: (s) => ["advantage", "corruption"].includes(wfrpFn(s)), options: opt(
+			["up", "Ajouter 1"], ["down", "Retirer 1"]) },
+		{ key: "step", label: "Appui", type: "select", default: "down", show: (s) => wfrpFn(s) === "wounds", options: opt(
+			["down", "Perdre 1 Blessure"], ["up", "Récupérer 1 Blessure"]) },
+		{ key: "step", label: "Appui", type: "select", default: "spend", show: (s) => ["fortune", "resolve"].includes(wfrpFn(s)), options: opt(
+			["spend", "Dépenser 1 point"], ["gain", "Regagner 1 point"]) },
+		{ key: "condition", label: "État", type: "select", default: "bleeding", show: (s) => wfrpFn(s) === "condition", options: opt(
+			["ablaze", "En flammes"], ["bleeding", "Hémorragie"], ["blinded", "Aveuglé"], ["broken", "Brisé"], ["deafened", "Assourdi"],
+			["entangled", "Empêtré"], ["fatigued", "Exténué"], ["poisoned", "Empoisonné"], ["prone", "À terre"], ["stunned", "Assommé"],
+			["surprised", "Surpris"], ["unconscious", "Inconscient"]) },
+		{ key: "step", label: "Appui", type: "select", default: "up", show: (s) => wfrpFn(s) === "condition", options: opt(
+			["up", "Ajouter (+ 1)"], ["down", "Retirer (− 1)"]),
+			note: "Un état sans valeur (À terre…) est ajouté ou retiré. Les effets du système s'appliquent (Exténué après Hémorragie…)." },
+		{ key: "rating", label: "Rang", type: "number", min: 0, show: (s) => ["fear", "terror"].includes(wfrpFn(s)), note: "ex. 2 pour Peur (2)" },
+		{ key: "source", label: "Source", type: "text", placeholder: "ex. Goule (facultatif)", show: (s) => ["fear", "terror"].includes(wfrpFn(s)) },
+		{ key: "strength", label: "Exposition", type: "select", default: "minor", show: (s) => wfrpFn(s) === "exposure", options: opt(
+			["minor", "Mineure"], ["moderate", "Modérée"], ["major", "Majeure"]) },
+		{ key: "fast", label: "Rapide", type: "checkbox", default: false, show: wfrpTests, text: "sans fenêtre de réglage (lance directement)" },
+		{ key: "showName", label: "Afficher", type: "checkbox", default: true, show: wfrpPersonal, text: "écrire le nom du personnage sur la touche" }
+	]
+};
+
 /** Actions de touches posées sur une molette : ce que fait la rotation */
 const ENCODER_ROTATE = {
 	combat: "Tourner : tour suivant / précédent (MJ pour reculer).",
@@ -1018,7 +1374,8 @@ const COMMON = [
 	{ sep: "Apparence" },
 	{ key: "label", label: "Texte", type: "text", placeholder: "(automatique)", note: "| = retour à la ligne · {name} {value} {max} {round}" },
 	{ key: "hideText", label: "Masquer", type: "checkbox", default: false, text: "ne pas écrire de texte" },
-	{ key: "textPos", label: "Position", type: "select", default: "bottom", show: (s) => !s.hideText, options: opt(["bottom", "Texte en bas"], ["top", "Texte en haut"]),
+	{ key: "textPos", label: "Position", type: "select", default: "default", show: (s) => !s.hideText,
+		options: opt(["default", "Réglage général"], ["bottom", "Texte en bas"], ["top", "Texte en haut"]),
 		note: "En haut, le texte échappe aux reflets du bas des boutons quand le Stream Deck est incliné." },
 	{ key: "customImage", label: "Image", type: "text", placeholder: "chemin Foundry (optionnel)" },
 	{ key: "gameIcon", label: "Icône", type: "icon",
@@ -1133,6 +1490,33 @@ function buildSelect(f, value) {
 	return sel;
 }
 
+/** Bloc « Apparence générale » : trois réglages valables pour toutes les touches (réglages globaux du plugin) */
+function buildAppearance() {
+	const box = el("details", { class: "appearance" });
+	box.append(el("summary", { text: tr("Apparence générale (toutes les touches)") }));
+	if (!appearance) {
+		box.append(el("div", { class: "note", text: tr("Plugin non joint : réglage indisponible pour l'instant.") }));
+		return box;
+	}
+	const rows = [["textPos", "Position"], ["textSize", "Taille du texte"], ["outline", "Lettres"]];
+	for (const [k, label] of rows) {
+		const sel = el("select", { id: `app-${k}` });
+		for (const [v, l] of APPEARANCE[k]) sel.append(el("option", { value: v, text: tr(l), selected: appearance[k] === v }));
+		sel.addEventListener("change", () => {
+			appearance = { ...appearance, [k]: sel.value };
+			toPlugin({ type: "setAppearance", appearance });
+		});
+		box.append(el("div", { class: "row" }, [el("label", { for: `app-${k}`, text: tr(label) }), el("div", { class: "val" }, [sel])]));
+	}
+	box.append(el("div", { class: "note", text: tr("Pour toutes les touches VTT Deck de tous vos Stream Deck. Une touche dont la position n'est pas « Réglage général » garde la sienne.") }));
+	return box;
+}
+
+/** Le bloc global vit sous le formulaire, avec « Profils » et « Connexion » */
+function renderAppearance() {
+	$("#appearanceBox")?.replaceChildren(buildAppearance());
+}
+
 function buildField(f) {
 	if (f.sep) return el("div", { class: "sep", text: tr(f.sep) });
 	if (f.show && !f.show(settings)) return null;
@@ -1186,7 +1570,7 @@ function buildField(f) {
 			break;
 		}
 		case "number": {
-			input = el("input", { id: f.key, type: "number", value: value ?? "", min: f.min, max: f.max, step: f.step ?? 1 });
+			input = el("input", { id: f.key, type: "number", value: value ?? "", min: f.min, max: f.max, step: f.step ?? 1, placeholder: f.placeholder ? tr(f.placeholder) : undefined });
 			input.addEventListener("change", () => {
 				const n = Number(input.value);
 				set(f.key, input.value === "" || Number.isNaN(n) ? undefined : n);
@@ -1254,6 +1638,7 @@ function render() {
 		const node = buildField(f);
 		if (node) form.append(node);
 	}
+	if (!document.querySelector("#appearanceBox details")) renderAppearance();
 }
 
 function renderStatus(s) {
@@ -1320,6 +1705,12 @@ function onPluginMessage(p) {
 	if (p.type === "status") {
 		renderStatus(p);
 		if (p.connected) requestSources();
+		if (p.appearance && JSON.stringify(p.appearance) !== JSON.stringify(appearance)) {
+			const open = !!document.querySelector("details.appearance[open]");
+			appearance = p.appearance;
+			renderAppearance();
+			if (open) document.querySelector("details.appearance")?.setAttribute("open", "");
+		}
 	} else if (p.type === "data") {
 		if (pendingCapture && pendingCapture.f.source === p.what && (p.live || p.offline)) {
 			const f = pendingCapture.f;

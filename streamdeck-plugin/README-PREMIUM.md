@@ -6,7 +6,7 @@
 
 **VTT Deck Premium** unlocks the advanced keys and dials of the **VTT Deck** Stream Deck plugin — everything marked ★ Premium. It is built for game masters who run their whole session from the Stream Deck: initiative, damage, the party at a glance, ambiences, doors, time, without touching the mouse.
 
-Current version: **1.3.1** · works with the VTT Deck plugin **1.5.1** or later.
+Current version: **1.5.0** · works with the VTT Deck module and plugin **1.7.0** or later (the Character keys for Daggerheart, Call of Cthulhu and Warhammer, the token light and the session summary appear in the 1.7.0 plugin).
 
 ## What you get on your Stream Deck
 
@@ -19,6 +19,7 @@ Current version: **1.3.1** · works with the VTT Deck plugin **1.5.1** or later.
 | **Conditions on keys** | small icons of the active conditions (prone, poisoned…) in a corner of token keys |
 | **Quick targeting** | "Clear targets" and "Target next enemy" |
 | **Token movement** | arrows to move the selected tokens one square, rotation and elevation keys |
+| **Token light** | torch, lantern, candle or light spell on the selected tokens in one press, and off again — radius in squares, colour adjustable |
 | **Scene levels (Foundry v14)** | view the level above/below, move a token up or down a level |
 | **Dials (Stream Deck +, Stream Deck + XL)** | volumes, scene lighting, combat turns, token HP or another gauge, zoom — and dials to browse the party, scenes, targets (with Shift-target), tracks, dice and macros, or switch the scene's background image, with a picture and the value on the touch strip |
 | **Any action on a dial** | put a Macro, Scene, Combat, Token… action on a dial: pressing does the same as the key |
@@ -30,12 +31,12 @@ Current version: **1.3.1** · works with the VTT Deck plugin **1.5.1** or later.
 | **Show to players** | show an image or a journal page to the whole table |
 | **Doors and lights** | open, close or lock a specific door; switch a light on or off |
 | **Alerts** | a key that lights up and blinks on a natural 20, a natural 1 or a whisper |
-| **Session tools** | a session log of timestamped notes, a combat turn timer that blinks and rings, fog areas revealed with one key |
+| **Session tools** | a session log of timestamped notes, a combat turn timer that blinks and rings, fog areas revealed with one key, an automatic session summary written in the log |
 | **Dynamic Page** | keys filled with the macros, scenes, playlists or tracks of a folder, or a character's items |
 | **Colour thresholds** | a key turns orange, then red, as HP drop — with an optional image |
 | **Player mode** | the GM chooses which actions players may use on their own Stream Deck (sheet, attacks, spells…) |
 | **Sequences** | several actions in one key, without code — plus a GM-only script step |
-| **Character keys (D&D 5e, Pathfinder 2e)** | items, spells and strikes with their picture, rolls with the bonus on the key, spell slots, turn actions, conditions, hero points, party roll requests |
+| **Character keys (D&D 5e, Pathfinder 2e, Daggerheart, Call of Cthulhu 7e, Warhammer Fantasy 4e)** | items, spells, weapons and strikes with their picture, rolls with the bonus on the key, resources (spell slots, Hope, Stress, Sanity, Luck, Advantage, Fortune…), conditions, party roll requests |
 | **Automatic profile switching** | the Stream Deck shows the Combat profile when a combat starts, and switches back at the end |
 | **Full Token and Combat keys** | specific characters, HP / bar 2 / any attribute, conditions, ±HP, hide, combatant #N… |
 
@@ -65,6 +66,8 @@ You can set up ★ Premium keys before buying: they show a padlock until VTT Dec
 
 **Scene levels (Foundry v14)** — *Scene* action → *Level up / Level down* changes the level you are viewing. *Token* action → *Go up / Go down a level* moves the selected tokens to the adjacent level.
 
+**Token light** — *Token* action, *On press*: *Token light*. Choose a preset: torch, lantern, candle, light spell, or *Light off*. One press lights the selected tokens (or the character set in the key), a second press puts the light out. Radii are in squares and follow the scene grid (4 bright / 8 dim squares for a torch); you can type your own radii and colour. Players can light their own tokens.
+
 ## Dials (Stream Deck + and Stream Deck + XL)
 
 Drag the **Dial** action onto a dial and choose its function:
@@ -73,8 +76,10 @@ Drag the **Dial** action onto a dial and choose its function:
 |---|---|---|---|
 | Music / Ambience / Interface volume | adjust the volume | mute / unmute | same as press |
 | Scene lighting (darkness, GM) | darker / lighter | day ↔ night | same as press |
-| Selected token: HP or another gauge | change HP — or bar 2, or any sheet attribute given by its path (e.g. `resources.legact`, `attributes.hd`) — applied after a short pause, the change shows first | apply now | same as press |
+| Selected token: HP or another gauge | change HP — or bar 2, or any sheet attribute given by its path (e.g. `resources.legact`, `attributes.hd`) — applied after a short pause, the change shows first | apply now, or refill the gauge to its maximum (e.g. HP 5/20 → 20/20) with *On press: Refill to maximum* | apply now |
 | Combat turns | next / previous turn | centre on the active combatant | same as press |
+
+The *Combat turns* dial shows the active combatant's portrait; with a *Combat turn timer* key (Premium), the strip also shows the time left and the frame turns orange, then red (option *Show the turn timer*).
 | Map zoom | zoom in / out | normal zoom, centred on the selected token | same as press |
 | **Party** | select the next party character's token and centre on it | open/close sheet, target, or select (your choice) | same as press |
 | **Scenes** | browse the scenes (all, or one folder) | view (for me) or activate (for everyone) | same as press |
@@ -118,6 +123,8 @@ The touch strip shows the title (with the position, e.g. `Targets 2/5`), a pictu
 
 **Fog area** — *System* action → *Fog area*: place a light that covers a room or an area, select it and click **Use selection**. The key switches it on with *Provides vision* (players see the area through the fog) or off.
 
+**Session summary** — *System* action → *Session summary*: while the key is on your Stream Deck, Foundry notes the session as it goes (start, combats and rounds, natural 20s and 1s for each character, characters dropping to 0 HP). The key shows the running count; a press writes the summary in the session log journal (the page of the day), and can also post it in the chat. The count starts again after six hours without play.
+
 ## D&D 5e character
 
 The **Character (D&D 5e)** key works with the dnd5e system (5.3 on Foundry 13 and 14, 6.x on Foundry 14), with the 2014 and 2024 rules. Pick the character it follows: selected token, *my character* (for players), a specific character, the active combatant, or *party* (copy the key: each identical key takes the next party member).
@@ -142,6 +149,37 @@ The **Character (PF2e)** key works with the pf2e system (7.x on Foundry 13, 8.x 
 - **Hero points** and **focus points**: value / maximum and a gauge; a press spends or regains one.
 - **Recovery check** (dying value on the key) and **rest for the night**.
 - **Party requests** (GM): a check or a saving throw for the whole party with an optional DC (a check button is posted in the chat), or rest for the night for every party character.
+
+## Daggerheart character
+
+The **Character (Daggerheart)** key works with the Daggerheart system by Foundryborne (2.x, Foundry 14). Pick the character it follows the same way as the other Character keys.
+
+- **Trait roll** (Agility … Knowledge): the trait on the key; the system's Duality roll window opens (tick *Fast* to roll directly).
+- **Weapon attack** with the equipped primary or secondary weapon, and **item, domain card or feature** by name (a card in the vault is greyed out).
+- **Hope**: value / maximum; a press spends or gains one. **Stress**, **Hit Points** and **Armor**: marked slots / slots; a press marks or clears one (the system turns excess Stress into HP).
+- **Conditions**: Hidden, Restrained, Vulnerable — on or off.
+- **Spotlight**: a player asks for the spotlight (✋ and their place in the queue on the key); the GM gives it to the character. ★ on the key while they have it.
+- **Short or long rest**: opens the system's downtime window.
+- **For the GM**: **Fear** (value / maximum, +1 or −1), **countdowns** by name (−1 or +1, through the system's own countdowns) and **party roll requests** (a Duality roll button with an optional difficulty is posted in the chat; each player rolls for their character).
+
+## Call of Cthulhu 7e investigator
+
+The **Investigator (Call of Cthulhu 7e)** key works with the CoC7 system (9.x, Foundry 13 and 14).
+
+- **Skill roll** by name and **characteristic roll** (STR … EDU): the value with its half and fifth on the key; difficulty (regular, hard, extreme) and bonus or penalty dice preset; the system's roll window opens unless *Fast* is ticked. A skill missing from the sheet is never added.
+- **Weapon attack** by name (the system's combat card; ammunition shown for firearms).
+- **Luck** (roll or spend one point), **Sanity** (roll, lose or regain one point — the system handles temporary and indefinite insanity), **Hit Points** and **Magic Points** (−1 or +1).
+- **Conditions**: major wound, prone, dying, unconscious, temporary or indefinite insanity.
+- **For the Keeper**: ask the party for a skill, characteristic or Luck roll (with difficulty), or for a Sanity roll with its loss (e.g. 0/1D6): the system's roll link is posted in the chat.
+
+## Warhammer Fantasy 4e character
+
+The **Character (Warhammer Fantasy 4e)** key works with the wfrp4e system (Foundry 14).
+
+- **Skill test** by name, **characteristic test** (WS … Fel) and **weapon test**: the value on the key, a preset difficulty (Very Easy +60 … Very Hard −30); the system's test window opens unless *Fast* is ticked.
+- **Advantage** (+1 or −1), **Wounds** (−1 or +1), **Fortune** and **Resolve** points (spend or regain), **Corruption** points.
+- **Conditions** with their value (Bleeding 2, Stunned 1…): a press adds or removes one; the system's chains apply (Fatigued after Bleeding…).
+- **For the GM**: **Fear** and **Terror** of a given rating, and **Corruption exposure** (minor, moderate, major): the system's message is posted, each player makes their own test.
 
 ## Customisation
 
@@ -185,6 +223,8 @@ Support: [Issues](https://github.com/zedoc84/vtt-deck/issues).
 
 VTT Deck Premium is proprietary software: personal, non-transferable licence; copying, reselling or redistributing it is not allowed. The VTT Deck plugin itself stays free and open source (MIT).
 
+Daggerheart™ Compatible. Daggerheart is a trademark of Critical Role, LLC; Call of Cthulhu is a trademark of Chaosium Inc.; Warhammer is a trademark of Games Workshop Limited. VTT Deck is an independent tool, not affiliated with or endorsed by them; it only drives the Foundry VTT systems you have installed and contains none of their game content.
+
 ---
 
 <a id="francais"></a>
@@ -195,7 +235,7 @@ VTT Deck Premium is proprietary software: personal, non-transferable licence; co
 
 **VTT Deck Premium** débloque les touches et molettes avancées du plugin Stream Deck **VTT Deck** — tout ce qui est marqué ★ Premium. Il s'adresse aux MJ qui mènent toute leur partie depuis le Stream Deck : initiative, dégâts, le groupe d'un coup d'œil, ambiances, portes, temps, sans toucher à la souris.
 
-Version actuelle : **1.3.1** · fonctionne avec le plugin VTT Deck **1.5.1** ou plus récent.
+Version actuelle : **1.5.0** · fonctionne avec le module et le plugin VTT Deck **1.7.0** ou plus récents (les touches Personnage Daggerheart, L'Appel de Cthulhu et Warhammer, la lumière du jeton et le résumé de séance apparaissent dans le plugin 1.7.0).
 
 ## Ce que vous obtenez sur votre Stream Deck
 
@@ -208,6 +248,7 @@ Version actuelle : **1.3.1** · fonctionne avec le plugin VTT Deck **1.5.1** ou 
 | **États sur les touches** | petites icônes des états actifs (à terre, empoisonné…) dans un coin des touches de jeton |
 | **Ciblage rapide** | « Effacer les cibles » et « Cibler l'ennemi suivant » |
 | **Déplacement des jetons** | des flèches pour déplacer les jetons sélectionnés case par case, des touches de rotation et d'altitude |
+| **Lumière du jeton** | torche, lanterne, bougie ou sort de lumière sur les jetons sélectionnés d'un appui, puis éteinte — rayon en cases, couleur réglable |
 | **Niveaux de scène (Foundry v14)** | afficher le niveau au-dessus / en dessous, faire monter ou descendre un jeton d'un niveau |
 | **Molettes (Stream Deck +, Stream Deck + XL)** | volumes, lumière de la scène, tours de combat, PV du jeton ou autre jauge, zoom — et des molettes pour parcourir le groupe, les scènes, les cibles (avec ciblage Maj), les pistes, les dés et les macros, ou changer l'image de fond de la scène, avec une image et la valeur sur l'écran tactile |
 | **Toutes les actions sur une molette** | posez une action Macro, Scène, Combat, Jeton… sur une molette : l'appui fait comme la touche |
@@ -219,12 +260,12 @@ Version actuelle : **1.3.1** · fonctionne avec le plugin VTT Deck **1.5.1** ou 
 | **Montrer aux joueurs** | afficher une image ou une page de journal à toute la table |
 | **Portes et lumières** | ouvrir, fermer ou verrouiller une porte précise ; allumer ou éteindre une lumière |
 | **Alertes** | une touche qui s'allume et clignote sur un 20 naturel, un 1 naturel ou un message privé |
-| **Outils de séance** | journal de séance à notes datées, minuteur du tour de combat qui clignote et sonne, zones de brouillard révélées d'une touche |
+| **Outils de séance** | journal de séance à notes datées, minuteur du tour de combat qui clignote et sonne, zones de brouillard révélées d'une touche, résumé de séance automatique écrit dans le journal |
 | **Page dynamique** | des touches remplies avec les macros, scènes, playlists ou pistes d'un dossier, ou les objets d'un personnage |
 | **Couleurs selon des seuils** | une touche qui passe à l'orange puis au rouge quand les PV baissent — avec image facultative |
 | **Mode joueur** | le MJ choisit les actions que les joueurs peuvent utiliser sur leur propre Stream Deck (fiche, attaques, sorts…) |
 | **Séquences** | plusieurs actions sur une touche, sans code — plus une étape « script » réservée au MJ |
-| **Touches Personnage (D&D 5e, Pathfinder 2e)** | objets, sorts et frappes avec leur image, jets avec le bonus sur la touche, emplacements de sorts, actions du tour, états, points d'héroïsme, demandes de jet au groupe |
+| **Touches Personnage (D&D 5e, Pathfinder 2e, Daggerheart, L'Appel de Cthulhu 7e, Warhammer Fantasy 4e)** | objets, sorts, armes et frappes avec leur image, jets avec le bonus sur la touche, ressources (emplacements de sorts, Espoir, Stress, Santé mentale, Chance, Avantage, Fortune…), états, demandes de jet au groupe |
 | **Changement automatique de profil** | le Stream Deck affiche le profil Combat quand un combat commence, et revient en arrière à la fin |
 | **Touches Jeton et Combat complètes** | personnages précis, PV / barre 2 / attribut, états, ±PV, cacher, combattant n°X… |
 
@@ -254,6 +295,8 @@ Vous pouvez préparer vos touches ★ Premium avant l'achat : elles affichent un
 
 **Niveaux de scène (Foundry v14)** — action *Scène* → *Niveau supérieur / inférieur* change le niveau affiché. Action *Jeton* → *Monter / Descendre d'un niveau* fait passer les jetons sélectionnés au niveau voisin.
 
+**Lumière du jeton** — action *Jeton*, *Appui* : *Lumière du jeton*. Choisissez un préréglage : torche, lanterne, bougie, sort de lumière, ou *Éteindre*. Un appui allume les jetons sélectionnés (ou le personnage choisi dans la touche), un second appui éteint. Les rayons sont en cases et suivent la grille de la scène (4 cases de lumière vive et 8 de pénombre pour une torche) ; vous pouvez saisir vos propres rayons et votre couleur. Les joueurs peuvent éclairer leurs propres jetons.
+
 ## Molettes (Stream Deck + et Stream Deck + XL)
 
 Glissez l'action **Molette** sur une molette et choisissez sa fonction :
@@ -262,8 +305,10 @@ Glissez l'action **Molette** sur une molette et choisissez sa fonction :
 |---|---|---|---|
 | Volume de la musique / de l'ambiance / de l'interface | régler le volume | couper / rétablir | comme l'appui |
 | Lumière de la scène (obscurité, MJ) | plus sombre / plus clair | jour ↔ nuit | comme l'appui |
-| Jeton sélectionné : PV ou autre jauge | modifier les PV — ou la barre 2, ou tout attribut de la fiche donné par son chemin (ex. `resources.legact`, `attributes.hd`) — appliqués après un court arrêt, la variation s'affiche d'abord | appliquer tout de suite | comme l'appui |
+| Jeton sélectionné : PV ou autre jauge | modifier les PV — ou la barre 2, ou tout attribut de la fiche donné par son chemin (ex. `resources.legact`, `attributes.hd`) — appliqués après un court arrêt, la variation s'affiche d'abord | appliquer tout de suite, ou remettre la jauge au maximum (ex. PV 5/20 → 20/20) avec *Appui : Remettre au maximum* | appliquer tout de suite |
 | Tours de combat | tour suivant / précédent | centrer sur le combattant actif | comme l'appui |
+
+La molette *Tours de combat* affiche le portrait du combattant actif ; avec une touche *Minuteur du tour de combat* (Premium), l'écran montre aussi le temps qui reste et le cadre passe à l'orange, puis au rouge (option *Afficher le minuteur du tour*).
 | Zoom de la carte | zoomer / dézoomer | zoom normal, centré sur le jeton sélectionné | comme l'appui |
 | **Groupe** | sélectionner le jeton du personnage suivant du groupe et centrer la vue | ouvrir/fermer la fiche, cibler ou sélectionner (au choix) | comme l'appui |
 | **Scènes** | faire défiler les scènes (toutes, ou celles d'un dossier) | afficher (pour moi) ou activer (pour tous) | comme l'appui |
@@ -307,6 +352,8 @@ L'écran tactile affiche le titre (avec la position, ex. `Cibles 2/5`), une imag
 
 **Zone de brouillard** — action *Système* → *Zone de brouillard* : placez une lumière qui couvre une salle ou une zone, sélectionnez-la et cliquez sur **Utiliser la sélection**. La touche l'allume avec *Fournit la vision* (les joueurs voient la zone à travers le brouillard) ou l'éteint.
 
+**Résumé de séance** — action *Système* → *Résumé de séance* : tant que la touche est sur votre Stream Deck, Foundry note la séance au fil de l'eau (début, combats et rounds, 20 et 1 naturels de chaque personnage, personnages tombés à 0 PV). La touche affiche le décompte ; un appui écrit le résumé dans le journal de séance (page du jour), et peut aussi le poster dans le chat. Le décompte repart de zéro après six heures sans jouer.
+
 ## Personnage D&D 5e
 
 La touche **Personnage (D&D 5e)** fonctionne avec le système dnd5e (5.3 sur Foundry 13 et 14, 6.x sur Foundry 14), règles 2014 et 2024. Choisissez le personnage suivi : jeton sélectionné, *mon personnage* (pour les joueurs), un personnage précis, le combattant actif, ou *groupe* (copiez la touche : chaque touche identique prend le membre suivant du groupe).
@@ -331,6 +378,37 @@ La touche **Personnage (PF2e)** fonctionne avec le système pf2e (7.x sur Foundr
 - **Points d'héroïsme** et **de focalisation** : valeur / maximum et une jauge ; un appui en dépense ou en regagne un.
 - **Test de récupération** (valeur de mourant sur la touche) et **repos pour la nuit**.
 - **Demandes au groupe** (MJ) : un test ou une sauvegarde pour tout le groupe avec un DD facultatif (un bouton de test est posté dans le chat), ou le repos pour la nuit de tous les personnages du groupe.
+
+## Personnage Daggerheart
+
+La touche **Personnage (Daggerheart)** fonctionne avec le système Daggerheart de Foundryborne (2.x, Foundry 14). Le personnage suivi se choisit comme pour les autres touches Personnage.
+
+- **Jet de trait** (Agilité … Savoir) : le trait sur la touche ; la fenêtre du jet de Dualité du système s'ouvre (cochez *Rapide* pour lancer directement).
+- **Attaque** avec l'arme principale ou secondaire équipée, et **objet, carte de domaine ou capacité** par son nom (une carte au coffre est grisée).
+- **Espoir** : valeur / maximum ; un appui en dépense ou en gagne un. **Stress**, **Points de vie** et **Armure** : cases cochées / cases ; un appui en coche ou en efface une (le système transforme le Stress en trop en PV).
+- **États** : Caché, Entravé, Vulnérable — ajoutés ou retirés.
+- **Projecteurs** : un joueur demande les projecteurs (✋ et sa place dans la file sur la touche) ; le MJ les donne au personnage. ★ sur la touche tant qu'il les a.
+- **Repos court ou long** : ouvre la fenêtre de temps mort du système.
+- **Pour le MJ** : la **Peur** (valeur / maximum, + 1 ou − 1), les **comptes à rebours** par leur nom (− 1 ou + 1, avec les comptes à rebours du système) et les **demandes de jet au groupe** (un bouton de jet de Dualité, avec une difficulté facultative, est posté dans le chat ; chaque joueur lance pour son personnage).
+
+## Investigateur L'Appel de Cthulhu 7e
+
+La touche **Investigateur (L'Appel de Cthulhu 7e)** fonctionne avec le système CoC7 (9.x, Foundry 13 et 14).
+
+- **Test de compétence** par son nom et **test de caractéristique** (FOR … ÉDU) : la valeur avec sa moitié et son cinquième sur la touche ; difficulté (ordinaire, majeure, extrême) et dés bonus ou malus préréglés ; la fenêtre de jet du système s'ouvre, sauf si *Rapide* est coché. Une compétence absente de la fiche n'est jamais ajoutée.
+- **Attaque** avec une arme par son nom (carte de combat du système ; munitions affichées pour les armes à feu).
+- **Chance** (test ou dépenser un point), **Santé mentale** (test, perdre ou regagner un point — le système gère la folie temporaire ou persistante), **Points de vie** et **Points de magie** (− 1 ou + 1).
+- **États** : blessure grave, à terre, mourant, inconscient, folie temporaire ou persistante.
+- **Pour le Gardien** : demander au groupe un test de compétence, de caractéristique ou de Chance (avec difficulté), ou un test de Santé mentale avec sa perte (ex. 0/1D6) : le lien de test du système est posté dans le chat.
+
+## Personnage Warhammer Fantasy 4e
+
+La touche **Personnage (Warhammer Fantasy 4e)** fonctionne avec le système wfrp4e (Foundry 14).
+
+- **Test de compétence** par son nom, **test de caractéristique** (CC … Soc) et **test d'arme** : la valeur sur la touche, une difficulté préréglée (Très facile +60 … Très difficile −30) ; la fenêtre de test du système s'ouvre, sauf si *Rapide* est coché.
+- **Avantage** (+ 1 ou − 1), **Blessures** (− 1 ou + 1), points de **Fortune** et de **Détermination** (dépenser ou regagner), points de **Corruption**.
+- **États** avec leur valeur (Hémorragie 2, Assommé 1…) : un appui en ajoute ou en retire un ; les enchaînements du système s'appliquent (Exténué après Hémorragie…).
+- **Pour le MJ** : **Peur** et **Terreur** d'un rang donné, et **exposition à la Corruption** (mineure, modérée, majeure) : le message du système est posté, chaque joueur fait son test.
 
 ## Personnalisation
 
@@ -373,3 +451,5 @@ Support : [Issues](https://github.com/zedoc84/vtt-deck/issues).
 ## Licence
 
 VTT Deck Premium est un logiciel propriétaire : licence personnelle et non transférable ; le copier, le revendre ou le redistribuer est interdit. Le plugin VTT Deck lui-même reste gratuit et libre (MIT).
+
+Compatible Daggerheart™. Daggerheart est une marque de Critical Role, LLC ; L'Appel de Cthulhu (Call of Cthulhu) est une marque de Chaosium Inc. ; Warhammer est une marque de Games Workshop Limited. VTT Deck est un outil indépendant, sans lien avec eux ni approbation de leur part ; il pilote seulement les systèmes Foundry VTT que vous avez installés et ne contient aucun contenu de leurs jeux.

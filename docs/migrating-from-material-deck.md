@@ -51,7 +51,7 @@ VTT Deck is an independent project. It is not affiliated with Material Foundry, 
 | **Custom actions** | ★ **Sequence**: several actions in one key, without code (and a GM-only script step). For code, a **Macro** key. |
 | Gaming system modules | ★ **Character (D&D 5e)** and ★ **Character (PF2e)**: items, spells and strikes, rolls, spell slots, turn actions, conditions, rests, party roll requests. Token attributes work with every system. |
 | Stream Deck + dials | ★ **Dial**: volumes, lighting, turns, token HP, zoom, party, scenes, targets, tracks, dice, macros. ★ Any action placed on a dial: pressing it does what the key does. |
-| Virtual Deck | Elgato's **Virtual Stream Deck** (Stream Deck 7.0 or later): ready-made 64-key "GM screen" profiles (8 × 8). |
+| Virtual Deck | Elgato's **Virtual Stream Deck** (Stream Deck 7.0 or later): the ready-made "VTT Deck – Exploration" and "VTT Deck – Combat" profiles in 64 keys (8 × 8), a GM screen on a second monitor. |
 
 VTT Deck also has things to look at once you have moved: free session tools (pull the players' view to yours, timer on a key, reset the fog of war), the free **icon library** (over 4,000 game-icons.net icons for any key), and ★ ambiences in one key, weather, game time, doors and lights, alerts on natural 20s, session log, combat turn timer, and automatic switching to the Combat profile.
 
@@ -123,7 +123,7 @@ VTT Deck est un projet indépendant, sans lien avec Material Foundry, et cette p
 | **Custom actions** | ★ **Séquence** : plusieurs actions sur une touche, sans code (et une étape de script réservée au MJ). Pour du code, une touche **Macro**. |
 | Modules de système de jeu | ★ **Personnage (D&D 5e)** et ★ **Personnage (PF2e)** : objets, sorts et frappes, jets, emplacements de sorts, actions du tour, états, repos, demandes de jet au groupe. Les attributs de jeton fonctionnent avec tous les systèmes. |
 | Molettes du Stream Deck + | ★ **Molette** : volumes, lumière, tours, PV du jeton, zoom, groupe, scènes, cibles, pistes, dés, macros. ★ Toute action posée sur une molette : l'appui fait comme la touche. |
-| Virtual Deck | le **Virtual Stream Deck** d'Elgato (Stream Deck 7.0 ou plus) : profils « écran du MJ » de 64 touches (8 × 8) prêts à l'emploi. |
+| Virtual Deck | le **Virtual Stream Deck** d'Elgato (Stream Deck 7.0 ou plus) : les profils « VTT Deck – Exploration » et « VTT Deck – Combat » prêts à l'emploi en 64 touches (8 × 8), un écran du MJ sur un second écran. |
 
 À découvrir aussi une fois installé : les outils de séance gratuits (ramener la vue des joueurs sur la vôtre, minuteur sur une touche, réinitialiser le brouillard), la **bibliothèque d'icônes** gratuite (plus de 4 000 icônes game-icons.net pour n'importe quelle touche), et ★ les ambiances en une touche, la météo, le temps de jeu, les portes et lumières, les alertes sur 20 naturel, le journal de séance, le minuteur du tour de combat et le passage automatique au profil Combat.
 
