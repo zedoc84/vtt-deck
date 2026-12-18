@@ -13,13 +13,37 @@
  */
 import {
 	BORDER, COLORS, t, loc, list, fail, requireGM, canvasReady, tokenImage, panTo, selectAndPan,
-	toggleSheet, toggleCombat, visibleTurns, lockedSpec, failPro, safeData
+	toggleSheet, toggleCombat, visibleTurns, lockedSpec, failPro, safeData, rollsFor, formulaLabel,
+	journalOf, noteShown, toggleNote
 } from "./helpers.js";
 import { MODULE_ID } from "./constants.js";
 
 /* ------------------------------------------------------------------ */
 /*  MACRO                                                              */
 /* ------------------------------------------------------------------ */
+/** Noms que Foundry donne déjà à la macro, ou dangereux */
+const RESERVED_ARGS = new Set(["speaker", "actor", "token", "character", "scope", "event", "this", "arguments", "eval", "__proto__", "prototype", "constructor"]);
+
+/**
+ * Paramètres d'une macro, saisis sur la touche : « degats=8; type=feu; critique=oui ».
+ * La macro les lit par leur nom (scope.degats). Nombres et oui/non convertis, le reste en texte.
+ */
+export function macroArgs(text) {
+	const out = {};
+	for (const part of String(text ?? "").slice(0, 1000).split(";")) {
+		if (!part.trim()) continue;
+		const i = part.indexOf("=");
+		const name = (i < 0 ? part : part.slice(0, i)).trim();
+		if (i < 0 || !/^[A-Za-z_$][\w$]{0,40}$/.test(name) || RESERVED_ARGS.has(name)) fail("Errors.MacroArgs", { name });
+		const raw = part.slice(i + 1).trim();
+		if (raw !== "" && Number.isFinite(Number(raw))) out[name] = Number(raw);
+		else if (/^(true|vrai|oui|yes)$/i.test(raw)) out[name] = true;
+		else if (/^(false|faux|non|no)$/i.test(raw)) out[name] = false;
+		else out[name] = raw;
+	}
+	return out;
+}
+
 const macroAction = {
 	hooks: ["createMacro", "updateMacro", "deleteMacro"],
 	find(s) {
@@ -34,7 +58,7 @@ const macroAction = {
 		const macro = this.find(s);
 		if (!macro) fail("Errors.MacroMissing");
 		if (macro.canExecute === false) fail("Errors.MacroNoPermission", { name: macro.name });
-		await macro.execute();
+		await macro.execute(macroArgs(s.macroArgs));
 	}
 };
 
@@ -449,10 +473,11 @@ async function resetFog() {
 	return canvas.fog.reset();
 }
 
-const FREE_SYSTEM_FN = ["pause", "control", "sidebar", "roll", "table", "chat", "darkness", "pullView", "timer", "resetFog"];
+const FREE_SYSTEM_FN = ["pause", "control", "sidebar", "roll", "table", "chat", "darkness", "pullView", "timer", "resetFog", "openJournal"];
 
 const systemAction = {
-	hooks: ["pauseGame", "renderSceneControls", "activateCanvasLayer", "changeSidebarTab", "collapseSidebar", "updateScene", "canvasReady", "createRollTable", "updateRollTable", "deleteRollTable"],
+	hooks: ["pauseGame", "renderSceneControls", "activateCanvasLayer", "changeSidebarTab", "collapseSidebar", "updateScene", "canvasReady", "controlToken", "updateActor", "updateUser", "createRollTable", "updateRollTable", "deleteRollTable",
+		"createJournalEntry", "updateJournalEntry", "deleteJournalEntry", "updateJournalEntryPage", "renderJournalEntrySheet", "closeJournalEntrySheet"],
 	/** Fonctions de base, réutilisables par VTT Deck Premium */
 	FUNCTIONS: FREE_SYSTEM_FN,
 	needsPro(s) {
@@ -489,8 +514,10 @@ const systemAction = {
 					border: activeSidebarTab() === tab ? BORDER.selected : null
 				};
 			}
-			case "roll":
-				return { icon: "🎲", text: [s.formula || t("Keys.ChooseFormula")], dim: !s.formula, badge: s.rollMode === "gm" ? "MJ" : s.rollMode === "self" ? "🔒" : null };
+			case "roll": {
+				const f = formulaLabel(s.formula);
+				return { icon: "🎲", text: [f.text || t("Keys.ChooseFormula"), f.name ?? null], dim: !s.formula || !f.ready, vars: { name: f.name ?? "", value: f.text }, badge: s.rollMode === "gm" ? "MJ" : s.rollMode === "self" ? "🔒" : null };
+			}
 			case "table": {
 				const tbl = game.tables.get(s.tableId) ?? (s.tableIdName ? game.tables.getName(s.tableIdName) : null);
 				if (!tbl) return { icon: "📜", text: [t("Keys.ChooseTable")], dim: true };
@@ -518,6 +545,13 @@ const systemAction = {
 				const fogOn = scene ? scene.fog?.exploration ?? scene.fogExploration ?? true : false;
 				return { icon: "🌫️", text: [t("Keys.Fog"), t("Keys.FogReset")], dim: !game.user.isGM || !fogOn };
 			}
+			case "openJournal": {
+				// journal ouvert sur cet écran seulement (préparer un lieu, relire ses notes)
+				const { entry, page } = journalOf(s);
+				if (!entry) return { icon: "📖", text: [t("Keys.ChooseJournal")], dim: true };
+				const name = page?.name ?? entry.name;
+				return { icon: "📖", text: [name, page ? entry.name : null], border: noteShown(entry, page) ? BORDER.selected : null, vars: { name } };
+			}
 		}
 		return { icon: "❓" };
 	},
@@ -541,18 +575,22 @@ const systemAction = {
 			}
 			case "roll": {
 				if (!s.formula) fail("Keys.ChooseFormula");
-				const roll = await new Roll(s.formula).evaluate();
-				const speaker = ChatMessage.getSpeaker();
 				const mode = s.rollMode ?? "current";
-				if (mode === "current") return roll.toMessage({ speaker, flavor: s.label || undefined });
-				return ChatMessage.implementation.create({
-					speaker,
-					flavor: s.label || undefined,
-					rolls: [roll],
-					content: String(roll.total),
-					sound: CONFIG.sounds.dice,
-					whisper: rollWhisper(mode)
-				});
+				const flavor = s.label || undefined;
+				for (const { roll, speaker } of rollsFor(s.formula)) {
+					await roll.evaluate();
+					if (mode === "current") await roll.toMessage({ speaker, flavor });
+					else
+						await ChatMessage.implementation.create({
+							speaker,
+							flavor,
+							rolls: [roll],
+							content: String(roll.total),
+							sound: CONFIG.sounds.dice,
+							whisper: rollWhisper(mode)
+						});
+				}
+				return;
 			}
 			case "table": {
 				const tbl = game.tables.get(s.tableId) ?? (s.tableIdName ? game.tables.getName(s.tableIdName) : null);
@@ -580,6 +618,11 @@ const systemAction = {
 				return pressTimer(s);
 			case "resetFog":
 				return resetFog();
+			case "openJournal": {
+				const { entry, page } = journalOf(s);
+				if (!entry) fail("Errors.JournalMissing");
+				return toggleNote(entry, page);
+			}
 		}
 	}
 };
@@ -631,6 +674,27 @@ function foldersOf(type) {
 			return { id: f.id, name: path.join(" / ") };
 		})
 		.sort((a, b) => a.name.localeCompare(b.name, game.i18n.lang));
+}
+
+/**
+ * Nombres et oui/non de la fiche du jeton sélectionné (ou du personnage du joueur), pour choisir un champ
+ * dans une liste au lieu d'écrire son chemin.
+ */
+function sheetFields() {
+	const actor = (canvasReady() ? canvas.tokens.controlled[0]?.actor : null) ?? game.user.character;
+	if (!actor || !(game.user.isGM || actor.isOwner)) return [];
+	const out = [];
+	const walk = (o, path) => {
+		for (const [k, v] of Object.entries(o ?? {})) {
+			if (out.length >= 600 || k.startsWith("_") || !/^[\w-]+$/.test(k)) continue;
+			const p = [...path, k];
+			if (typeof v === "number" || typeof v === "boolean")
+				out.push({ id: p.join("."), name: `${p.filter((x, i) => i < p.length - 1 || x !== "value").join(".")} = ${typeof v === "boolean" ? t(v ? "Keys.Yes" : "Keys.No") : v}`, group: p[0] });
+			else if (v && typeof v === "object" && !Array.isArray(v) && p.length < 7) walk(v, p);
+		}
+	};
+	walk(actor.toObject().system, []);
+	return out;
 }
 
 export function piData(what, api) {
@@ -687,6 +751,10 @@ export function piData(what, api) {
 			return Object.entries(CONFIG.weatherEffects ?? {})
 				.map(([id, e]) => ({ id, name: loc(e?.label) || id }))
 				.sort(byName);
+		case "users":
+			return game.users.contents.filter((u) => !u.isGM).map((u) => ({ id: u.id, name: u.name })).sort(byName);
+		case "fields":
+			return sheetFields();
 		case "journals":
 			return game.journal.contents
 				.filter((j) => j.visible ?? true)

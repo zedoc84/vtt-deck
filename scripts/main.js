@@ -7,6 +7,7 @@ import { createApi } from "./api.js";
 import { BUILTIN_ACTIONS } from "./actions.js";
 import { Deck } from "./deck.js";
 import { StatusApp } from "./status-app.js";
+import { initEncrier } from "./encrier.js";
 
 Hooks.once("init", () => {
 	const restart = () => game.modules.get(MODULE_ID)?.api?.restart();
@@ -81,6 +82,9 @@ Hooks.once("init", () => {
 		type: Boolean,
 		default: true
 	});
+
+	// L'Encrier du Cartographe : bouton, aperçu, carte offerte, annonce unique
+	initEncrier();
 
 	// API disponible dès l'init, pour que les extensions puissent s'y greffer
 	const api = createApi(BUILTIN_ACTIONS);

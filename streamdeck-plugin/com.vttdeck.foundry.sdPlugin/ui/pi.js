@@ -23,6 +23,45 @@ const offline = {}; // what -> bool
 let LANG = "en";
 /** Textes anglais, indexés par le texte français d'origine */
 const EN = {
+	"Appui long ★ Premium": "Long press ★ Premium",
+	"Appui long": "Long press",
+	"Rien : comme un appui court": "Nothing: same as a short press",
+	"Autre choix d'« Appui »": "Another “Press” choice",
+	"Choix": "Choice",
+	"Ouvrir le journal pour moi": "Open the journal for me",
+	"Le montrer aux joueurs": "Show it to the players",
+	"Garder la touche enfoncée une demi-seconde (durée réglable dans Foundry, réglages de VTT Deck Premium). Avec un appui long, l'appui court agit au relâchement. Dans une multi-action, c'est toujours un appui court.": "Hold the key down for half a second (duration set in Foundry, VTT Deck Premium settings). With a long press, the short press acts on release. In a multi-action, it is always a short press.",
+	"Le réglage « Appui » a changé : choisissez de nouveau l'appui long.": "The “Press” setting changed: choose the long press again.",
+	"L'appui long fait la même chose que l'appui court.": "The long press does the same as the short press.",
+	"Sans VTT Deck Premium (ou avec le module VTT Deck avant la 1.8), la touche ignore l'appui long.": "Without VTT Deck Premium (or with the VTT Deck module before 1.8), the key ignores the long press.",
+	"Ouvrir un journal (pour moi)": "Open a journal (for me)",
+	"Un appui ouvre le journal sur votre écran seulement, à la page choisie ; un second appui le referme. Les joueurs ne voient rien.": "A press opens the journal on your screen only, at the chosen page; a second press closes it. Players see nothing.",
+	"Détacher une fenêtre (Foundry 14)": "Detach a window (Foundry 14)",
+	"Fenêtre": "Window",
+	"Fenêtre au premier plan": "Window in front",
+	"Suivi de combat": "Combat tracker",
+	"Journaux (onglet)": "Journal (tab)",
+	"Acteurs (onglet)": "Actors (tab)",
+	"Scènes (onglet)": "Scenes (tab)",
+	"Objets (onglet)": "Items (tab)",
+	"Tables (onglet)": "Tables (tab)",
+	"Compendiums (onglet)": "Compendiums (tab)",
+	"Un journal précis": "A specific journal",
+	"Fiche (jeton sélectionné, sinon mon personnage)": "Sheet (selected token, else my character)",
+	"Foundry 14 : la fenêtre passe dans une fenêtre de navigateur à part, à poser sur un autre écran. Au premier appui, le navigateur peut la bloquer : autorisez les fenêtres pop-up pour l'adresse de Foundry, ou cliquez sur le bouton que Foundry affiche alors.": "Foundry 14: the window moves to a separate browser window, to put on another screen. On the first press the browser may block it: allow pop-ups for your Foundry address, or click the button Foundry then shows.",
+	"Détacher / rattacher": "Detach / reattach",
+	"Détacher seulement (sinon, la mettre devant)": "Detach only (else, bring it to the front)",
+	"Placer": "Place",
+	"placer et dimensionner la fenêtre": "place and size the window",
+	"Gauche": "Left",
+	"Haut": "Top",
+	"Largeur": "Width",
+	"Hauteur": "Height",
+	"en pixels, depuis le coin en haut à gauche de l'écran principal ; à tester sur un second écran (un plugin comme Windows Mover reste possible)": "in pixels, from the top-left corner of the main screen; to be tested on a second screen (a plugin such as Windows Mover still works)",
+	"pixels": "pixels",
+	"Note (MJ)": "Note (GM)",
+	"s'ouvre sur votre écran seulement, avant la macro": "opens on your screen only, before the macro",
+	"Ouvrir une note (pour moi)": "Open a note (for me)",
 	"Messages": "Chat",
 	"Scènes": "Scenes",
 	"Acteurs": "Actors",
@@ -159,7 +198,7 @@ const EN = {
 	"Jetons sélectionnés": "Selected tokens",
 	"Jetons ciblés": "Targeted tokens",
 	"confirmer dans Foundry": "confirm in Foundry",
-	"Un appui (MJ) : coupe les autres playlists, affiche la scène, règle obscurité et météo, lance la playlist. Cadre vert = ambiance en place.": "One press (GM): stops other playlists, shows the scene, sets darkness and weather, starts the playlist. Green border = ambience in place.",
+	"Un appui (MJ) : coupe les autres playlists, affiche la scène, règle obscurité et météo, lance la playlist, ouvre la note du lieu. Cadre vert = ambiance en place.": "One press (GM): stops other playlists, shows the scene, sets darkness and weather, starts the playlist, opens the place's note. Green border = ambience in place.",
 	"(aucune)": "(none)",
 	"arrêter les autres playlists": "stop other playlists",
 	"régler l'obscurité": "set darkness",
@@ -729,7 +768,40 @@ const EN = {
 	"Mineure": "Minor",
 	"Modérée": "Moderate",
 	"Majeure": "Major",
-	"Le port doit être identique à celui réglé dans Foundry (Paramètres du module « VTT Deck »). Le réglage s'applique à tout le plugin.": "The port must match the one set in Foundry (\"VTT Deck\" module settings). This setting applies to the whole plugin."
+	"Le port doit être identique à celui réglé dans Foundry (Paramètres du module « VTT Deck »). Le réglage s'applique à tout le plugin.": "The port must match the one set in Foundry (\"VTT Deck\" module settings). This setting applies to the whole plugin.",
+	/* 1.8 */
+	"Ex. « degats=8; type=feu ». La macro lit ses paramètres par leur nom (scope.degats). Plusieurs touches peuvent ainsi lancer la même macro avec des valeurs différentes.": "E.g. “damage=8; type=fire”. The macro reads its parameters by name (scope.damage). Several keys can then run the same macro with different values.",
+	"Valeurs de la fiche : @ suivi du chemin, ex. 1d20+@abilities.str.mod (D&D 5e). Avec le jeton sélectionné (un lancer par jeton), sinon votre personnage.": "Sheet values: @ followed by the path, e.g. 1d20+@abilities.str.mod (D&D 5e). Uses the selected token (one roll per token), otherwise your character.",
+	"Sélectionnez d'abord un jeton dans Foundry, puis ↻ : la liste montre les nombres et les oui/non de sa fiche. Le même champ sert ensuite pour tout jeton du même type.": "Select a token in Foundry first, then ↻: the list shows the numbers and yes/no values of its sheet. The same field then works for any token of the same type.",
+	"ex. 1, -1, 5. Une réserve ne descend pas sous 0 et ne dépasse pas son maximum.": "e.g. 1, -1, 5. A resource never goes below 0 or above its maximum.",
+	"Toutes les touches et molettes du même nom montrent le même compteur. La valeur est gardée dans le monde.": "Every key and dial with the same name shows the same counter. The value is kept in the world.",
+	"Chaque appui montre la page suivante à toute la table ; elle reste lisible dans l'onglet Journaux, les suivantes restent cachées. Au premier appui, le journal s'ouvre aux joueurs et ses autres pages sont cachées.": "Each press shows the next page to the whole table; it stays readable in the Journal tab, the following ones stay hidden. The first press opens the journal to the players and hides its other pages.",
+	"Jusqu'à 3 joueurs. Vide = toute la table.": "Up to 3 players. Empty = the whole table.",
+	"Tourner : augmente ou diminue le compteur. Appuyer : valeur de départ. Toucher l'écran : annoncer la valeur dans le chat. MJ.": "Turn: raise or lower the counter. Press: starting value. Touch the strip: announce the value in the chat. GM.",
+	"Modifier un champ de la fiche": "Change a sheet field",
+	"Champ": "Field",
+	"Opération": "Operation",
+	"Ajouter / retirer": "Add / remove",
+	"Mettre à": "Set to",
+	"Basculer (oui / non)": "Toggle (yes / no)",
+	"Indice suivant (pages d'un journal)": "Next clue (pages of a journal)",
+	"Compteur": "Counter",
+	"Pour": "For",
+	"et": "and",
+	"(toute la table)": "(the whole table)",
+	"(personne d'autre)": "(no one else)",
+	"Révéler la page suivante": "Reveal the next page",
+	"Tout cacher de nouveau": "Hide everything again",
+	"ex. Tension": "e.g. Tension",
+	"Revenir à la valeur de départ": "Back to the starting value",
+	"Rien (afficher seulement)": "Nothing (display only)",
+	"ex. 1 ou -1": "e.g. 1 or -1",
+	"Départ": "Start",
+	"Maximum": "Maximum",
+	"(aucun)": "(none)",
+	"Avec un maximum : jauge sur la touche, cadre rouge quand il est atteint.": "With a maximum: gauge on the key, red frame when it is reached.",
+	"Chat": "Chat",
+	"annoncer la nouvelle valeur aux joueurs": "announce the new value to the players"
 };
 const tr = (s) => (s == null || LANG === "fr" ? s : EN[s] ?? s);
 
@@ -762,7 +834,10 @@ const roleFields = (show) => [
 const SCHEMAS = {
 	macro: {
 		help: "Exécute la macro choisie. L'image et le nom de la macro s'affichent sur la touche.",
-		fields: [{ key: "macroId", label: "Macro", type: "select", source: "macros" }]
+		fields: [
+			{ key: "macroId", label: "Macro", type: "select", source: "macros" },
+			{ key: "macroArgs", label: "Paramètres", type: "text", placeholder: "(facultatif)", note: "Ex. « degats=8; type=feu ». La macro lit ses paramètres par leur nom (scope.degats). Plusieurs touches peuvent ainsi lancer la même macro avec des valeurs différentes." }
+		]
 	},
 	scene: {
 		help: "Bordure verte = scène active pour les joueurs, bleue = scène que vous regardez.",
@@ -797,7 +872,11 @@ const SCHEMAS = {
 				["hide", "Cacher/montrer (MJ)", 1], ["status", "Basculer un état", 1], ["hp", "Modifier la barre 1", 1], ["combat", "Ajouter/retirer du combat", 1],
 				["move", "Déplacer d'une case", 1], ["rotate", "Pivoter", 1], ["elevation", "Changer l'altitude", 1],
 				["levelUp", "Monter d'un niveau (Foundry v14)", 1], ["levelDown", "Descendre d'un niveau (Foundry v14)", 1],
-				["light", "Lumière du jeton", 1], ["none", "Rien"]) },
+				["field", "Modifier un champ de la fiche", 1], ["light", "Lumière du jeton", 1], ["none", "Rien"]) },
+			{ key: "fieldPath", label: "Champ", type: "select", source: "fields", pro: true, show: (s) => s.onPress === "field", note: "Sélectionnez d'abord un jeton dans Foundry, puis ↻ : la liste montre les nombres et les oui/non de sa fiche. Le même champ sert ensuite pour tout jeton du même type." },
+			{ key: "fieldOp", label: "Opération", type: "select", default: "add", pro: true, show: (s) => s.onPress === "field", options: opt(
+				["add", "Ajouter / retirer"], ["set", "Mettre à"], ["toggle", "Basculer (oui / non)"], ["max", "Remettre au maximum"]) },
+			{ key: "fieldValue", label: "Valeur", type: "number", default: 1, step: "any", pro: true, show: (s) => s.onPress === "field" && ["add", "set"].includes(s.fieldOp ?? "add"), note: "ex. 1, -1, 5. Une réserve ne descend pas sous 0 et ne dépasse pas son maximum." },
 			{ key: "lightPreset", label: "Lumière", type: "select", default: "torch", pro: true, show: (s) => s.onPress === "light", options: opt(
 				["torch", "Torche"], ["lantern", "Lanterne"], ["candle", "Bougie"], ["spell", "Sort de lumière"], ["off", "Éteindre"]),
 				note: "Un appui allume, un second éteint. Avec « Jeton sélectionné », tous les jetons sélectionnés." },
@@ -864,15 +943,16 @@ const SCHEMAS = {
 			{ key: "fn", label: "Fonction", type: "select", default: "pause", options: opt(
 				["pause", "Pause"], ["control", "Outil de la scène"], ["sidebar", "Onglet de la barre latérale"], ["roll", "Lancer de dés"],
 				["table", "Tirer dans une table"], ["chat", "Message dans le chat"], ["darkness", "Obscurité de la scène"],
-				["pullView", "Ramener la vue des joueurs sur la mienne (MJ)"], ["timer", "Minuteur / chronomètre"], ["resetFog", "Réinitialiser le brouillard (MJ)"],
+				["pullView", "Ramener la vue des joueurs sur la mienne (MJ)"], ["timer", "Minuteur / chronomètre"], ["resetFog", "Réinitialiser le brouillard (MJ)"], ["openJournal", "Ouvrir un journal (pour moi)"],
 				["weather", "Météo", 1], ["time", "Temps de jeu", 1], ["showImage", "Montrer une image aux joueurs", 1], ["showJournal", "Montrer un journal aux joueurs", 1],
+				["clue", "Indice suivant (pages d'un journal)", 1], ["counter", "Compteur", 1],
 				["door", "Porte", 1], ["light", "Lumière", 1], ["alerts", "Alertes (20, 1, message privé)", 1],
 				["clearTargets", "Effacer les cibles", 1], ["targetNext", "Cibler l'ennemi suivant", 1], ["rollPool", "Lancer la réserve de dés (molette Dés)", 1],
-				["sessionNote", "Journal de séance (note datée)", 1], ["turnTimer", "Minuteur du tour de combat", 1], ["fogZone", "Zone de brouillard (révéler / cacher)", 1], ["sessionSummary", "Résumé de séance", 1]) },
+				["sessionNote", "Journal de séance (note datée)", 1], ["turnTimer", "Minuteur du tour de combat", 1], ["fogZone", "Zone de brouillard (révéler / cacher)", 1], ["sessionSummary", "Résumé de séance", 1], ["detach", "Détacher une fenêtre (Foundry 14)", 1]) },
 			{ key: "control", label: "Contrôle", type: "select", source: "controls", show: (s) => s.fn === "control" },
 			{ key: "tool", label: "Outil", type: "select", source: "tools", show: (s) => s.fn === "control" },
 			{ key: "tab", label: "Onglet", type: "select", default: "chat", options: TABS, show: (s) => s.fn === "sidebar" },
-			{ key: "formula", label: "Formule", type: "text", placeholder: "ex. 1d20+5", show: (s) => s.fn === "roll" },
+			{ key: "formula", label: "Formule", type: "text", placeholder: "ex. 1d20+5", show: (s) => s.fn === "roll", note: "Valeurs de la fiche : @ suivi du chemin, ex. 1d20+@abilities.str.mod (D&D 5e). Avec le jeton sélectionné (un lancer par jeton), sinon votre personnage." },
 			{ key: "rollMode", label: "Visibilité", type: "select", default: "current", show: (s) => ["roll", "rollPool"].includes(s.fn), options: opt(
 				["current", "Mode actuel du chat"], ["public", "Public"], ["gm", "Privé (MJ)"], ["self", "Pour moi seul"]) },
 			{ key: "keepPool", label: "Réserve", type: "checkbox", default: false, pro: true, text: "garder la réserve après le lancer", show: (s) => s.fn === "rollPool" },
@@ -897,8 +977,39 @@ const SCHEMAS = {
 			{ key: "minutes", label: "Minutes", type: "number", default: 30, pro: true, show: (s) => s.fn === "time" && s.timeStep === "custom", note: "négatif pour reculer" },
 			{ key: "imagePath", label: "Image", type: "text", placeholder: "chemin Foundry, ex. worlds/monde/carte.webp", pro: true, show: (s) => s.fn === "showImage" },
 			{ key: "caption", label: "Légende", type: "text", placeholder: "(facultatif)", pro: true, show: (s) => s.fn === "showImage" },
+			{ key: "journalId", label: "Journal", type: "select", source: "journals", resets: ["pageId", "pageIdName"], show: (s) => s.fn === "openJournal",
+				note: "Un appui ouvre le journal sur votre écran seulement, à la page choisie ; un second appui le referme. Les joueurs ne voient rien." },
+			{ key: "pageId", label: "Page", type: "select", source: "pages", emptyLabel: "(tout le journal)", show: (s) => s.fn === "openJournal" && !!s.journalId },
+			{ key: "detachTarget", label: "Fenêtre", type: "select", default: "front", pro: true, resets: ["journalId", "journalIdName", "pageId", "pageIdName"], show: (s) => s.fn === "detach", options: opt(
+				["front", "Fenêtre au premier plan"], ["chat", "Messages"], ["combat", "Suivi de combat"], ["playlists", "Musique"], ["journal", "Journaux (onglet)"],
+				["actors", "Acteurs (onglet)"], ["scenes", "Scènes (onglet)"], ["items", "Objets (onglet)"], ["tables", "Tables (onglet)"], ["compendium", "Compendiums (onglet)"],
+				["note", "Un journal précis"], ["sheet", "Fiche (jeton sélectionné, sinon mon personnage)"]),
+				note: "Foundry 14 : la fenêtre passe dans une fenêtre de navigateur à part, à poser sur un autre écran. Au premier appui, le navigateur peut la bloquer : autorisez les fenêtres pop-up pour l'adresse de Foundry, ou cliquez sur le bouton que Foundry affiche alors." },
+			{ key: "journalId", label: "Journal", type: "select", source: "journals", pro: true, resets: ["pageId", "pageIdName"], show: (s) => s.fn === "detach" && s.detachTarget === "note" },
+			{ key: "pageId", label: "Page", type: "select", source: "pages", emptyLabel: "(tout le journal)", pro: true, show: (s) => s.fn === "detach" && s.detachTarget === "note" && !!s.journalId },
+			{ key: "detachPress", label: "Appui", type: "select", default: "toggle", pro: true, show: (s) => s.fn === "detach", options: opt(
+				["toggle", "Détacher / rattacher"], ["detach", "Détacher seulement (sinon, la mettre devant)"]) },
+			{ key: "placeWindow", label: "Placer", type: "checkbox", default: false, pro: true, text: "placer et dimensionner la fenêtre", show: (s) => s.fn === "detach" },
+			{ key: "winLeft", label: "Gauche", type: "number", min: -10000, max: 20000, step: 1, placeholder: "pixels", pro: true, show: (s) => s.fn === "detach" && !!s.placeWindow },
+			{ key: "winTop", label: "Haut", type: "number", min: -10000, max: 20000, step: 1, placeholder: "pixels", pro: true, show: (s) => s.fn === "detach" && !!s.placeWindow },
+			{ key: "winWidth", label: "Largeur", type: "number", min: 200, max: 8000, step: 1, placeholder: "pixels", pro: true, show: (s) => s.fn === "detach" && !!s.placeWindow },
+			{ key: "winHeight", label: "Hauteur", type: "number", min: 150, max: 8000, step: 1, placeholder: "pixels", pro: true, show: (s) => s.fn === "detach" && !!s.placeWindow,
+				note: "en pixels, depuis le coin en haut à gauche de l'écran principal ; à tester sur un second écran (un plugin comme Windows Mover reste possible)" },
 			{ key: "journalId", label: "Journal", type: "select", source: "journals", pro: true, show: (s) => s.fn === "showJournal" },
 			{ key: "pageId", label: "Page", type: "select", source: "pages", emptyLabel: "(tout le journal)", pro: true, show: (s) => s.fn === "showJournal" },
+			{ key: "showUser1", label: "Pour", type: "select", source: "users", emptyLabel: "(toute la table)", pro: true, show: (s) => ["showImage", "showJournal"].includes(s.fn), note: "Jusqu'à 3 joueurs. Vide = toute la table." },
+			{ key: "showUser2", label: "et", type: "select", source: "users", emptyLabel: "(personne d'autre)", pro: true, show: (s) => ["showImage", "showJournal"].includes(s.fn) && !!s.showUser1 },
+			{ key: "showUser3", label: "et", type: "select", source: "users", emptyLabel: "(personne d'autre)", pro: true, show: (s) => ["showImage", "showJournal"].includes(s.fn) && !!s.showUser1 && !!s.showUser2 },
+			{ key: "journalId", label: "Journal", type: "select", source: "journals", pro: true, show: (s) => s.fn === "clue", note: "Chaque appui montre la page suivante à toute la table ; elle reste lisible dans l'onglet Journaux, les suivantes restent cachées. Au premier appui, le journal s'ouvre aux joueurs et ses autres pages sont cachées." },
+			{ key: "cluePress", label: "Appui", type: "select", default: "next", pro: true, show: (s) => s.fn === "clue", options: opt(
+				["next", "Révéler la page suivante"], ["hide", "Tout cacher de nouveau"]) },
+			{ key: "counterName", label: "Nom", type: "text", placeholder: "ex. Tension", pro: true, show: (s) => s.fn === "counter", note: "Toutes les touches et molettes du même nom montrent le même compteur. La valeur est gardée dans le monde." },
+			{ key: "counterPress", label: "Appui", type: "select", default: "step", pro: true, show: (s) => s.fn === "counter", options: opt(
+				["step", "Ajouter / retirer"], ["reset", "Revenir à la valeur de départ"], ["show", "Rien (afficher seulement)"]) },
+			{ key: "counterStep", label: "Pas", type: "number", default: 1, step: "any", pro: true, show: (s) => s.fn === "counter" && (s.counterPress ?? "step") === "step", note: "ex. 1 ou -1" },
+			{ key: "counterStart", label: "Départ", type: "number", default: 0, step: "any", pro: true, show: (s) => s.fn === "counter" },
+			{ key: "counterMax", label: "Maximum", type: "number", min: 0, step: "any", placeholder: "(aucun)", pro: true, show: (s) => s.fn === "counter", note: "Avec un maximum : jauge sur la touche, cadre rouge quand il est atteint." },
+			{ key: "counterChat", label: "Chat", type: "checkbox", default: false, pro: true, text: "annoncer la nouvelle valeur aux joueurs", show: (s) => s.fn === "counter" && s.counterPress !== "show" },
 			{ key: "wallId", label: "Porte", type: "capture", source: "selectedDoor", sceneKey: "sceneId", pro: true, show: (s) => s.fn === "door",
 				note: "Dans Foundry, sélectionnez la porte (outil Murs), puis cliquez sur « Utiliser la sélection »." },
 			{ key: "doorAction", label: "Appui", type: "select", default: "toggle", pro: true, show: (s) => s.fn === "door", options: opt(
@@ -949,7 +1060,7 @@ const SCHEMAS = {
 	},
 	ambiance: {
 		pro: true,
-		help: "Un appui (MJ) : coupe les autres playlists, affiche la scène, règle obscurité et météo, lance la playlist. Cadre vert = ambiance en place.",
+		help: "Un appui (MJ) : coupe les autres playlists, affiche la scène, règle obscurité et météo, lance la playlist, ouvre la note du lieu. Cadre vert = ambiance en place.",
 		fields: [
 			{ key: "sceneId", label: "Scène", type: "select", source: "scenes", emptyLabel: "(aucune)" },
 			{ key: "sceneMode", label: "Appui", type: "select", default: "activate", show: (s) => !!s.sceneId, options: opt(
@@ -960,6 +1071,8 @@ const SCHEMAS = {
 			{ key: "setDarkness", label: "Obscurité", type: "checkbox", default: false, text: "régler l'obscurité" },
 			{ key: "darkness", label: "Niveau", type: "range", default: 0, min: 0, max: 100, show: (s) => !!s.setDarkness, note: "0 = plein jour, 100 = nuit noire" },
 			{ key: "weather", label: "Météo", type: "select", source: "weather", emptyLabel: "(inchangée)", extra: opt(["none", "Aucune (temps clair)"]) },
+			{ key: "journalId", label: "Note (MJ)", type: "select", source: "journals", emptyLabel: "(aucune)", resets: ["pageId", "pageIdName"], note: "s'ouvre sur votre écran seulement, avant la macro" },
+			{ key: "pageId", label: "Page", type: "select", source: "pages", emptyLabel: "(tout le journal)", show: (s) => !!s.journalId },
 			{ key: "macroId", label: "Macro", type: "select", source: "macros", emptyLabel: "(aucune)", note: "exécutée en dernier (facultatif)" }
 		]
 	},
@@ -998,7 +1111,7 @@ const STEP_TYPES = opt(
 	["playlistPlay", "Lancer une playlist"], ["playlistStop", "Arrêter une playlist"], ["stopMusic", "Arrêter toute la musique"],
 	["sound", "Jouer un son (fichier)"], ["darkness", "Régler l'obscurité"], ["weather", "Météo"], ["chat", "Message dans le chat"],
 	["roll", "Lancer de dés"], ["wait", "Attendre"], ["pause", "Pause"], ["time", "Avancer le temps"], ["showImage", "Montrer une image aux joueurs"],
-	["script", "Script (MJ, avancé)"]
+	["journal", "Ouvrir une note (pour moi)"], ["script", "Script (MJ, avancé)"]
 );
 const STEP_TEXT = { sound: "ex. sounds/drums.wav", chat: "Texte à envoyer", roll: "ex. 1d20+5", showImage: "chemin de l'image" };
 const STEP_NUMBER = { darkness: "0 = plein jour, 100 = nuit noire", wait: "secondes (60 au plus)", time: "minutes" };
@@ -1012,6 +1125,8 @@ function sequenceFields() {
 			{ key: `s${i}Macro`, label: "Macro", type: "select", source: "macros", show: (s) => tp(s) === "macro" },
 			{ key: `s${i}Scene`, label: "Scène", type: "select", source: "scenes", show: (s) => ["sceneView", "sceneActivate"].includes(tp(s)) },
 			{ key: `s${i}Playlist`, label: "Playlist", type: "select", source: "playlists", show: (s) => ["playlistPlay", "playlistStop"].includes(tp(s)) },
+			{ key: `s${i}Journal`, label: "Journal", type: "select", source: "journals", resets: [`s${i}Page`, `s${i}PageName`], show: (s) => tp(s) === "journal" },
+			{ key: `s${i}Page`, label: "Page", type: "select", source: "pages", journalKey: `s${i}Journal`, emptyLabel: "(tout le journal)", show: (s) => tp(s) === "journal" && !!s[`s${i}Journal`] },
 			{ key: `s${i}Weather`, label: "Météo", type: "select", source: "weather", extra: opt(["none", "Aucune (temps clair)"]), show: (s) => tp(s) === "weather" },
 			{ key: `s${i}Text`, label: "Valeur", type: "text", placeholder: (s) => STEP_TEXT[tp(s)] ?? "", show: (s) => tp(s) in STEP_TEXT },
 			{ key: `s${i}Number`, label: "Valeur", type: "number", show: (s) => tp(s) in STEP_NUMBER, noteFn: (s) => STEP_NUMBER[tp(s)] },
@@ -1045,6 +1160,7 @@ const DIAL_NOTES = {
 	darkness: "Tourner : plus clair / plus sombre. Appuyer : jour ↔ nuit.",
 	tokenHp: "Tourner : PV ou autre jauge du jeton sélectionné (appliqués après un court arrêt). Appuyer : appliquer tout de suite, ou remettre la jauge au maximum (réglage « Appui »).",
 	initiative: "Tourner : tour suivant / précédent. Appuyer : centrer sur le combattant actif.",
+	counter: "Tourner : augmente ou diminue le compteur. Appuyer : valeur de départ. Toucher l'écran : annoncer la valeur dans le chat. MJ.",
 	zoom: "Tourner : zoom. Appuyer : zoom normal, centré sur le jeton sélectionné.",
 	party: "Tourner : sélectionne le jeton du personnage suivant et centre la vue.",
 	scenes: "Tourner : fait défiler les scènes. Appuyer : afficher ou activer la scène montrée.",
@@ -1065,14 +1181,17 @@ SCHEMAS.dial = {
 			["darkness", "Lumière de la scène (obscurité, MJ)"], ["tokenHp", "Jeton sélectionné : PV ou autre jauge"], ["initiative", "Tours de combat (suivant / précédent)"], ["zoom", "Zoom de la carte"],
 			["party", "Groupe : passer d'un personnage à l'autre"], ["scenes", "Scènes : faire défiler"], ["targets", "Cibles : parcourir et cibler"],
 			["tracks", "Musique : choisir une piste"], ["dice", "Dés : préparer un lancer"], ["macros", "Macros : faire défiler"],
-			["backgrounds", "Scène : changer l'image de fond"]) },
+			["backgrounds", "Scène : changer l'image de fond"], ["counter", "Compteur"]) },
+		{ key: "counterName", label: "Nom", type: "text", placeholder: "ex. Tension", show: (s) => dialFn(s) === "counter", note: "Toutes les touches et molettes du même nom montrent le même compteur. La valeur est gardée dans le monde." },
+		{ key: "counterStart", label: "Départ", type: "number", default: 0, step: "any", show: (s) => dialFn(s) === "counter" },
+		{ key: "counterMax", label: "Maximum", type: "number", min: 0, step: "any", placeholder: "(aucun)", show: (s) => dialFn(s) === "counter" },
 		{ key: "showTurnTimer", label: "Minuteur", type: "checkbox", default: true, show: (s) => dialFn(s) === "initiative",
 			text: "temps du tour dans la barre", note: "S'affiche quand une touche Système « Minuteur du tour de combat » est sur le Stream Deck. L'écran montre aussi le portrait du combattant actif." },
 		{ key: "gauge", label: "Jauge", type: "select", default: "bar1", show: (s) => dialFn(s) === "tokenHp", options: opt(
 			["bar1", "PV (barre 1 du jeton)"], ["bar2", "Barre 2 du jeton"], ["attr", "Attribut de la fiche (chemin)"]) },
 		{ key: "attrPath", label: "Chemin", type: "text", placeholder: "ex. resources.legact, attributes.hd", show: (s) => dialFn(s) === "tokenHp" && s.gauge === "attr",
 			note: "Chemin dans les données du personnage, avec ou sans « system. ». Une valeur avec maximum (PV, ressources) se règle comme les PV ; un nombre simple aussi." },
-		{ key: "step", label: "Pas", type: "number", min: 1, show: (s) => ["musicVolume", "ambientVolume", "interfaceVolume", "darkness", "tokenHp"].includes(dialFn(s)),
+		{ key: "step", label: "Pas", type: "number", min: 1, show: (s) => ["musicVolume", "ambientVolume", "interfaceVolume", "darkness", "tokenHp", "counter"].includes(dialFn(s)),
 			note: "par cran de molette : en % (volumes, obscurité) ou en PV" },
 		{ key: "hpPress", label: "Appui", type: "select", default: "apply", show: (s) => dialFn(s) === "tokenHp", options: opt(
 			["apply", "Appliquer tout de suite"], ["max", "Remettre au maximum"]),
@@ -1390,6 +1509,44 @@ const COMMON = [
 	{ key: "thrCritImage", label: "Image", type: "text", placeholder: "chemin Foundry (facultatif)", pro: true, show: (s) => Number(s.thrCrit) > 0 }
 ];
 
+/* Appui long (★ Premium) : sur les touches seulement, pas sur les molettes */
+const NO_LONG = new Set(["numpad", "dial"]);
+/** Réglages « Appui » qu'un appui long peut remplacer (même liste dans VTT Deck Premium, longpress.js) */
+const PRESS_KEYS = ["onPress", "slotPress", "sceneMode", "timerPress", "cluePress", "counterPress", "noteMode", "detachPress", "rollMode"];
+const JOURNAL_SWAP = { key: "fn", default: "openJournal", options: opt(["openJournal", "Ouvrir le journal pour moi"], ["showJournal", "Le montrer aux joueurs", 1]) };
+/** Le réglage « Appui » visible de l'action (ou l'échange ouvrir / montrer un journal) */
+function pressField(s) {
+	if (actionKey() === "system" && ["openJournal", "showJournal"].includes(s.fn)) return JOURNAL_SWAP;
+	const schema = SCHEMAS[actionKey()];
+	return schema?.fields.find((f) => PRESS_KEYS.includes(f.key) && Array.isArray(f.options) && (!f.show || f.show(s))) ?? null;
+}
+/** Choix possibles pour l'appui long : les autres valeurs du réglage « Appui » */
+function altOptions(s) {
+	const pf = pressField(s);
+	if (!pf) return [];
+	const current = s[pf.key] ?? pf.default;
+	return pf.options.filter((o) => o.value !== current || o.value === s.longAlt);
+}
+const LONG = [
+	{ sep: "Appui long ★ Premium" },
+	{ key: "longPress", label: "Appui long", type: "select", pro: true, emptyLabel: "Rien : comme un appui court",
+		options: (s) => opt(...(altOptions(s).length ? [["alt", "Autre choix d'« Appui »"]] : []), ["macro", "Exécuter une macro"]),
+		note: "Garder la touche enfoncée une demi-seconde (durée réglable dans Foundry, réglages de VTT Deck Premium). Avec un appui long, l'appui court agit au relâchement. Dans une multi-action, c'est toujours un appui court.",
+		noteFn: () => (proState() === "no" ? "Sans VTT Deck Premium (ou avec le module VTT Deck avant la 1.8), la touche ignore l'appui long." : null) },
+	{ key: "longAlt", label: "Choix", type: "select", pro: true, show: (s) => s.longPress === "alt", options: (s) => altOptions(s),
+		onSet: (v) => set("longKey", v ? pressField(settings)?.key : undefined),
+		noteFn: (s) => {
+			if (!s.longAlt) return null;
+			const pf = pressField(s);
+			if (!pf || s.longKey !== pf.key) return "Le réglage « Appui » a changé : choisissez de nouveau l'appui long.";
+			return (s[pf.key] ?? pf.default) === s.longAlt ? "L'appui long fait la même chose que l'appui court." : null;
+		} },
+	{ key: "longMacroId", label: "Macro", type: "select", source: "macros", pro: true, show: (s) => s.longPress === "macro" }
+];
+const longFields = () => (controller !== "Encoder" && !NO_LONG.has(actionKey()) ? LONG : []);
+/** Options d'une liste : tableau, ou fonction des réglages de la touche */
+const optionsOf = (f) => (typeof f.options === "function" ? f.options(settings) : f.options);
+
 /** VTT Deck Premium installé dans Foundry ? "yes" | "no" | "unknown" (Foundry non connecté) */
 function proState() {
 	const f = data.features;
@@ -1398,7 +1555,7 @@ function proState() {
 }
 
 /* Sources dérivées d'autres listes */
-function itemsFor(source) {
+function itemsFor(source, f = null) {
 	if (source === "sounds") {
 		const pl = (data.playlists ?? []).find((p) => p.id === settings.playlistId);
 		return pl?.sounds ?? [];
@@ -1408,7 +1565,7 @@ function itemsFor(source) {
 		return c?.tools ?? [];
 	}
 	if (source === "pages") {
-		const j = (data.journals ?? []).find((x) => x.id === settings.journalId);
+		const j = (data.journals ?? []).find((x) => x.id === settings[f?.journalKey ?? "journalId"]);
 		return j?.pages ?? [];
 	}
 	return data[source] ?? [];
@@ -1448,13 +1605,13 @@ function buildSelect(f, value) {
 		sel.append(op);
 	}
 	if (f.options) {
-		for (const o of f.options) {
+		for (const o of optionsOf(f)) {
 			const op = el("option", { value: o.value, text: tr(o.label) + (o.pro && proState() !== "yes" ? " ★ Premium" : "") });
 			if (o.value === value) (op.selected = true), (found = true);
 			sel.append(op);
 		}
 	} else {
-		const items = itemsFor(f.source);
+		const items = itemsFor(f.source, f);
 		const groups = new Map();
 		for (const it of items) {
 			const g = it.group ?? "";
@@ -1479,9 +1636,10 @@ function buildSelect(f, value) {
 		const v = sel.value;
 		for (const k of f.resets ?? []) set(k, undefined);
 		set(f.key, v === "" ? undefined : v);
+		f.onSet?.(v === "" ? undefined : v);
 		// mémorise aussi le nom pour l'affichage hors ligne
 		if (f.source && !f.extra?.some((o) => o.value === v)) {
-			const it = itemsFor(f.source).find((x) => x.id === v);
+			const it = itemsFor(f.source, f).find((x) => x.id === v);
 			set(`${f.key}Name`, it?.name, false);
 		}
 		save();
@@ -1610,10 +1768,10 @@ function buildField(f) {
 	if (f.noteFn && f.noteFn(settings)) frag.append(el("div", { class: "note", text: tr(f.noteFn(settings)) }));
 	if (f.type === "capture" && captureMessage && pendingCapture === null && captureMessage.key === f.key)
 		frag.append(el("div", { class: "note pro", text: captureMessage.text }));
-	if (f.options && proState() === "no" && f.options.find((o) => o.value === value)?.pro) {
+	if (f.options && proState() === "no" && optionsOf(f).find((o) => o.value === value)?.pro) {
 		frag.append(el("div", { class: "note pro", text: tr("Fonction de VTT Deck Premium : sans lui, la touche affichera 🔒.") }));
 	}
-	if (f.source && offline[realSource(f.source)] && !itemsFor(f.source).length) {
+	if (f.source && offline[realSource(f.source)] && !itemsFor(f.source, f).length) {
 		frag.append(el("div", { class: "note", text: tr("Foundry non connecté : liste indisponible.") }));
 	}
 	return frag;
@@ -1634,7 +1792,7 @@ function render() {
 		form.append(el("div", { class: "note", text: `${tr("Sur une molette : appuyer (ou toucher l'écran) fait comme la touche.")} ${tr(rot)}` }));
 		if (proState() !== "yes") form.append(el("div", { class: "note pro", text: tr("Les molettes demandent VTT Deck Premium : sans lui, l'écran affichera 🔒.") }));
 	}
-	for (const f of [...schema.fields, ...(schema.noAppearance ? [] : COMMON)]) {
+	for (const f of [...schema.fields, ...longFields(), ...(schema.noAppearance ? [] : COMMON)]) {
 		const node = buildField(f);
 		if (node) form.append(node);
 	}
@@ -1697,6 +1855,7 @@ function requestSources() {
 	if (!schema) return;
 	const sources = new Set(schema.fields.filter((f) => f.source && f.type !== "capture").map((f) => realSource(f.source)));
 	sources.add("features");
+	if (longFields().length) sources.add("macros");
 	for (const s of sources) request(s);
 }
 

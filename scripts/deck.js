@@ -161,9 +161,10 @@ export class Deck {
 				this.#relayout();
 				break;
 			case "keyDown":
-				this.#press(msg);
+				if (!this.#intercepted("down", msg)) this.#press(msg);
 				break;
 			case "keyUp":
+				this.#intercepted("up", msg);
 				break;
 			case "dialRotate":
 				if (msg.pressed) {
@@ -221,6 +222,26 @@ export class Deck {
 	/* ---------------------------------------------------------------- */
 	#press(msg) {
 		return this.#run(msg, (handler, settings, key) => handler.press(settings, key));
+	}
+
+	/** Intercepteurs d'appui (api.registerPressHandler) : vrai si l'un d'eux s'occupe de cet appui */
+	#intercepted(kind, msg) {
+		for (const fn of this.api.pressHandlers ?? []) {
+			try {
+				if (fn(kind, msg, this) === true) return true;
+			} catch (err) {
+				console.error("VTT Deck | intercepteur d'appui", err);
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * Exécute un appui comme une touche (gardes, erreurs, retour visuel, rafraîchissement),
+	 * pour un intercepteur d'appui. fn(handler, settings, key) ; par défaut, handler.press().
+	 */
+	runPress(msg, fn = null) {
+		return this.#run(msg, fn ?? ((handler, settings, key) => handler.press(settings, key)));
 	}
 
 	/**

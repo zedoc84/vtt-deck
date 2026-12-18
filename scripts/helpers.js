@@ -28,6 +28,43 @@ export function requireGM() {
 	if (!game.user.isGM) fail("Errors.GMOnly");
 }
 
+/* ------------------------------------------------------------------ */
+/*  Journaux : ouvrir une note sur son propre écran                    */
+/* ------------------------------------------------------------------ */
+/** Journal et page choisis sur une touche (par identifiant, sinon par nom : profil venu d'un autre monde) */
+export function journalOf(s, key = "journalId", pageKey = "pageId") {
+	const id = s?.[key];
+	const entry = id ? game.journal?.get(id) ?? (s[`${key}Name`] ? game.journal?.getName?.(s[`${key}Name`]) : null) ?? null : null;
+	const pid = s?.[pageKey];
+	const page = entry && pid ? entry.pages?.get(pid) ?? (s[`${pageKey}Name`] ? entry.pages?.getName?.(s[`${pageKey}Name`]) : null) ?? null : null;
+	return { entry, page };
+}
+
+/** Le journal est-il ouvert sur cet écran (à cette page, si une page est donnée) ? */
+export function noteShown(entry, page = null) {
+	const sheet = entry?.sheet;
+	if (!sheet?.rendered) return false;
+	if (!page) return true;
+	return (sheet.pageId ?? page.id) === page.id;
+}
+
+/**
+ * Ouvre un journal sur cet écran seulement, à la page choisie ; s'il y est déjà, le referme (toggle) ou le ramène devant.
+ * Rien n'est montré aux autres joueurs.
+ */
+export async function toggleNote(entry, page = null, { toggle = true } = {}) {
+	if (!entry) return;
+	if (!entry.testUserPermission?.(game.user, "OBSERVER") && !entry.visible) fail("Errors.JournalNoAccess");
+	const sheet = entry.sheet;
+	if (!sheet) return;
+	if (noteShown(entry, page) && !sheet.minimized && toggle) return sheet.close();
+	if (sheet.minimized) await sheet.maximize?.();
+	await sheet.render(true, page ? { pageId: page.id } : {});
+	if (page && sheet.pageId !== undefined && sheet.pageId !== page.id) await sheet.goToPage?.(page.id);
+	if (typeof sheet.bringToFront === "function") sheet.bringToFront();
+	else sheet.bringToTop?.();
+}
+
 export const canvasReady = () => !!globalThis.canvas?.ready;
 
 export function tokenImage(doc, actor) {
@@ -66,6 +103,57 @@ export async function toggleCombat(docs) {
 		if (cls?.createCombatants) await cls.createCombatants(out);
 		else for (const d of out) await d.toggleCombatant?.();
 	}
+}
+
+/* ------------------------------------------------------------------ */
+/*  Dés avec les valeurs du personnage (1d20 + @abilities.str.mod)     */
+/* ------------------------------------------------------------------ */
+const FORMULA_REF = /@([a-z.0-9_-]+)/gi;
+const MAX_ROLLERS = 20;
+
+/** Qui lance : les jetons sélectionnés que l'utilisateur possède, sinon son personnage */
+function rollers() {
+	const tokens = canvasReady() ? canvas.tokens.controlled.filter((tk) => tk.actor && (game.user.isGM || tk.actor.isOwner)) : [];
+	if (tokens.length) return tokens.slice(0, MAX_ROLLERS).map((tk) => ({ actor: tk.actor, token: tk.document }));
+	return game.user.character ? [{ actor: game.user.character, token: undefined }] : [];
+}
+
+const refValue = (data, path) => {
+	const v = getProperty(data, path.replace(/\.+$/, ""));
+	return v === undefined || v === null || typeof v === "object" ? null : v;
+};
+
+/**
+ * Lancers à faire pour une formule : un seul sans « @ » ; avec « @ », un par jeton sélectionné
+ * (ou pour le personnage du joueur), avec les valeurs de sa fiche.
+ */
+export function rollsFor(formula) {
+	const text = String(formula ?? "");
+	const paths = [...text.matchAll(FORMULA_REF)].map((m) => m[1]);
+	if (!paths.length) return [{ roll: new Roll(text), speaker: ChatMessage.getSpeaker() }];
+	const who = rollers();
+	if (!who.length) fail("Errors.FormulaNoActor");
+	return who.map(({ actor, token }) => {
+		const data = actor.getRollData?.() ?? {};
+		for (const path of paths) if (refValue(data, path) === null) fail("Errors.FormulaValue", { path: `@${path}`, name: token?.name ?? actor.name });
+		return { roll: new Roll(text, data), speaker: ChatMessage.getSpeaker({ actor, token }) };
+	});
+}
+
+/** Formule telle qu'elle sera lancée, pour la touche : « 1d20 + 3 ». Sans personnage : « 1d20 + mod » */
+export function formulaLabel(formula) {
+	const text = String(formula ?? "");
+	if (!text.includes("@")) return { text, ready: true };
+	const [first] = rollers();
+	const data = first?.actor.getRollData?.() ?? null;
+	let ready = !!data;
+	const shown = text.replace(FORMULA_REF, (m, path) => {
+		const v = data ? refValue(data, path) : null;
+		if (v !== null) return `${v}`;
+		ready = false;
+		return path.split(".").filter(Boolean).pop() ?? m;
+	});
+	return { text: shown.replace(/\+\s*-/g, "-"), ready, name: first?.token?.name ?? first?.actor.name ?? null };
 }
 
 /** Combattants visibles par l'utilisateur, dans l'ordre d'initiative */

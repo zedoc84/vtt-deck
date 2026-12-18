@@ -28,6 +28,10 @@
       "PairingCode": {
         "Name": "Code d'appairage",
         "Hint": "Code affiché dans le plugin Stream Deck (réglages d'une touche VTT Deck → Connexion Foundry). Il empêche les sites web et les autres appareils de se faire passer pour Foundry ou pour le plugin. À saisir une fois sur chaque navigateur qui pilote le Stream Deck."
+      },
+      "EncrierButton": {
+        "Name": "Bouton « L'Encrier ★ »",
+        "Hint": "Affiche dans l'onglet Scènes le bouton qui présente L'Encrier du Cartographe, le générateur de cartes de VTT Deck Premium, et la carte offerte."
       }
     },
     "Status": {
@@ -113,7 +117,12 @@
       "SoundMissing": "VTT Deck : piste introuvable.",
       "ChooseControl": "VTT Deck : choisissez un contrôle.",
       "TableMissing": "VTT Deck : table introuvable.",
-      "NotAllowed": "VTT Deck : action non autorisée."
+      "NotAllowed": "VTT Deck : action non autorisée.",
+      "FormulaNoActor": "VTT Deck : sélectionnez un jeton (ou choisissez votre personnage) : la formule utilise les valeurs de sa fiche.",
+      "FormulaValue": "VTT Deck : {path} n'existe pas sur la fiche de « {name} ».",
+      "MacroArgs": "VTT Deck : paramètre de macro invalide « {name} ». Exemple : degats=8; type=feu",
+      "JournalMissing": "VTT Deck : journal introuvable, choisissez-le de nouveau dans la touche.",
+      "JournalNoAccess": "VTT Deck : vous n'avez pas accès à ce journal."
     },
     "Keys": {
       "ChooseMacro": "Macro ?",
@@ -155,7 +164,10 @@
       "Fog": "Brouillard",
       "FogReset": "réinitialiser",
       "ResetFogTitle": "Réinitialiser le brouillard",
-      "ResetFogConfirm": "Réinitialiser le brouillard de « {scene} » pour tous les joueurs ? Ce qu'ils ont exploré sera de nouveau caché."
+      "ResetFogConfirm": "Réinitialiser le brouillard de « {scene} » pour tous les joueurs ? Ce qu'ils ont exploré sera de nouveau caché.",
+      "Yes": "oui",
+      "No": "non",
+      "ChooseJournal": "Choisir un journal"
     },
     "Tabs": {
       "chat": "Messages",
@@ -182,6 +194,26 @@
       "OfferStore": "Voir sur la boutique Foundry",
       "OfferLater": "Plus tard",
       "OfferNever": "Ne plus proposer"
+    },
+    "Encrier": {
+      "Name": "L'Encrier du Cartographe",
+      "Button": "L'Encrier ★",
+      "Lead": "Des cartes à l'ancienne pour votre prochaine partie : vous les générez, vous les retouchez, elles arrivent dans Foundry avec leurs murs, leurs portes, leurs lumières et leurs notes.",
+      "Preview1": "Un pays",
+      "Preview2": "Un donjon",
+      "Preview3": "Un plan de combat",
+      "Preview4": "Une quête",
+      "Offer": "L'Encrier fait partie de <strong>VTT Deck Premium</strong> : un achat unique, sans abonnement, sur la boutique officielle de Foundry. La carte offerte est à vous dans tous les cas.",
+      "Update": "L'Encrier est inclus dans votre <strong>VTT Deck Premium</strong>. Mettez-le à jour depuis l'écran de configuration de Foundry (Modules → Mettre à jour) : rien à payer.",
+      "Sample": "Ajouter la carte offerte",
+      "SampleAdded": "VTT Deck : la scène « {scene} » est dans votre monde. Vos joueurs ne la voient pas encore.",
+      "SampleError": "VTT Deck : la carte offerte n'a pas pu être ajoutée. Le détail est dans la console (F12).",
+      "Hide": "Ne plus afficher le bouton « L'Encrier ★ »",
+      "Hidden": "VTT Deck : bouton masqué. Vous pouvez le réafficher dans Paramètres → VTT Deck.",
+      "NewsTitle": "VTT Deck : une carte offerte",
+      "NewsText": "VTT Deck Premium contient maintenant L'Encrier du Cartographe, un générateur de cartes. Pour l'essayer à votre table, une carte prête à jouer vous est offerte.",
+      "NewsUpdate": "L'Encrier du Cartographe, un générateur de cartes, est inclus dans votre VTT Deck Premium. Mettez Premium à jour pour l'obtenir. Une carte prête à jouer vous attend déjà.",
+      "NewsLink": "Voir L'Encrier et la carte offerte"
     }
   }
 }

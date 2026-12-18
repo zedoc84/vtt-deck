@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.8.0 — champ de la fiche, compteurs, indices, paramètres de macro, notes des lieux, fenêtres détachées, appui long
+Module Foundry et plugin Stream Deck 1.8.0. Le plugin passe par une nouvelle revue Elgato. Il demande maintenant l'application Stream Deck 7.1 ou plus récente (Node.js 24, exigé par Elgato pour les nouvelles versions). Les fonctions ★ demandent VTT Deck Premium 1.9 (la 1.8 n'a jamais été publiée).
+- **Appui long** (★ Premium 1.9) : chaque touche peut faire autre chose quand on la garde enfoncée (0,5 s par défaut, réglable dans les réglages de VTT Deck Premium). Au choix : un autre réglage « Appui » de la même action (ex. Scène : appui court = afficher pour moi, appui long = activer pour tous ; Montrer un journal ↔ l'ouvrir pour soi ; Minuteur : pause ↔ remise à zéro) ou une macro. Une coche confirme l'appui long. Une touche sans appui long agit toujours dès l'appui ; avec un appui long, l'appui court agit au relâchement. Pas sur les molettes ni le pavé ; dans une multi-action, toujours un appui court. Idée d'un utilisateur.
+- Module : `api.registerPressHandler()` (appui et relâchement d'une touche) et `deck.runPress()`, pour les extensions.
+- **Système → Ouvrir un journal (pour moi)** (gratuit) : un journal, à la page choisie, sur votre écran seulement ; un second appui le referme. Cadre allumé quand il est ouvert à cette page. Les joueurs ne voient rien ; un joueur n'ouvre que les journaux qu'il peut lire.
+- **Ambiance → Note (MJ)** (★ Premium 1.9) : la note du lieu (journal et page) s'ouvre chez le MJ, avant la macro. Une touche par lieu : scène, musique et description en un appui. Idée d'un utilisateur.
+- **Séquence → Ouvrir une note (pour moi)** (★ Premium 1.9) : nouvelle étape.
+- **Système → Détacher une fenêtre** (★ Premium 1.9, Foundry 14) : fenêtre au premier plan, onglet de la barre latérale, journal précis ou fiche du jeton, dans une fenêtre de navigateur à part ; second appui pour la rattacher (ou la remettre devant) ; position et taille facultatives. Si le navigateur bloque la fenêtre, Foundry propose un bouton et explique comment autoriser les pop-up. Grisée en Foundry 13. Idée d'un utilisateur.
+- **Macro → Paramètres** (gratuit) : `degats=8; type=feu` transmis à la macro (`scope.degats`, `scope.type`).
+- **Système → Lancer de dés** : aide pour les valeurs de la fiche (`@…`).
+- **Jeton → Modifier un champ de la fiche** (★ Premium 1.9) : champ choisi dans une liste, valeur en direct ; ajouter, retirer, mettre à, basculer, remettre au maximum.
+- **Système → Compteur** et molette *Compteur* (★ Premium 1.9) : valeur partagée par nom et gardée dans le monde, maximum, annonce dans le chat.
+- **Système → Indice suivant** (★ Premium 1.9) : révèle les pages d'un journal une par une.
+- **Montrer une image / un journal** (★ Premium 1.9) : à toute la table ou à un, deux ou trois joueurs choisis.
+
+## 1.7.1 — dés avec les valeurs du personnage, carte offerte
+Module Foundry seulement. Le plugin Stream Deck ne change pas (seul son numéro passe en 1.7.1) : le plugin 1.7.0 convient.
+- **Système → Lancer de dés** : la formule peut reprendre les valeurs de la fiche, par exemple `1d20+@abilities.str.mod` (D&D 5e). Avec des jetons sélectionnés, un lancer par jeton, à son nom (20 au plus) ; sinon, votre personnage. La touche montre la formule calculée (« 1d20+3 ») et le nom du personnage. Une valeur absente de la fiche est signalée, sans lancer.
+- **Carte offerte** : « Le camp des Corbeaux », une scène prête à jouer (murs, portes, lumières) faite avec L'Encrier du Cartographe. Onglet Scènes → « L'Encrier ★ » → « Ajouter la carte offerte ». La scène s'ouvre chez le MJ, les joueurs ne bougent pas.
+- **Bouton « L'Encrier ★ »** (MJ seulement) : quelques cartes en aperçu et le lien vers VTT Deck Premium. Il se masque depuis la fenêtre ou dans les paramètres du module, et disparaît avec VTT Deck Premium 1.9.
+- Après la mise à jour, un seul message murmuré au MJ signale la carte offerte. Il n'apparaît pas si « Ne plus proposer » a été choisi.
+- API : `api.helpers.rollsFor(formule)` et `api.helpers.formulaLabel(formule)`.
+- Prépare le plugin 1.8 : paramètres de macro, listes des joueurs et des champs de la fiche.
+
 ## 1.7.0 — apparence générale, trois nouvelles touches Personnage, lumière du jeton, résumé de séance
 Module Foundry et plugin Stream Deck 1.7.0. Le plugin passe par une nouvelle revue Elgato.
 - **Apparence générale** (gratuite, toutes les actions) : un bloc en bas de l'inspecteur règle d'un coup toutes les touches VTT Deck de tous vos Stream Deck — position du texte (en bas ou en haut), taille du texte (petit, normal, grand) et lettres (ombre légère, contour épais pour lire de loin, ou aucun). Réglage enregistré dans le plugin, appliqué tout de suite.

@@ -13,7 +13,7 @@ VTT Deck is free and open source (MIT). Some advanced features come from a paid 
 | Stream Deck plugin **VTT Deck** (`com.vttdeck.foundry`) | Elgato Marketplace, or `com.vttdeck.foundry.streamDeckPlugin` on the [Releases](https://github.com/zedoc84/vtt-deck/releases) page | on the computer the Stream Deck is plugged into |
 | Foundry module **VTT Deck** (`vtt-deck`) | manifest URL below, or `module.zip` on the Releases page | in Foundry |
 
-Current version: **1.7.0** (module and plugin share the same version number).
+Current version: **1.8.0** (module and plugin share the same version number).
 
 ## How it works
 
@@ -41,10 +41,11 @@ Nothing is sent over the internet. By default the plugin only accepts connection
 | Character (Warhammer Fantasy 4e) | — | ★ skill, characteristic and weapon tests; Advantage, Wounds, Fortune, Resolve, Corruption; conditions with value; GM Fear, Terror and Corruption exposure |
 | Dial (Stream Deck +, + XL) | — | ★ volumes, lighting, combat turns, token HP or another gauge (bar 2, any sheet attribute), zoom; browse the party, scenes, targets (Shift-target), tracks, dice, macros; switch the scene's background image |
 | Any action on a dial (Stream Deck +, + XL) | — | ★ pressing the dial does what the key does |
-| System extras | — | ★ weather, game time, show to players, doors, lights, alerts, quick targeting, session log, combat turn timer, fog areas, session summary |
+| System extras | — | ★ counters, clues revealed one by one, weather, game time, show to players (everyone or chosen players), doors, lights, alerts, quick targeting, session log, combat turn timer, fog areas, session summary |
 | Appearance (every action) | text, image, background colour, **icon library** (4,000+ game-icons.net icons, tint), **general appearance** for every key (text position, text size, letter outline) | ★ colour thresholds |
-| Token extras | — | ★ party view, conditions on keys, movement, rotation, elevation, scene levels (v14), token light (torch, lantern…) |
+| Token extras | — | ★ change any number or yes/no of the sheet, party view, conditions on keys, movement, rotation, elevation, scene levels (v14), token light (torch, lantern…) |
 | Ready-made profiles | open them from the inspector | ★ automatic switch to the Combat profile when a combat starts |
+| L'Encrier du Cartographe (in Foundry, no Stream Deck key needed) | one free, ready-to-play map | ★ the map generator: countries, dungeons, buildings, battle maps and quests, touch-up workshop, sent straight to Foundry with walls, doors, lights and notes (VTT Deck Premium 1.9) |
 
 In the Stream Deck inspector, Premium options are marked ★ Premium. Without VTT Deck Premium, a key set to one of them shows a padlock and "Premium"; the first press in a session opens a short window for the GM with a link to VTT Deck Premium on the Foundry store ("Don't ask again" turns it off), later presses show a message. Everything else keeps working.
 
@@ -52,9 +53,9 @@ In the Stream Deck inspector, Premium options are marked ★ Premium. Without VT
 
 1. Install **VTT Deck** from the Elgato Marketplace, or double-click `com.vttdeck.foundry.streamDeckPlugin`.
 2. A **VTT Deck** category appears in the action list with 16 actions: Macro, Scene, Token, Combat, Music & Sounds, System, Damage & Healing Pad, Ambience, Dynamic Page, Sequence, Character (D&D 5e), Character (PF2e), Character (Daggerheart), Investigator (Call of Cthulhu 7e), Character (Warhammer Fantasy 4e) and Dial (Stream Deck +, + XL).
-3. Test: open <http://127.0.0.1:3006> in a browser. The plugin replies `VTT Deck bridge 1.7.0 — OK`.
+3. Test: open <http://127.0.0.1:3006> in a browser. The plugin replies `VTT Deck bridge 1.8.0 — OK`.
 
-Requirements: Stream Deck app 6.9 or later, macOS 12+ or Windows 10+. The inspector follows the language of the Stream Deck app (English or French).
+Requirements: Stream Deck app 7.1 or later, macOS 12+ or Windows 10+. The inspector follows the language of the Stream Deck app (English or French).
 
 If the old **Material Deck** plugin is installed, you can keep it: the two plugins don't use the same port. Coming from Material Deck? See [Moving from Material Deck to VTT Deck](docs/migrating-from-material-deck.md): steps and an action-by-action table.
 
@@ -83,6 +84,7 @@ Module settings (stored per browser):
 | Pairing code | — | Code shown by the plugin (inspector → *Foundry connection*). Without it, the plugin refuses the connection (plugin 1.5.1 or later). |
 | Plugin port | `3006` | Must match the plugin's port (inspector → *Foundry connection*). |
 | Connection notifications | on | Message when the Stream Deck connects or disconnects. |
+| "L'Encrier ★" button | on | GM without L'Encrier du Cartographe only: button in the Scenes tab that shows a few maps and adds the free one. |
 
 The **status window** shows the connection, the devices, the keys in use and whether VTT Deck Premium is active. Its **Reconnect** and **Redraw keys** buttons fix most hiccups.
 
@@ -105,7 +107,7 @@ Drag an action onto a key, then set it in the inspector at the bottom of the Str
 
 ## 4. The actions
 
-**Macro** — runs the chosen macro. The macro's image and name appear on the key.
+**Macro** — runs the chosen macro. The macro's image and name appear on the key. *Parameters* (optional) pass values to the macro: `damage=8; type=fire` is read as `scope.damage` and `scope.type`, so several keys can run the same macro with different values.
 
 **Scene** — view it yourself, activate it for everyone (GM), open its configuration, or show/hide it in the navigation bar. Green border = active scene, blue = the scene you are viewing.
 
@@ -117,7 +119,7 @@ Drag an action onto a key, then set it in the inspector at the bottom of the Str
 
 **Music & Sounds** — start/stop a playlist or a single track (green border = playing), play an audio file as a sound effect (for all players or just for you, with its own volume), stop everything.
 
-**System** — pause (red border while paused), scene tool (e.g. Tokens → Target), sidebar tab, dice roll (current chat mode, public, GM only, self), draw from a roll table, chat message (optionally whispered to the GMs), scene darkness level.
+**System** — pause (red border while paused), scene tool (e.g. Tokens → Target), sidebar tab, dice roll (current chat mode, public, GM only, self; with sheet values such as `1d20+@abilities.str.mod`: one roll per selected token, otherwise your character), draw from a roll table, chat message (optionally whispered to the GMs), scene darkness level.
 
 **Damage & Healing Pad**, **Ambience**, **Dynamic Page**, **Sequence**, **Dial** — ★ Premium actions, described in the VTT Deck Premium documentation.
 
@@ -161,7 +163,7 @@ Bugs and suggestions: [Issues](https://github.com/zedoc84/vtt-deck/issues).
 | `streamdeck-plugin/tools/` | `make-profiles.py` (bundled profiles), `make-icons.py` (action icons), `make-game-icons.py` (icon library `ui/game-icons.js`) |
 | `.github/workflows/release.yml` | builds and attaches the module and the plugin to each GitHub release |
 
-### Build the plugin (Node.js 20+)
+### Build the plugin (Node.js 24+)
 
 ```bash
 cd streamdeck-plugin
@@ -222,7 +224,7 @@ VTT Deck est gratuit et libre (licence MIT). Certaines fonctions avancées vienn
 | Plugin Stream Deck **VTT Deck** (`com.vttdeck.foundry`) | Elgato Marketplace, ou `com.vttdeck.foundry.streamDeckPlugin` sur la page [Releases](https://github.com/zedoc84/vtt-deck/releases) | sur l'ordinateur où le Stream Deck est branché |
 | Module Foundry **VTT Deck** (`vtt-deck`) | URL de manifeste ci-dessous, ou `module.zip` sur la page Releases | dans Foundry |
 
-Version actuelle : **1.7.0** (le module et le plugin ont le même numéro).
+Version actuelle : **1.8.0** (le module et le plugin ont le même numéro).
 
 ## Fonctionnement
 
@@ -236,11 +238,11 @@ Rien n'est envoyé sur Internet. Par défaut, le plugin n'accepte que les connex
 
 | Action Stream Deck | Gratuit | ★ Avec VTT Deck Premium |
 |---|---|---|
-| Macro, Scène, Musique & sons, Système | tout, y compris les outils de séance : ramener la vue des joueurs sur la vôtre, minuteur / chronomètre sur la touche, réinitialiser le brouillard | — |
+| Macro, Scène, Musique & sons, Système | tout, y compris les outils de séance : ramener la vue des joueurs sur la vôtre, minuteur / chronomètre sur la touche, réinitialiser le brouillard, ouvrir un journal pour soi | — |
 | Jeton | jeton sélectionné : image, nom ; sélectionner, centrer, ouvrir la fiche | personnages précis, combattant actif, **carrousel de combat** (place dans l'initiative : précédent, actif, suivant…, cadres de couleur), PV / barre 2 / attribut + jauge, états, ±PV, cibler, cacher, ajout au combat |
 | Combat | tour et round suivant/précédent, début/fin, initiative, affichage du round | **suivi d'initiative automatique** (aussi en carrousel), combattant n°X, combattant actif, ajout/retrait des jetons sélectionnés |
 | Pavé dégâts & soins | — | ★ taper un montant, appliquer dégâts ou soins à tous les jetons sélectionnés |
-| Ambiance | — | ★ scène + musique + obscurité + météo (+ macro) en un appui |
+| Ambiance | — | ★ scène + musique + obscurité + météo (+ note du lieu pour le MJ, + macro) en un appui |
 | Page dynamique | — | ★ des touches qui se remplissent avec les macros, scènes ou musiques d'un dossier Foundry, un dossier de sons ou les objets d'un personnage (le sien, celui du jeton, un personnage précis ou le combattant actif) |
 | Séquence | — | ★ plusieurs actions sur une touche, sans code (plus une étape « script » réservée au MJ) |
 | Personnage (D&D 5e) | — | ★ utiliser objets, sorts et aptitudes ; jets de compétence, tests de caractéristique, sauvegardes, initiative, jets contre la mort (avantage / désavantage) ; emplacements de sorts, dés de vie, repos, inspiration, concentration ; demandes de jet et de repos au groupe (MJ) |
@@ -250,10 +252,12 @@ Rien n'est envoyé sur Internet. Par défaut, le plugin n'accepte que les connex
 | Personnage (Warhammer Fantasy 4e) | — | ★ tests de compétence, de caractéristique et d'arme ; Avantage, Blessures, Fortune, Détermination, Corruption ; états à valeur ; Peur, Terreur et exposition à la Corruption du MJ |
 | Molette (Stream Deck +, + XL) | — | ★ volumes, lumière, tours de combat, PV d'un jeton, zoom ; parcourir le groupe, les scènes, les cibles (ciblage Maj), les pistes, les dés, les macros ; changer l'image de fond de la scène |
 | Toutes les actions sur une molette (Stream Deck +, + XL) | — | ★ appuyer sur la molette fait comme la touche |
-| Système, en plus | — | ★ météo, temps de jeu, montrer aux joueurs, portes, lumières, alertes, ciblage rapide, journal de séance, minuteur du tour de combat, zones de brouillard |
+| Appui long (toutes les touches) | — | ★ garder la touche enfoncée fait autre chose : un autre choix d'« Appui » (ex. scène pour moi / pour tous) ou une macro |
+| Système, en plus | — | ★ compteurs, indices révélés un par un, météo, temps de jeu, montrer aux joueurs (toute la table ou certains), portes, lumières, alertes, ciblage rapide, journal de séance, minuteur du tour de combat, zones de brouillard, détacher une fenêtre (Foundry 14) |
 | Apparence (toutes les actions) | texte, image, couleur de fond, **bibliothèque d'icônes** (plus de 4 000 icônes game-icons.net, teinte), **apparence générale** de toutes les touches (position et taille du texte, contour des lettres) | ★ couleurs selon la valeur |
-| Jeton, en plus | — | ★ vue du groupe, états sur les touches, déplacement, rotation, altitude, niveaux de scène (v14) |
+| Jeton, en plus | — | ★ modifier un nombre ou un oui/non de la fiche, vue du groupe, états sur les touches, déplacement, rotation, altitude, niveaux de scène (v14) |
 | Profils prêts à l'emploi | ouverture depuis l'inspecteur | ★ passage automatique au profil Combat quand un combat commence |
+| L'Encrier du Cartographe (dans Foundry, sans touche Stream Deck) | une carte offerte, prête à jouer | ★ le générateur de cartes : pays, donjons, bâtiments, plans de combat et quêtes, atelier de retouche, envoi direct dans Foundry avec murs, portes, lumières et notes (VTT Deck Premium 1.9) |
 
 Dans l'inspecteur Stream Deck, les options Premium sont marquées ★ Premium. Sans VTT Deck Premium, une touche réglée sur l'une d'elles affiche un cadenas et « Premium » ; au premier appui de la séance, le MJ voit une petite fenêtre avec le lien vers VTT Deck Premium sur la boutique Foundry (« Ne plus proposer » la coupe), les appuis suivants affichent un message. Tout le reste fonctionne normalement.
 
@@ -261,9 +265,9 @@ Dans l'inspecteur Stream Deck, les options Premium sont marquées ★ Premium. S
 
 1. Installez **VTT Deck** depuis l'Elgato Marketplace, ou double-cliquez sur `com.vttdeck.foundry.streamDeckPlugin`.
 2. Une catégorie **VTT Deck** apparaît dans la liste des actions, avec 16 actions : Macro, Scène, Jeton, Combat, Musique & sons, Système, Pavé dégâts & soins, Ambiance, Page dynamique, Séquence, Personnage (D&D 5e), Personnage (PF2e), Personnage (Daggerheart), Investigateur (L'Appel de Cthulhu 7e), Personnage (Warhammer Fantasy 4e) et Molette (Stream Deck +, + XL).
-3. Test : ouvrez <http://127.0.0.1:3006> dans un navigateur. Le plugin répond `VTT Deck bridge 1.7.0 — OK`.
+3. Test : ouvrez <http://127.0.0.1:3006> dans un navigateur. Le plugin répond `VTT Deck bridge 1.8.0 — OK`.
 
-Prérequis : application Stream Deck 6.9 ou plus récente, macOS 12+ ou Windows 10+. L'inspecteur suit la langue de l'application Stream Deck (français ou anglais).
+Prérequis : application Stream Deck 7.1 ou plus récente, macOS 12+ ou Windows 10+. L'inspecteur suit la langue de l'application Stream Deck (français ou anglais).
 
 Si l'ancien plugin **Material Deck** est installé, vous pouvez le garder : les deux plugins n'utilisent pas le même port. Vous venez de Material Deck ? Voir [Passer de Material Deck à VTT Deck](docs/migrating-from-material-deck.md#francais) : étapes et tableau action par action.
 
@@ -292,6 +296,7 @@ Réglages du module (enregistrés par navigateur) :
 | Code d'appairage | — | Code affiché par le plugin (inspecteur → *Connexion Foundry*). Sans lui, le plugin refuse la connexion (plugin 1.5.1 ou plus récent). |
 | Port du plugin | `3006` | Doit être identique à celui du plugin (inspecteur → *Connexion Foundry*). |
 | Notifications de connexion | activées | Message quand le Stream Deck se connecte ou se déconnecte. |
+| Bouton « L'Encrier ★ » | activé | MJ sans L'Encrier seulement : bouton de l'onglet Scènes qui montre quelques cartes et ajoute la carte offerte. |
 
 La **fenêtre d'état** montre la connexion, les appareils, les touches utilisées et si VTT Deck Premium est actif. Ses boutons **Reconnecter** et **Redessiner les touches** règlent la plupart des petits soucis.
 
@@ -314,7 +319,7 @@ Section **Apparence**, commune à toutes les actions :
 
 ## 4. Les actions
 
-**Macro** — exécute la macro choisie. L'image et le nom de la macro s'affichent sur la touche.
+**Macro** — exécute la macro choisie. L'image et le nom de la macro s'affichent sur la touche. *Paramètres* (facultatif) transmet des valeurs à la macro : `degats=8; type=feu` se lit `scope.degats` et `scope.type` ; plusieurs touches peuvent lancer la même macro avec des valeurs différentes.
 
 **Scène** — l'afficher pour soi, l'activer pour tous (MJ), ouvrir sa configuration, ou l'afficher/masquer dans la barre de navigation. Cadre vert = scène active, bleu = scène que vous regardez.
 
@@ -326,7 +331,7 @@ Section **Apparence**, commune à toutes les actions :
 
 **Musique & sons** — lancer/arrêter une playlist ou une seule piste (cadre vert = en lecture), jouer un fichier audio comme effet sonore (chez tous les joueurs ou seulement chez vous, avec son propre volume), tout arrêter.
 
-**Système** — pause (cadre rouge pendant la pause), outil de scène (ex. Jetons → Cibler), onglet de la barre latérale, lancer de dés (mode actuel du chat, public, MJ seulement, pour soi), tirage dans une table, message dans le chat (éventuellement chuchoté aux MJ), niveau d'obscurité de la scène.
+**Système** — pause (cadre rouge pendant la pause), outil de scène (ex. Jetons → Cibler), onglet de la barre latérale, lancer de dés (mode actuel du chat, public, MJ seulement, pour soi ; avec les valeurs de la fiche, ex. `1d20+@abilities.str.mod` : un lancer par jeton sélectionné, sinon votre personnage), tirage dans une table, message dans le chat (éventuellement chuchoté aux MJ), niveau d'obscurité de la scène, ouvrir un journal pour soi (à la page choisie, sur votre écran seulement ; un second appui le referme).
 
 **Pavé dégâts & soins**, **Ambiance**, **Page dynamique**, **Séquence**, **Molette** — actions ★ Premium, décrites dans la documentation de VTT Deck Premium.
 
@@ -370,7 +375,7 @@ Bugs et suggestions : [Issues](https://github.com/zedoc84/vtt-deck/issues).
 | `streamdeck-plugin/tools/` | `make-profiles.py` (profils fournis), `make-icons.py` (icônes des actions), `make-game-icons.py` (bibliothèque d'icônes `ui/game-icons.js`) |
 | `.github/workflows/release.yml` | fabrique et joint le module et le plugin à chaque release GitHub |
 
-### Compiler le plugin (Node.js 20 ou plus)
+### Compiler le plugin (Node.js 24 ou plus)
 
 ```bash
 cd streamdeck-plugin

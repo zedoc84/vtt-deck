@@ -6,7 +6,7 @@
 
 **VTT Deck Premium** unlocks the advanced keys and dials of the **VTT Deck** Stream Deck plugin — everything marked ★ Premium. It is built for game masters who run their whole session from the Stream Deck: initiative, damage, the party at a glance, ambiences, doors, time, without touching the mouse.
 
-Current version: **1.5.0** · works with the VTT Deck module and plugin **1.7.0** or later (the Character keys for Daggerheart, Call of Cthulhu and Warhammer, the token light and the session summary appear in the 1.7.0 plugin).
+Current version: **1.8.0** · works with the VTT Deck module 1.5.1 or later; the sheet field, counter and clue keys need the VTT Deck module and plugin **1.8.0**.
 
 ## What you get on your Stream Deck
 
@@ -110,6 +110,12 @@ The touch strip shows the title (with the position, e.g. `Targets 2/5`), a pictu
 ## Running the table
 
 **Game time** — *System* action → *Game time*: +1 min, +10 min, +1 h, *Rest* (8 h by default), custom duration, or *Show world time* (a key showing `14:05 · Day 3`).
+
+**Sheet field** — *Token* action, *On press: Change a sheet field*. Select a token in Foundry, press ↻ and pick the field in the list (inspiration, a resource, gold…). Add or remove, set to a value, toggle a yes/no, or refill to the maximum. The key shows the live value, with a gauge when the field has a maximum. Players only change characters they own.
+
+**Counter** — *System* action → *Counter* (tension, clock, ammunition…). Every key with the same name shows the same value, kept in the world. Optional maximum (gauge, red frame when reached) and announcement in the chat. Also a *Dial* function: turn to change, press for the starting value, touch to announce. GM.
+
+**Next clue** — *System* action → *Next clue*: each press shows the next page of a journal to the whole table, in order. Revealed pages stay readable, the others stay hidden. A second key can hide everything again. GM.
 
 **Show to players** — *System* action → *Show an image to players* (image path, optional caption) or *Show a journal to players* (journal and page).
 
@@ -235,7 +241,7 @@ Daggerheart™ Compatible. Daggerheart is a trademark of Critical Role, LLC; Cal
 
 **VTT Deck Premium** débloque les touches et molettes avancées du plugin Stream Deck **VTT Deck** — tout ce qui est marqué ★ Premium. Il s'adresse aux MJ qui mènent toute leur partie depuis le Stream Deck : initiative, dégâts, le groupe d'un coup d'œil, ambiances, portes, temps, sans toucher à la souris.
 
-Version actuelle : **1.5.0** · fonctionne avec le module et le plugin VTT Deck **1.7.0** ou plus récents (les touches Personnage Daggerheart, L'Appel de Cthulhu et Warhammer, la lumière du jeton et le résumé de séance apparaissent dans le plugin 1.7.0).
+Version actuelle : **1.8.0** · fonctionne avec le module VTT Deck 1.5.1 ou plus récent ; les touches champ de la fiche, compteur et indice demandent le module et le plugin VTT Deck **1.8.0**.
 
 ## Ce que vous obtenez sur votre Stream Deck
 
@@ -328,7 +334,7 @@ L'écran tactile affiche le titre (avec la position, ex. `Cibles 2/5`), une imag
 
 ## Ambiance et son
 
-**Ambiance** — une touche (MJ) arrête les autres playlists (avec fondu facultatif), active ou affiche la scène, règle obscurité et météo, lance la playlist et exécute une macro si vous en avez choisi une. Cadre vert = l'ambiance est en place.
+**Ambiance** — une touche (MJ) arrête les autres playlists (avec fondu facultatif), active ou affiche la scène, règle obscurité et météo, lance la playlist, ouvre la note du lieu (*Note (MJ)* : un journal et sa page, sur votre écran seulement) et exécute une macro si vous en avez choisi une. Cadre vert = l'ambiance est en place. Une touche par lieu (cachot, bureau du bourgmestre, crypte…) prépare la scène et met sa description sous vos yeux.
 
 **Table de bruitages** — action *Page dynamique* → *Contenu : Sons d'un dossier de fichiers*. Indiquez le dossier (ex. `worlds/monmonde/sons`, ou `sounds` avec *Fichiers de Foundry*), copiez la touche : les touches se remplissent avec les fichiers audio du dossier. Ajoutez une touche *Page suivante* avec le même dossier pour faire défiler.
 
@@ -340,7 +346,17 @@ L'écran tactile affiche le titre (avec la position, ex. `Cibles 2/5`), une imag
 
 **Temps de jeu** — action *Système* → *Temps de jeu* : +1 min, +10 min, +1 h, *Repos* (8 h par défaut), durée libre, ou *Afficher l'heure du monde* (une touche qui affiche `14:05 · Jour 3`).
 
+**Champ de la fiche** — action *Jeton*, *Appui : Modifier un champ de la fiche*. Sélectionnez un jeton dans Foundry, cliquez sur ↻ et choisissez le champ dans la liste (inspiration, ressource, pièces d'or…). Ajouter ou retirer, mettre à une valeur, basculer un oui/non, ou remettre au maximum. La touche montre la valeur en direct, avec une jauge si le champ a un maximum. Un joueur ne modifie que ses personnages.
+
+**Compteur** — action *Système* → *Compteur* (tension, horloge, munitions…). Toutes les touches du même nom montrent la même valeur, gardée dans le monde. Maximum facultatif (jauge, cadre rouge quand il est atteint) et annonce dans le chat. Aussi sur une *Molette* : tourner pour changer, appuyer pour la valeur de départ, toucher pour annoncer. MJ.
+
+**Indice suivant** — action *Système* → *Indice suivant* : chaque appui montre la page suivante d'un journal à toute la table, dans l'ordre. Les pages révélées restent lisibles, les autres restent cachées. Une seconde touche peut tout cacher de nouveau. MJ.
+
 **Montrer aux joueurs** — action *Système* → *Montrer une image aux joueurs* (chemin de l'image, légende facultative) ou *Montrer un journal aux joueurs* (journal et page).
+
+**Appui long** — en bas de chaque touche, section *Appui long* : garder la touche enfoncée une demi-seconde fait autre chose. *Autre choix d'« Appui »* reprend le réglage « Appui » de l'action avec une autre valeur : par exemple, une touche Scène affiche la scène pour vous d'un appui court et l'active pour tous d'un appui long ; *Montrer un journal aux joueurs* l'ouvre pour vous seul d'un appui long. *Exécuter une macro* lance une macro de votre choix. Une coche s'affiche quand l'appui long part. Les touches sans appui long réagissent toujours dès l'appui ; celles qui en ont un réagissent au relâchement. Durée réglable dans Foundry (réglages de VTT Deck Premium, 0,3 à 1,5 s). Demande le module VTT Deck 1.8. Pas sur les molettes ni le pavé numérique ; dans une multi-action, c'est toujours un appui court.
+
+**Détacher une fenêtre** (Foundry 14) — action *Système* → *Détacher une fenêtre* : sort une fenêtre de Foundry dans une fenêtre de navigateur à part, à poser sur un autre écran. Au choix : la fenêtre au premier plan, un onglet de la barre latérale (Messages, Combat, Musique, Journaux…), un journal précis (à une page) ou la fiche du jeton sélectionné. Un second appui la rattache (ou la remet devant, au choix). *Placer* indique la position et la taille en pixels ; un plugin comme Windows Mover dans une multi-action reste possible. Un appui sur le Stream Deck n'est pas un clic : au premier essai, le navigateur peut bloquer la nouvelle fenêtre. Foundry affiche alors un bouton pour l'ouvrir ; autorisez les fenêtres pop-up pour l'adresse de Foundry et la touche marchera directement. En Foundry 13, la touche est grisée.
 
 **Portes et lumières** — action *Système* → *Porte* ou *Lumière*. Dans Foundry, sélectionnez la porte (outil Murs) ou la lumière (outil Éclairage), puis cliquez sur **Utiliser la sélection** dans les réglages de la touche. Porte : *Ouvrir / fermer* ou *Verrouiller / déverrouiller* (MJ) ; cadre vert = ouverte, rouge = verrouillée. Lumière : allumée / éteinte.
 
@@ -418,7 +434,7 @@ La touche **Personnage (Warhammer Fantasy 4e)** fonctionne avec le système wfrp
 
 **Mode joueur** — un confort, pas une barrière de sécurité : ce sont les permissions de Foundry qui décident de ce que chaque joueur peut faire. Dans Foundry, *Paramètres* → *VTT Deck Premium* → **Mode joueur** : cochez les actions que les joueurs peuvent utiliser sur leur propre Stream Deck. Une touche interdite affiche 🚫 chez le joueur. Sur l'ordinateur du joueur, réglez la connexion du module VTT Deck sur *Toujours*. Avec *Page dynamique → objets d'un personnage*, les joueurs ont leurs attaques et leurs sorts sur des touches.
 
-**Séquences** — l'action **Séquence** enchaîne jusqu'à 6 étapes : exécuter une macro, afficher/activer une scène, lancer/arrêter une playlist, arrêter la musique, jouer un son, régler l'obscurité, la météo, message dans le chat, lancer de dés, attendre, pause, avancer le temps, montrer une image. Une erreur arrête la séquence. L'étape **Script** (MJ uniquement) exécute du JavaScript, pour les utilisateurs avancés. La première fois qu'un script s'exécute, Foundry vous montre son code et demande confirmation (un profil téléchargé sur internet pourrait en contenir un) ; une fois accepté, le même script n'est plus demandé sur ce navigateur. Tous les scripts d'une séquence sont confirmés avant la première étape : en refuser un ne lance rien. Les caractères invisibles ou qui inversent le sens d'écriture sont signalés en rouge : refusez un script qui en contient si vous ne savez pas pourquoi.
+**Séquences** — l'action **Séquence** enchaîne jusqu'à 6 étapes : exécuter une macro, afficher/activer une scène, lancer/arrêter une playlist, arrêter la musique, jouer un son, régler l'obscurité, la météo, message dans le chat, lancer de dés, attendre, pause, avancer le temps, montrer une image, ouvrir une note pour soi (journal et page, sur votre écran seulement). Une erreur arrête la séquence. L'étape **Script** (MJ uniquement) exécute du JavaScript, pour les utilisateurs avancés. La première fois qu'un script s'exécute, Foundry vous montre son code et demande confirmation (un profil téléchargé sur internet pourrait en contenir un) ; une fois accepté, le même script n'est plus demandé sur ce navigateur. Tous les scripts d'une séquence sont confirmés avant la première étape : en refuser un ne lance rien. Les caractères invisibles ou qui inversent le sens d'écriture sont signalés en rouge : refusez un script qui en contient si vous ne savez pas pourquoi.
 
 ## Profils prêts à l'emploi et changement automatique
 

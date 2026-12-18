@@ -11,3 +11,15 @@
 .vtt-deck-status .hint { font-size: 0.9em; opacity: 0.85; border-left: 3px solid #e3a21a; padding-left: 0.5rem; }
 .vtt-deck-status .form-footer { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
 .vtt-deck-status .form-footer button { flex: 1; }
+
+/* L'Encrier du Cartographe : bouton de l'onglet Scènes et fenêtre d'aperçu */
+.vtt-deck-encrier-button { width: 100%; margin: 0.25rem 0; }
+.vtt-deck-encrier .vtt-deck-encrier-body { padding: 0.5rem 0.75rem; }
+.vtt-deck-encrier .lead { font-size: 1.1em; margin: 0 0 0.75rem; }
+.vtt-deck-encrier .previews { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 0.75rem; }
+.vtt-deck-encrier figure { margin: 0; }
+.vtt-deck-encrier figure img { display: block; box-sizing: border-box; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border: 1px solid #6b5a3a; border-radius: 4px; }
+.vtt-deck-encrier figcaption { font-size: 0.9em; opacity: 0.85; text-align: center; margin-top: 0.2rem; }
+.vtt-deck-encrier .form-footer { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
+.vtt-deck-encrier .form-footer button { flex: 1; }
+.vtt-deck-encrier .hide { text-align: center; font-size: 0.85em; opacity: 0.75; margin: 0.6rem 0 0; }

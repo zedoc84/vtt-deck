@@ -28,6 +28,10 @@
       "PairingCode": {
         "Name": "Pairing code",
         "Hint": "Code shown in the Stream Deck plugin (settings of any VTT Deck key → Foundry connection). It stops websites and other devices from pretending to be Foundry or the plugin. Enter it once in each browser that drives the Stream Deck."
+      },
+      "EncrierButton": {
+        "Name": "\"L'Encrier ★\" button",
+        "Hint": "Shows the button in the Scenes tab that presents L'Encrier du Cartographe, the map generator of VTT Deck Premium, and the free map."
       }
     },
     "Status": {
@@ -113,7 +117,12 @@
       "SoundMissing": "VTT Deck: track not found.",
       "ChooseControl": "VTT Deck: pick a control.",
       "TableMissing": "VTT Deck: table not found.",
-      "NotAllowed": "VTT Deck: action not allowed."
+      "NotAllowed": "VTT Deck: action not allowed.",
+      "FormulaNoActor": "VTT Deck: select a token (or choose your character): the formula uses values from its sheet.",
+      "FormulaValue": "VTT Deck: {path} does not exist on the sheet of “{name}”.",
+      "MacroArgs": "VTT Deck: invalid macro parameter “{name}”. Example: damage=8; type=fire",
+      "JournalMissing": "VTT Deck: journal not found, choose it again on the key.",
+      "JournalNoAccess": "VTT Deck: you don't have access to this journal."
     },
     "Keys": {
       "ChooseMacro": "Macro?",
@@ -155,7 +164,10 @@
       "Fog": "Fog",
       "FogReset": "reset",
       "ResetFogTitle": "Reset fog of war",
-      "ResetFogConfirm": "Reset the fog of war of \"{scene}\" for all players? What they explored will be hidden again."
+      "ResetFogConfirm": "Reset the fog of war of \"{scene}\" for all players? What they explored will be hidden again.",
+      "Yes": "yes",
+      "No": "no",
+      "ChooseJournal": "Choose a journal"
     },
     "Tabs": {
       "chat": "Chat",
@@ -182,6 +194,26 @@
       "OfferStore": "View on the Foundry store",
       "OfferLater": "Later",
       "OfferNever": "Don't ask again"
+    },
+    "Encrier": {
+      "Name": "L'Encrier du Cartographe",
+      "Button": "L'Encrier ★",
+      "Lead": "Old-style maps for your next game: generate them, touch them up, and they land in Foundry with walls, doors, lights and notes.",
+      "Preview1": "A country",
+      "Preview2": "A dungeon",
+      "Preview3": "A battle map",
+      "Preview4": "A quest",
+      "Offer": "L'Encrier is part of <strong>VTT Deck Premium</strong>: a one-time purchase, no subscription, on the official Foundry store. The free map is yours either way.",
+      "Update": "L'Encrier is included in your <strong>VTT Deck Premium</strong>. Update it from Foundry's setup screen (Add-on Modules → Update): nothing to pay.",
+      "Sample": "Add the free map",
+      "SampleAdded": "VTT Deck: the scene \"{scene}\" is in your world. Your players can't see it yet.",
+      "SampleError": "VTT Deck: the free map could not be added. See the console (F12) for details.",
+      "Hide": "Stop showing the \"L'Encrier ★\" button",
+      "Hidden": "VTT Deck: button hidden. You can show it again in Configure Settings → VTT Deck.",
+      "NewsTitle": "VTT Deck: a free map",
+      "NewsText": "VTT Deck Premium now includes L'Encrier du Cartographe (\"the mapmaker's inkwell\"), a map generator. To try it at your table, here is a free, ready-to-play map.",
+      "NewsUpdate": "L'Encrier du Cartographe, a map generator, is included in your VTT Deck Premium. Update Premium to get it. A ready-to-play map is already waiting for you.",
+      "NewsLink": "See L'Encrier and the free map"
     }
   }
 }

@@ -7,6 +7,8 @@
  *  - se déclarer comme VTT Deck Premium :     api.registerPro({ version })
  *  - modifier le dessin des touches :     api.registerDecorator((spec, settings, key) => spec)
  *  - autoriser / refuser un appui :       api.registerGuard((key) => true | "message")
+ *  - intercepter l'appui et le relâchement d'une touche (ex. appui long) :
+ *                                         api.registerPressHandler((kind, msg, deck) => true | false)
  *
  * Les extensions s'enregistrent dans le hook « vttDeck.init », appelé pendant l'init de Foundry :
  *   Hooks.once("vttDeck.init", (api) => { ... });
@@ -58,6 +60,16 @@ export function createApi(builtins) {
 		guards: [],
 		registerGuard(fn) {
 			if (typeof fn === "function") api.guards.push(fn);
+		},
+		/**
+		 * Intercepteurs d'appui : fonctions (kind, msg, deck) appelées à l'appui (kind = "down") et au
+		 * relâchement (kind = "up") d'une touche. Retourner true : l'intercepteur s'occupe de cet appui,
+		 * le module ne fait rien ; il peut ensuite lancer l'appui avec deck.runPress(msg, fn).
+		 * Sans intercepteur, une touche agit dès l'appui.
+		 */
+		pressHandlers: [],
+		registerPressHandler(fn) {
+			if (typeof fn === "function") api.pressHandlers.push(fn);
 		},
 		registerPro(info = {}) {
 			api.pro = { version: info.version ?? "?" };

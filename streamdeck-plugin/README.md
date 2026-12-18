@@ -6,7 +6,7 @@
 
 **VTT Deck** is a free Stream Deck plugin that turns your Stream Deck into a control panel for Foundry Virtual Tabletop: macros, scenes, tokens, combat tracker, music and sound effects, pause, tools, dice and roll tables. Each key shows live information from your game — token portrait and HP, active scene, track playing, whose turn it is.
 
-- Plugin ID: `com.vttdeck.foundry` · version **1.7.0**
+- Plugin ID: `com.vttdeck.foundry` · version **1.8.0**
 - Available on the **Elgato Marketplace**
 - Free and open source (MIT)
 
@@ -14,7 +14,7 @@ The plugin talks to Foundry through the free Foundry module **VTT Deck** ([insta
 
 ## Requirements
 
-- Stream Deck app 6.9 or later
+- Stream Deck app 7.1 or later
 - macOS 12+ or Windows 10+
 - Any Stream Deck with keys (Stream Deck, MK.2, XL, +, + XL, Neo, Mini…), Stream Deck Mobile (phone or tablet) and the Virtual Stream Deck (on-screen keys, Stream Deck 7.0 or later). On a Stream Deck + or + XL, the dials and the touch strip work with VTT Deck Premium (★).
 - Foundry VTT v13 or v14 with the VTT Deck module enabled
@@ -25,7 +25,7 @@ The plugin talks to Foundry through the free Foundry module **VTT Deck** ([insta
 2. A **VTT Deck** category appears in the action list.
 3. Open your Foundry game in a browser (or the Foundry app) on the computer the Stream Deck is plugged into, with the VTT Deck module enabled.
 4. **Pair Foundry with the plugin (once per browser)**: put any VTT Deck action on a key, open its settings, then **Foundry connection** → copy the **Code** (e.g. `K7QDM-2ZP4X`). In Foundry: *Configure Settings* → *VTT Deck* → **Pairing code** → paste → *Save*. The keys come alive.
-5. Test: open <http://127.0.0.1:3006> in a browser. The plugin replies `VTT Deck bridge 1.7.0 — OK. Foundry connected.`
+5. Test: open <http://127.0.0.1:3006> in a browser. The plugin replies `VTT Deck bridge 1.8.0 — OK. Foundry connected.`
 
 ## The actions
 
@@ -124,7 +124,7 @@ Bugs and suggestions: [Issues](https://github.com/zedoc84/vtt-deck/issues).
 
 ## Building from source
 
-Node.js 20 or later:
+Node.js 24 or later:
 
 ```bash
 npm install
@@ -163,7 +163,7 @@ Stream Deck and Elgato are trademarks of Corsair Memory, Inc. Foundry Virtual Ta
 
 **VTT Deck** est un plugin Stream Deck gratuit qui transforme votre Stream Deck en tableau de commande pour Foundry Virtual Tabletop : macros, scènes, jetons, suivi de combat, musique et effets sonores, pause, outils, dés et tables aléatoires. Chaque touche affiche en direct des informations de la partie : portrait et PV d'un jeton, scène active, piste en lecture, combattant dont c'est le tour.
 
-- Identifiant du plugin : `com.vttdeck.foundry` · version **1.7.0**
+- Identifiant du plugin : `com.vttdeck.foundry` · version **1.8.0**
 - Disponible sur l'**Elgato Marketplace**
 - Gratuit et libre (licence MIT)
 
@@ -171,7 +171,7 @@ Le plugin dialogue avec Foundry grâce au module Foundry gratuit **VTT Deck** ([
 
 ## Prérequis
 
-- Application Stream Deck 6.9 ou plus récente
+- Application Stream Deck 7.1 ou plus récente
 - macOS 12+ ou Windows 10+
 - Tout Stream Deck à touches (Stream Deck, MK.2, XL, +, + XL, Neo, Mini…), Stream Deck Mobile (téléphone ou tablette) et le Virtual Stream Deck (touches à l'écran, Stream Deck 7.0 ou plus). Sur un Stream Deck + ou + XL, les molettes et l'écran tactile fonctionnent avec VTT Deck Premium (★).
 - Foundry VTT v13 ou v14 avec le module VTT Deck activé
@@ -182,7 +182,7 @@ Le plugin dialogue avec Foundry grâce au module Foundry gratuit **VTT Deck** ([
 2. Une catégorie **VTT Deck** apparaît dans la liste des actions.
 3. Ouvrez votre partie Foundry dans un navigateur (ou l'application Foundry) sur l'ordinateur où le Stream Deck est branché, avec le module VTT Deck activé.
 4. **Appairez Foundry et le plugin (une fois par navigateur)** : posez une action VTT Deck sur une touche, ouvrez ses réglages, puis **Connexion Foundry** → copiez le **Code** (ex. `K7QDM-2ZP4X`). Dans Foundry : *Paramètres* → *VTT Deck* → **Code d'appairage** → collez → *Enregistrer*. Les touches s'animent.
-5. Test : ouvrez <http://127.0.0.1:3006> dans un navigateur. Le plugin répond `VTT Deck bridge 1.7.0 — OK. Foundry connected.`
+5. Test : ouvrez <http://127.0.0.1:3006> dans un navigateur. Le plugin répond `VTT Deck bridge 1.8.0 — OK. Foundry connected.`
 
 ## Les actions
 
@@ -193,9 +193,9 @@ Le plugin dialogue avec Foundry grâce au module Foundry gratuit **VTT Deck** ([
 | **Jeton** | le jeton sélectionné : portrait, nom ; sélectionner et centrer, ou ouvrir la fiche | gratuit · ★ plus avec Premium |
 | **Combat** | tour et round suivant/précédent, début/fin du combat, initiative, affichage du round | gratuit · ★ plus avec Premium |
 | **Musique & sons** | lance/arrête une playlist ou une piste, joue un effet sonore, arrête tout ; cadre vert = en lecture | gratuit |
-| **Système** | pause, outil de scène, onglet de la barre latérale, lancer de dés, table aléatoire, message dans le chat, obscurité de la scène | gratuit · ★ plus avec Premium |
+| **Système** | pause, outil de scène, onglet de la barre latérale, lancer de dés, table aléatoire, message dans le chat, obscurité de la scène, ouvrir un journal pour soi | gratuit · ★ plus avec Premium |
 | **Pavé dégâts & soins** | taper un montant, appliquer dégâts ou soins aux jetons sélectionnés | ★ Premium |
-| **Ambiance** | scène + musique + obscurité + météo en un appui | ★ Premium |
+| **Ambiance** | scène + musique + obscurité + météo + note du lieu en un appui | ★ Premium |
 | **Page dynamique** | des touches qui se remplissent avec le contenu d'un dossier Foundry, d'un dossier de sons ou les objets d'un personnage | ★ Premium |
 | **Séquence** | plusieurs actions sur une touche, sans code | ★ Premium |
 | **Personnage** (D&D 5e, PF2e, Daggerheart, L'Appel de Cthulhu 7e, Warhammer Fantasy 4e) | une action par système de jeu : objets, sorts et armes avec leur image, jets avec le bonus sur la touche, ressources et états, demandes de jet au groupe pour le MJ | ★ Premium |
@@ -281,7 +281,7 @@ Bugs et suggestions : [Issues](https://github.com/zedoc84/vtt-deck/issues).
 
 ## Compiler depuis les sources
 
-Node.js 20 ou plus :
+Node.js 24 ou plus :
 
 ```bash
 npm install
