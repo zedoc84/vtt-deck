@@ -14,7 +14,7 @@
 import {
 	BORDER, COLORS, t, loc, list, fail, requireGM, canvasReady, tokenImage, panTo, selectAndPan,
 	toggleSheet, toggleCombat, visibleTurns, lockedSpec, failPro, safeData, rollsFor, formulaLabel,
-	journalOf, noteShown, toggleNote
+	journalOf, noteShown, toggleNote, statusEffectList
 } from "./helpers.js";
 import { MODULE_ID } from "./constants.js";
 
@@ -722,7 +722,7 @@ export function piData(what, api) {
 				}))
 				.sort(byName);
 		case "statuses":
-			return CONFIG.statusEffects.map((e) => ({ id: e.id, name: loc(e.name ?? e.label) || e.id })).sort(byName);
+			return statusEffectList().map((e) => ({ id: e.id, name: loc(e.name ?? e.label) || e.id })).sort(byName);
 		case "controls":
 			return list(ui.controls?.controls).map((c) => ({
 				id: c.name,

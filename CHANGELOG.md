@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.8.1 — correctif : liste des états vide avec Pathfinder 2e
+Module Foundry seulement. Le plugin Stream Deck ne change pas : le plugin 1.8.0 convient.
+- **Jeton → Basculer un état** : la liste « État » de l'inspecteur restait vide avec les systèmes qui rangent leurs états dans un objet et non dans une liste (Pathfinder 2e récent, sous Foundry 14). Elle propose de nouveau tous les états. Le dessin et l'appui de la touche sont corrigés dans VTT Deck Premium 1.9.1. Signalé par un utilisateur.
+- API : `api.helpers.statusEffectList()` donne les états configurés (`CONFIG.statusEffects`) sous forme de liste, quel que soit le système.
+
 ## 1.8.0 — champ de la fiche, compteurs, indices, paramètres de macro, notes des lieux, fenêtres détachées, appui long
 Module Foundry et plugin Stream Deck 1.8.0. Le plugin passe par une nouvelle revue Elgato. Il demande maintenant l'application Stream Deck 7.1 ou plus récente (Node.js 24, exigé par Elgato pour les nouvelles versions). Les fonctions ★ demandent VTT Deck Premium 1.9 (la 1.8 n'a jamais été publiée).
 - **Appui long** (★ Premium 1.9) : chaque touche peut faire autre chose quand on la garde enfoncée (0,5 s par défaut, réglable dans les réglages de VTT Deck Premium). Au choix : un autre réglage « Appui » de la même action (ex. Scène : appui court = afficher pour moi, appui long = activer pour tous ; Montrer un journal ↔ l'ouvrir pour soi ; Minuteur : pause ↔ remise à zéro) ou une macro. Une coche confirme l'appui long. Une touche sans appui long agit toujours dès l'appui ; avec un appui long, l'appui court agit au relâchement. Pas sur les molettes ni le pavé ; dans une multi-action, toujours un appui court. Idée d'un utilisateur.

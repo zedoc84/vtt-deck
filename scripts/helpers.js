@@ -10,6 +10,17 @@ export const getProperty = (o, p) => foundry.utils.getProperty(o, p);
 export const loc = (s) => (s ? game.i18n.localize(s) : "");
 export const list = (x) => (Array.isArray(x) ? x : Object.values(x ?? {}));
 
+/**
+ * États configurés (CONFIG.statusEffects) sous forme de liste. La plupart des systèmes les rangent en liste ;
+ * Pathfinder 2e récent (Foundry 14) les range dans un objet indexé par identifiant.
+ */
+export function statusEffectList() {
+	const se = globalThis.CONFIG?.statusEffects;
+	if (!se || typeof se !== "object") return [];
+	const raw = Array.isArray(se) ? [...se] : Object.entries(se).map(([k, e]) => (e && typeof e === "object" && !e.id ? { ...e, id: k } : e));
+	return raw.filter((e) => e && typeof e === "object" && typeof e.id === "string" && e.id);
+}
+
 /** Erreur « normale » : affichée en avertissement, pas en erreur rouge */
 export class UserError extends Error {}
 
